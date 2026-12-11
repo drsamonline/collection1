@@ -4,9 +4,21 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 18 of 64 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 18 of 65 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
+
+## Where this stands — 2026-12-11
+
+| | |
+|---|---|
+| **Tasks** | 18 done · 47 open · 65 total |
+| **Shipped in** | forge (3 gates), Samhati, kosh, All4ONE, app-builder, web-kit, knowledge, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
+| **Docs corrected in place** | 6 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11) |
+| **The finding that reshaped the plan** | 7 of 28 stated limitations were stale. Six of the first nine P1 items I attempted were already implemented. The README is the least current file in this fleet — every remaining item starts with a 10-minute check against ROADMAP, CHANGELOG and code before any building |
+
+Consistency is machine-checked: every checkbox in Part 4 has a row in Part 3 or 3b, every row has
+a checkbox, every completed item cites its commit, and the phase counts above sum to the total.
 
 ## How to use this file
 
@@ -280,30 +292,59 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 ---
 
+## Part 3b — Tasks added after the first plan
+
+These arrived from the round-2 lists, the full 213-repo sweep and the verification pass, so they
+have no row in the Phase 0–3 tables above. The checklist in Part 4 is the authority for their
+state; this table is the record of where each came from.
+
+| ID | Task | Target repo | Source | Phase |
+|---|---|---|---|---|
+| P0-13 | Licence/copyright scan across the fleet | `audit` | [provenant](https://github.com/getprovenant/provenant) | 0 |
+| P1-14 | Roll the ruff ratchet from forge out to every Python repo | all Python | [ruff](https://github.com/astral-sh/ruff) | 1 |
+| P1-21 | PDF text layer for copy and search | feather | ripgrep-all, anymd — **already implemented; README corrected** | 1 |
+| P1-22 | Context reduction in the editor bridge | ai-bridge | graphicle, webclaw, localix-cli — **the gap was two token counters** | 1 |
+| P1-23 | Golden diagnostics + parser round-trips | NEO | insta, proptest, annotate-snippets — **existed; closed the fixture-coverage hole** | 1 |
+| P1-24 | hyperfine as the measurement engine inside the benchmarking app | base-bench | [hyperfine](https://github.com/sharkdp/hyperfine) | 1 |
+| P1-25 | Real LOC per language in the languages panel | profile-kit | [tokei](https://github.com/XAMPPRocky/tokei) | 1 |
+| P1-26 | Document ingest and search across PDF/DOCX/EPUB | NIDHI, corpus-extendum, app-memory, app-babel, app-palimpsest | anymd, ripgrep-all, monolith | 1 |
+| P1-27 | Unblock Pages for TaskMeet and app-doc-diff | TaskMeet, app-doc-diff | — (ops) — **neither was blocked; both READMEs were stale** | 1 |
+| P1-28 | Palette upgrades: frecency, `/grep`, `/ls` rendering, measured latency, `/web` capture, `/ps` | CLDR | zoxide, fd, ripgrep, lsd, eva, hyperfine, monolith, procs | 1 |
+| P1-29 | Search and lift text out of the classical source books | MATERIA-MEDICA-BUILDER, app-organon-reader, app-thermals, open-materia-medica | ripgrep-all, anymd | 1 |
+| P1-30 | crabz as the multi-threaded Brotli reference, hyperfine as the harness | faztest-fast-file-forge | crabz, hyperfine | 1 |
+| P1-31 | "Send a file to the room" for the LAN family | lan-kit, canteen-lan, chalk-lan | miniserve | 1 |
+| P1-32 | Keep 2,214 API entries current; provider abstraction | app-endpoints, sui | webclaw, localix-cli | 1 |
+| P1-33 | Restore the formatter, signing and spreadsheet tools TTB's audit removed | TTB | dprint, rpgp/minisign, qsv | 1 |
+| P1-34 | Prebuilt inverted index instead of scanning a WASM SQLite with no FTS5 | UniRep | search-kit (internal) | 1 |
+| P1-35 | Verify the fleet's stated limitations against its code | all | — (method) | 1 |
+| P2-13 | GENTOOL starts off-Windows and explains what it would do | GENTOOL | rustregistry (registry path) | 2 |
+
 ## Part 4 — Progress checklist (living)
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 18 of 64 complete · 0 in progress · 46 open**
+**Progress: 18 of 65 complete · 0 in progress · 47 open**
 
-| Phase | Done | Open |
-|---|---|---|
-| P0 — easy wins | 11 | 1 |
-| P1 — fill gaps | 6 | 30 |
-| P2 — kits & suites | 1 | 12 |
-| P3 — big bets | 0 | 4 |
+| Phase | Done | Open | Total |
+|---|---|---|---|
+| P0 — easy wins | 11 | 2 | 13 |
+| P1 — fill gaps | 6 | 29 | 35 |
+| P2 — kits & suites | 1 | 12 | 13 |
+| P3 — big bets | 0 | 4 | 4 |
+| **all** | **18** | **47** | **65** |
 
 ### Phase 0 — easy wins
 
 - [x] **P0-01** ripsecrets secret scan in forge CI — done 2026-12-11, forge `fc70fef` (`.github/workflows/secret-scan.yml`, `.secretsignore`)
 - [x] **P0-02** ruff lint ratchet in forge CI — done 2026-12-11, forge `fc70fef` (`ruff.toml`, `tools/ruff-baseline.txt` = 329). Fleet-wide rollout still open as P1-14
-- [ ] **P0-03** tokei LOC/language metrics feeding `dashboard` and `registry`
+- [x] **P0-03** tokei metrics — done 2026-12-11, dashboard `e7efbd9` + card `f4f663e` + `a30161a`: `tools/loc-metrics.py`, weekly `loc.yml`, 202 repos, page card reads `loc.json`
 - [x] **P0-04** page capture in All4ONE — done 2026-12-11, All4ONE `7c798f3`: `page-save` tool (the 410th), monolith-driven, local-file path works offline. `a2z`/`kosh` capture **closed as not-a-fit**: a2z is a browser app (CORS makes page capture a JS reimplementation of monolith) and kosh is deliberately offline — a capture command would bring the network into the one tool built to avoid it
 - [x] **P0-05** webclaw as the ingest path — done 2026-12-11, `knowledge` `f545731`: `scripts/ingest_url.py` → `notes/` with provenance, index extended, 7 tests. markdown-kit ingest still open
 - [x] **P0-06** gettext flow beside web-kit i18n — done 2026-12-11, web-kit `7a74ca2`: `tools/i18n.mjs` (extract/merge/check), 8 tests, CI gate. Kit's own hi/gu seeded, not lost
 - [x] **P0-07** graphicle into Samhati — done 2026-12-11, Samhati `2c61b3e`: `code_graph` tool (read tier, 5 tests, 438 suite green). Wired as a tool, not an MCP client — Samhati exposes MCP, it does not consume it yet
 - [ ] **P0-08** four All4ONE tools ported: find, size tree, replace, ports
-- [x] **P0-09** typst probe — done 2026-12-11: 164 ms, 2 pages, Hindi + Gujarati render correctly (see PROGRESS.md)
+- [ ] **P0-13** provenant licence/copyright scan across the fleet — promoted from "candidate" in Part 7 to a real task
+- [x] **P0-09** typst probe — done 2026-12-11: 164 ms for 2 pages, Hindi and Gujarati render correctly with no tofu (evidence in PROGRESS.md; no repo changed)
 - [x] **P0-10** typos spell gate — done 2026-12-11, forge `0528f1a` (`_typos.toml` with declared vocabulary, zero baseline)
 - [x] **P0-11** hyperfine harness — done 2026-12-11, kosh `7a77ea5` (`bench/bench.py` + README); first run reproduces the FINDINGS order of magnitude
 - [x] **P0-12** minisign release signing — done 2026-12-11, app-builder `26c22f5`: `tools/sign_release.py`, 6 tests, verified end to end with minisign 2.0.1. Not Authenticode — the manifest says so
@@ -336,6 +377,15 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P1-24** base-bench: hyperfine as the measurement engine
 - [x] **P1-25** profile-kit languages from real LOC — done 2026-12-11, profile-kit `fe46d44`: `tools/loc-card.py` renders the panel from loc.json, no token, deterministic. Replaces the metrics plugin that reported bytes and failed silently
 - [ ] **P1-26** NIDHI / corpus-extendum / app-memory: document ingest and search
+- [x] **P1-27** Pages for TaskMeet and app-doc-diff — done 2026-12-11: **neither was blocked**; both report `status: built` and both READMEs were stale (TaskMeet `0fbe035`, app-doc-diff `f954b0a`)
+- [ ] **P1-28** CLDR palette: frecency, ignore-aware `/find`, `/grep`, `/ls` rendering, calculator functions, a measured summon→paint budget, `/web` capture, `/ps`
+- [ ] **P1-29** classical-text readers: search and lift text out of the source books (MATERIA-MEDICA-BUILDER, app-organon-reader, app-thermals, open-materia-medica)
+- [ ] **P1-30** faztest: crabz as the multi-threaded Brotli reference, hyperfine as the harness
+- [ ] **P1-31** lan-kit family: miniserve for "send a file to the room"
+- [ ] **P1-32** app-endpoints and sui: webclaw to keep 2,214 entries current, localix provider abstraction
+- [ ] **P1-33** TTB: restore the formatter, signing and spreadsheet tools its audit removed (dprint, rpgp/minisign, qsv); point PDF tools at `offline-pdf-toolkit`
+- [ ] **P1-34** UniRep: prebuilt inverted index from search-kit instead of scanning a WASM SQLite with no FTS5
+- [x] **P1-35** limitations verified against code — done 2026-12-11: 28 claims checked against ROADMAP/CHANGELOG/tree, **7 stale**, and six documents corrected in the repos themselves (pico `b153dcc`, lexora `0c3bfa1`, feather `a223da9`, TaskMeet `0fbe035`, app-doc-diff `f954b0a`, GENTOOL `844e5cc`). See REPO-SWEEP.md → P1-35
 
 ### Phase 2 — new kits and suites
 
