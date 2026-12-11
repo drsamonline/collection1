@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 0 of 31 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living). Tick a box there and update this line whenever a task lands.
+**Progress: 3 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -232,6 +232,9 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 | P0-07 | Run graphicle as an MCP server and connect Samhati to it for repo map + impact queries | Samhati | [graphicle](https://github.com/graphicle-ai/graphicle) | Samhati answers "who calls this function" with a file:line citation |
 | P0-08 | Port four All4ONE tools one-for-one: find (fd), size tree (dust), replace (sd), ports (portr) | All4ONE, savehorse | [fd](https://github.com/sharkdp/fd), [dust](https://github.com/bootandy/dust), [sd](https://github.com/chmln/sd), [portr](https://github.com/Brutus1066/portr) | Each tool matches the original on its documented flags |
 | P0-09 | Probe typst on the hardest real document you have (an `abhilekh` accreditation set) and time it | abhilekh | [typst](https://github.com/typst/typst) | One document rendered to PDF, timing recorded, decision made on P2-01 |
+| P0-10 | Add a `typos` spell gate to CI (crate, one binary, fixes identifiers too) | all repos | [typos](https://github.com/crate-ci/typos) | CI red on a planted typo; existing typos listed, not fixed |
+| P0-11 | Add hyperfine as the benchmark harness for every CHCE ratio claim | kosh, heavenzip, audit | [hyperfine](https://github.com/sharkdp/hyperfine) | One codec re-measured with warmup and 10 runs, numbers published |
+| P0-12 | Sign release artefacts with minisign and publish the public key | app-builder, control-panel | [minisign](https://github.com/jedisct1/minisign) | A download verifies against a published key |
 
 ### Phase 1 — Fill the gaps in repos you already have (2–3 weeks)
 
@@ -247,6 +250,9 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 | P1-08 | `code-kit` consumers get a side-by-side diff view | code-kit consumers, audit | [delta](https://github.com/dandavison/delta) |
 | P1-09 | Forge gains a scheduler: cron tasks, typed steps, retries, parallel steps | Forge | [tasklet](https://github.com/stav121/tasklet) |
 | P1-10 | markdown-kit gains diagram blocks rendered by lini, using art-kit palettes | markdown-kit, art-kit | [lini](https://github.com/monfa-red/lini) |
+| P1-11 | Adopt qsv as the CSV engine behind All4ONE's CSV tools and HMS import | All4ONE, HMS | [qsv](https://github.com/dathere/qsv) |
+| P1-12 | Document search inside PDFs/DOCX/EPUB for feather, `knowledge` and HMS attachments | feather, knowledge, HMS | [ripgrep-all](https://github.com/phiresky/ripgrep-all) |
+| P1-13 | Any-file → markdown ingest (PDF, DOCX, PPTX, XLSX, HTML, images) | markdown-kit, knowledge | [anymd](https://github.com/SylphxAI/anymd) |
 
 ### Phase 2 — New kits and suites (1–2 months)
 
@@ -260,6 +266,8 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 | P2-06 | Decide and, if greenlit, start **app-data-workbench** | Offline SQL/DataFrame bench for clinic and audit data | [polars](https://github.com/pola-rs/polars), [dbx](https://github.com/t8y2/dbx), [nushell](https://github.com/nushell/nushell) |
 | P2-07 | Map the overlap between `trestle`, ULTIMATE-WINDOWS-OPTIMIZER and GENTOOL; pick one engine | One Windows-care engine, two front ends | [RustWTM](https://github.com/rustwtm/rustwtm), [VoidTweaker](./VoidTweaker/), [app-uninstaller](https://github.com/ducaoya/app-uninstaller), [itsukiManager](https://github.com/AlejandroBast/itsukiManager) |
 | P2-08 | `weft8-hardware` gains browser ↔ USB device bridging | Hardware demos in the browser | [awawausb](https://github.com/camil686/awawausb) |
+| P2-09 | Fold the round-2 data sources into app-data-workbench's design (DuckLocal's shape, qsv, polars) | The bench opens CSV/Parquet/JSON and answers a question in one screen | [DuckLocal](https://github.com/JetSquirrel/DuckLocal), [qsv](https://github.com/dathere/qsv), [polars](https://github.com/pola-rs/polars) |
+| P2-10 | Evaluate microsoft/mxc as the Windows answer to Samhati's `exec` sandbox (it is the missing half of decision 2) | Either a spec or a rejection with reasons | [mxc](https://github.com/microsoft/mxc) |
 
 ### Phase 3 — Big bets (only after Phase 2 proves out)
 
@@ -276,26 +284,29 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 0 of 31 complete · 0 in progress · 31 open**
+**Progress: 3 of 40 complete · 0 in progress · 37 open**
 
 | Phase | Done | Open |
 |---|---|---|
-| P0 — easy wins | 0 | 9 |
-| P1 — fill gaps | 0 | 10 |
-| P2 — kits & suites | 0 | 8 |
+| P0 — easy wins | 3 | 9 |
+| P1 — fill gaps | 0 | 14 |
+| P2 — kits & suites | 0 | 10 |
 | P3 — big bets | 0 | 4 |
 
 ### Phase 0 — easy wins
 
-- [ ] **P0-01** ripsecrets pre-commit hook in Forge template, then fleet-wide
-- [ ] **P0-02** ruff lint + format gate in CI for every Python repo
+- [x] **P0-01** ripsecrets secret scan in forge CI — done 2026-12-11, forge `fc70fef` (`.github/workflows/secret-scan.yml`, `.secretsignore`)
+- [x] **P0-02** ruff lint ratchet in forge CI — done 2026-12-11, forge `fc70fef` (`ruff.toml`, `tools/ruff-baseline.txt` = 329). Fleet-wide rollout still open as P1-14
 - [ ] **P0-03** tokei LOC/language metrics feeding `dashboard` and `registry`
 - [ ] **P0-04** monolith vendored into All4ONE; page capture in `a2z`
 - [ ] **P0-05** webclaw CLI as URL→markdown path in markdown-kit and `knowledge`
 - [ ] **P0-06** gettext flow + coverage report beside web-kit i18n
 - [ ] **P0-07** graphicle MCP wired into Samhati for repo map and impact
 - [ ] **P0-08** four All4ONE tools ported: find, size tree, replace, ports
-- [ ] **P0-09** typst probe on a real `abhilekh` document, with timing
+- [x] **P0-09** typst probe — done 2026-12-11: 164 ms, 2 pages, Hindi + Gujarati render correctly (see PROGRESS.md)
+- [ ] **P0-10** typos spell gate in CI
+- [ ] **P0-11** hyperfine as the benchmark harness for CHCE claims
+- [ ] **P0-12** minisign release signing
 
 ### Phase 1 — fill the gaps
 
@@ -309,6 +320,10 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P1-08** side-by-side diff view for code-kit consumers
 - [ ] **P1-09** Forge scheduler (cron, typed steps, retries, parallel)
 - [ ] **P1-10** markdown-kit diagram blocks via lini
+- [ ] **P1-11** qsv as the CSV engine for All4ONE and HMS import
+- [ ] **P1-12** document search (PDF/DOCX/EPUB) for feather, knowledge, HMS
+- [ ] **P1-13** any-file → markdown ingest for markdown-kit and knowledge
+- [ ] **P1-14** roll the ruff ratchet out from forge to every Python repo
 
 ### Phase 2 — new kits and suites
 
@@ -320,6 +335,8 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P2-06** app-data-workbench: decision recorded, work started if greenlit
 - [ ] **P2-07** Windows-care overlap mapped; one engine chosen
 - [ ] **P2-08** `weft8-hardware` USB bridging
+- [ ] **P2-09** app-data-workbench design absorbs the round-2 data sources
+- [ ] **P2-10** microsoft/mxc evaluated for Samhati's Windows `exec` sandbox
 
 ### Phase 3 — big bets
 
@@ -335,7 +352,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 Nothing below blocks Phase 0. Answer when you reach the phase that needs it.
 
 1. **Terminal app (P2-05).** Build `app-terminal`, or leave terminals out of the suite? *Default if no answer: defer to Phase 3.*
-2. **Sandboxing (P1-01/P2-04).** Firecracker needs Linux + KVM; the fleet is Windows-first. Choose: (a) a Linux-only sandbox service, (b) a Windows job-object/AppContainer jail, (c) both behind one interface, (d) defer. *Default: (b) spec first, revisit firecracker after.*
+2. **Sandboxing (P1-01/P2-04/P2-10).** Firecracker needs Linux + KVM; the fleet is Windows-first. Round 2 found **microsoft/mxc** — a Microsoft sandbox for running untrusted code (model output, plugins) **on Windows** — which is the option that was missing when this question was written. Choose: (a) a Linux-only firecracker service, (b) a Windows job-object/AppContainer jail, (c) mxc on Windows + firecracker on Linux behind one interface, (d) defer. *Default: (c) — it is the only combination that covers both platforms with maintained code.*
 3. **print-kit vs extending offline-pdf-toolkit.** A new kit (P2-01) or a tab inside the existing toolkit? *Default: new kit, toolkit keeps editing.*
 4. **Windows consolidation (P2-07).** Is `trestle` the engine with ULTIMATE-WINDOWS-OPTIMIZER as a profile pack, or the other way round? *Default: trestle is the engine.*
 5. **Which new repos to greenlight** — app-terminal, app-data-workbench, app-corpus, or none this quarter?
@@ -358,3 +375,70 @@ Nothing below blocks Phase 0. Answer when you reach the phase that needs it.
 **Terminals & editors** — [alacritty](https://github.com/alacritty/alacritty), [wezterm](https://github.com/wezterm/wezterm), [zellij](https://github.com/zellij-org/zellij), [helix](https://github.com/helix-editor/helix)
 
 **Platform & experiments** — [firecracker](https://github.com/firecracker-microvm/firecracker), [fractalide](https://github.com/fractalide/fractalide), [kdash](https://github.com/kdash-rs/kdash), [flowgger](https://github.com/awslabs/flowgger)
+
+---
+
+## Part 7 — Round-2 sources from awesome-rust and the r/rust thread
+
+Two lists were mined on 2026-12-11: [awesome-rust](https://github.com/rust-unofficial/awesome-rust) (2,183 catalogued entries) and the r/rust thread ["What are your favorite (simple) open source tools written in Rust?"](https://www.reddit.com/r/rust/comments/16g38gp/what_are_your_favorite_simple_open_source_tools/) (327 points, 122 comments).
+
+**Method.** Every entry was filtered against the fleet: does it fill a gap a repo of yours actually has, can it run offline, is it a single binary or a small library, is the licence usable? Entries already in the collection were dropped. That left 31 candidates out of ~2,300. The thread's own list was mostly already covered by the first 56 — its unique contribution was `atuin`, `hyperfine`, `typos`, `difftastic`, `minisign`, `miniserve`, `rustdesk` and `mask`.
+
+### Tier A — adopt, high fit
+
+| Source | What it is | Home in the fleet | New task |
+|---|---|---|---|
+| [microsoft/mxc](https://github.com/microsoft/mxc) | Microsoft's sandbox for running untrusted code — model output, plugins, tool calls — **on Windows** | Samhati `exec` tier; answers the Windows half of the sandbox question | P2-10 |
+| [qsv](https://github.com/dathere/qsv) | High-performance CSV toolkit: slice, index, join, stats, SQL, 50+ commands | All4ONE CSV tools, HMS imports, `audit` metrics | P1-11 |
+| [ripgrep-all](https://github.com/phiresky/ripgrep-all) | ripgrep that also searches inside PDFs, EPUB, DOCX, XLSX | feather, `knowledge`, HMS attachment search | P1-12 |
+| [anymd](https://github.com/SylphxAI/anymd) | Any file — PDF, DOCX, PPTX, XLSX, EPUB, HTML, images — to markdown | markdown-kit, `knowledge` ingest | P1-13 |
+| [DuckLocal](https://github.com/JetSquirrel/DuckLocal) | Native desktop workspace for querying CSV, Parquet, JSON | app-data-workbench's shape (P2-06) | P2-09 |
+| [typos](https://github.com/crate-ci/typos) | Spell checker for source and docs; fixes identifiers, not just prose | every repo's CI | P0-10 |
+| [hyperfine](https://github.com/sharkdp/hyperfine) | Command-line benchmark harness with warmup and statistics | every CHCE ratio claim | P0-11 |
+| [minisign](https://github.com/jedisct1/minisign) | Ed25519 signing for release artefacts | app-builder, control-panel | P0-12 |
+| [ast-grep](https://github.com/ast-grep/ast-grep) | Structural code search and rewrite (AST, not regex) | Samhati refactors, graphicle complement | Phase 3 |
+| [HasteHealth](https://github.com/HasteHealth/HasteHealth) | FHIR R4 clinical data repository | HMS interoperability — the one thing HMS cannot do today | Phase 3 |
+| [rustdesk](https://github.com/rustdesk/rustdesk) | Self-hosted remote desktop | HMS support desk, offline, no TeamViewer | Phase 3 |
+| [provenant](https://github.com/getprovenant/provenant) | Licence and copyright scanner for a whole tree | `audit` across 213 repos, complements forge's `licence.yml` | P0-13 candidate |
+
+### Tier B — adopt if the phase needs it
+
+| Source | What it is | Where it would go |
+|---|---|---|
+| [yazi](https://github.com/sxyazi/yazi) | Fast async TUI file manager | better reference than `nfm` for CLDR/All4ONE file views |
+| [kingfisher](https://github.com/mongodb/kingfisher) | Secret detection with live validation | `audit`, beyond ripsecrets' pattern-only scan |
+| [difftastic](https://github.com/Wilfred/difftastic) | Structural diff that understands syntax | code review pages, next to `delta` |
+| [atuin](https://github.com/atuinsh/atuin) | Shell history in SQLite, searchable | dev environment; a data source for `dashboard` |
+| [miniserve](https://github.com/svenstaro/miniserve) | Serve a directory over HTTP, with upload | lan-kit utility, All4ONE |
+| [crabz](https://github.com/sstadick/crabz) | Multi-threaded compression CLI | CHCE benchmark reference |
+| [zola](https://github.com/getzola/zola) | Static site generator in one binary | docs sites, if the custom build is dropped |
+| [chipmunk](https://github.com/esrlabs/chipmunk) | Native log-file analyser | HMS logs, beside flowgger |
+| [rustrak](https://github.com/rustrak/rustrak) | Sentry-compatible error tracking | `app-monitor` |
+| [mq](https://github.com/harehare/mq) | Markdown processing with jq-like syntax | markdown-kit |
+| [sem](https://github.com/ataraxy-labs/sem) | Entity-level semantic version control and impact analysis | Samhati, graphicle |
+| [bandwhich](https://github.com/imsnif/bandwhich) | Per-process bandwidth monitor | All4ONE network tools |
+| [Raspirus](https://github.com/Raspirus/Raspirus) | Rules-based malware scanner | All4ONE security tools |
+| [cotp](https://github.com/replydev/cotp) | Encrypted TOTP/HOTP authenticator CLI | crypto-kit |
+| [espanso](https://github.com/espanso/espanso) | Cross-platform text expander | All4ONE utility |
+| [bustd](https://github.com/bustd/bustd) | OOM process killer daemon | savehorse `pulse` |
+| [sabiql](https://github.com/riii111/sabiql) | Driverless Vim-first DB TUI | HMS DB admin |
+| [sqlkit](https://github.com/geek-fun/sqlkit) | Agentic SQL GUI for 70+ engines | dbx alternative for app-data-workbench |
+
+### Tier C — read, do not adopt
+
+| Source | Why not |
+|---|---|
+| [spacedrive](https://github.com/spacedriveapp/spacedrive) | Distributed virtual filesystem — a platform, not a tool. Wrong scale |
+| [quickwit](https://github.com/quickwit-oss/quickwit), [vector](https://github.com/vectordotdev/vector), [parseable](https://github.com/parseablehq/parseable) | Log platforms for fleets of servers; HMS is one LAN server |
+| [zed](https://github.com/zed-industries/zed), [lapce](https://github.com/lapce/lapce) | Editor platforms. `helix` already showed this is not the fleet's fight |
+| [feroxbuster](https://github.com/epi052/feroxbuster), [rustscan](https://github.com/bee-san/RustScan), [sniffglue](https://github.com/kpcyrd/sniffglue) | Offensive tooling; All4ONE ships diagnostics, not attack tools |
+| [nushell](https://github.com/nushell/nushell) plugins, [pijul](https://pijul.org), [gitoxide](https://github.com/GitoxideLabs/gitoxide) | Replacing git or a shell is a migration, not an integration |
+| [ruffle](https://github.com/ruffle-rs/ruffle), [psst](https://github.com/jpochyla/psst), [spotify-tui](https://github.com/Rigellute/spotify-tui) | No fit with the fleet's purpose |
+
+### What the two lists changed in the plan
+
+1. **The sandbox question has an answer that did not exist when Part 5 was written.** `microsoft/mxc` runs untrusted code on Windows. Decision 2 now offers (c): mxc on Windows, firecracker on Linux, one interface. That is the recommended default.
+2. **Three new Phase 0 items** — typos, hyperfine, minisign — because each is a day's work and each removes a class of doubt (spelling drift, unmeasured claims, unsigned downloads).
+3. **Three new Phase 1 items** — qsv, ripgrep-all, anymd — because they convert existing repos from "handles text" to "handles the documents clinics actually have".
+4. **One new Phase 2 item** — DuckLocal's shape for the data workbench — which makes P2-06 cheaper to start.
+5. **Nothing was removed.** None of the round-2 sources beats an existing plan item; they extend it.

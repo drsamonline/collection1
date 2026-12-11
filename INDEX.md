@@ -3,6 +3,7 @@
 56 projects · 27,543 files · 341.9 MB. Each folder is one upstream repository with the reading-useful parts kept: documentation, build manifests and the core source tree.
 
 > **Integration plan:** what each of these sources can do for the drsamonline fleet — see [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md).
+> **Progress log:** what has been executed so far — see [PROGRESS.md](PROGRESS.md).
 
 ## What is kept / removed
 
