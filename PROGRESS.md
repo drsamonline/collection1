@@ -775,6 +775,35 @@ needs a Rust toolchain this sandbox does not have, so I have not claimed it.
 
 ---
 
+## 2026-12-11 — Findings written back into the repos
+
+A finding that lives only in `collection1` is a finding nobody acting on that repo will read.
+Each stale claim was corrected where it was made, with the evidence and the date in the diff:
+
+| Repo | Document | Corrected | Commit |
+|---|---|---|---|
+| **pico** | `docs/ARCHITECTURE.md` | `Scheduler (future)` → `Scheduler`, with what `packs/schedule.py` does and what a job is not | `b153dcc` |
+| **lexora** | `CONTRIBUTING.md` | "no test suite, linter, or CI" → 52 modules, 716 passed / 13 skipped, real CI; linter still absent; generative testing absent | `0c3bfa1` |
+| **feather** | `README.md` + `ROADMAP.md` | PDF text is selectable; the README had contradicted the roadmap | `a223da9` |
+| **TaskMeet** | `README.md` | Pages is on; the manual step was a one-time prerequisite | `0fbe035` |
+| **app-doc-diff** | `README.md` | the demo is live and works under its subpath | `f954b0a` |
+| **GENTOOL** | `README.md` + `docs/PLATFORM_SUPPORT.md` | measured platform table; exit codes 0/1/2/3 | `844e5cc` |
+
+**HMS, registry and audit needed no correction** — their own docs were accurate, and the stale
+claims were mine. Those were fixed by narrowing the plan (P1-07, P1-09, P1-17) rather than by
+editing a repo that had done nothing wrong.
+
+Two of the corrections carry a caveat that matters more than the correction:
+
+- **lexora** documents what its suite covers *and* what it does not (no Hypothesis, so no
+  shrinking), because a contributor who reads "there is a test suite" and stops will not learn
+  the second half.
+- **pico** states that a job is one command with no dependency ordering — the thing tasklet
+  would still add — so the next cycle does not re-open P1-09 on a false premise in either
+  direction.
+
+---
+
 ## Next up (Phase 0 remainder)
 
 | Task | Why it is next |

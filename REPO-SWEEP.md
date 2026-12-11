@@ -481,6 +481,21 @@ CHANGELOG.md and file tree** — the files that record what actually shipped.
 be tested against code, and two of those (profile-kit, UniRep) are the ones whose claims I
 have already had to soften.
 
+### Documents corrected in the repos themselves
+
+A finding that stays in this repository is a finding nobody acting on that repo will read. Each
+one was written back where it belongs, with the evidence and the date:
+
+| Repo | The document that was wrong | What it said | What it says now | Commit |
+|---|---|---|---|---|
+| **pico** | `docs/ARCHITECTURE.md` | the diagram listed `Scheduler (future)` | `Scheduler`, with a paragraph naming `packs/schedule.py`, its commands and its heartbeat — and stating what a job is *not* (no dependency ordering, no parallel steps, no retry) | `b153dcc` |
+| **lexora** | `CONTRIBUTING.md` | "There is no test suite, linter, or CI configured yet" | 52 test modules · `pytest -q` → 716 passed, 13 skipped · `.github/workflows/ci.yml` green on main · **linter still absent** · the one real gap: generative property testing (invariants use fixed seeds, so nothing is shrunk) | `0c3bfa1` |
+| **feather** | `README.md` | "PDF cannot yet [copy], because hayro hands back a page image" | PDF text is selectable and searchable; the app's search and copy and the CLI's `text`/`find` all use the layer; `ROADMAP.md` annotated with the drift | `a223da9` |
+| **TaskMeet** | `README.md` | "Pages has to be switched on once, by hand" | Pages is on; the token cannot *create* a site, only deploy to one | `0fbe035` |
+| **app-doc-diff** | `README.md` | "not live yet. The build credential cannot create a GitHub Pages site" | live; every asset is a relative reference, so it works under `/app-doc-diff/play/` | `f954b0a` |
+| **GENTOOL** | `README.md` + `docs/PLATFORM_SUPPORT.md` | "CLI cannot start on any non-Windows platform"; "never a traceback" | five Windows-only commands exit 3 with one sentence; bad input exits 2; `build-shim` builds a working DLL on Linux; the platform page now carries the measured table | `844e5cc` |
+| **HMS**, **registry**, **audit** | — | — | **Nothing to correct.** Their own docs are accurate; the stale claims were mine, and the plan was narrowed instead | — |
+
 ### What this pass changes
 
 1. **Three plan items shrink** (P1-09, P1-17, P1-07) — each was written as "build X" where the
