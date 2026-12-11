@@ -1,0 +1,360 @@
+# Integration & Build Plan — 56 sources against the drsamonline fleet
+
+**Created:** 2026-12-11 · **Status:** planning complete, execution not started
+**Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
+**Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
+
+**Progress: 0 of 31 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living). Tick a box there and update this line whenever a task lands.
+
+---
+
+## How to use this file
+
+1. **Part 1** is the verdict on all 56 sources — what each one is and whether it has a home in the fleet.
+2. **Part 2** is the decision material: five tables that answer the five questions asked (integrate, fill a gap, kit impact, new repos, where your own work already wins).
+3. **Part 3** is the order of work: Phase 0 is deliberately easy wins only — every item is a day or less, no new repo, no architecture change.
+4. **Part 4** is the checklist. It is the only part that changes as work proceeds.
+5. **Part 5** lists the decisions I need from you. Everything else in this file can proceed without an answer.
+
+## Method, and what these judgements rest on
+
+- Every source was read from the cleaned tree: README, docs headings, crate/module layout, and for the top candidates the actual module list and CLI surface. Line counts below are real counts from the kept trees.
+- Every target repository was read from its own README (fetched live from GitHub), not from memory.
+- **Effort** is S (≤1 day), M (2–5 days), L (1–3 weeks). **Value** is High / Med / Low, judged against the fleet's stated goals: offline-first, single binary, no telemetry, India-first.
+- Where I say a source "fills a gap", the gap is a capability the target repo's own README does not claim.
+- Where I say your repo is better, the claim is scoped to a named axis — breadth, offline behaviour, domain fit — not a blanket ranking. A blanket "yours is better" would be dishonest: several of these are the reference implementations your tools are ports of.
+- Four sources carry no upstream URL in their archive (`VoidTweaker`, `nfm`, `yal-file-listing`, `tools-forge`). They link to their folder in this repository instead of a URL I cannot verify.
+
+---
+
+## Part 1 — Verdict on all 56 sources
+
+| # | Source | What it is (LOC kept) | Verdict |
+|---|---|---|---|
+| 1 | [Astur](https://github.com/Page011/Astur) | Windows tiling window manager, Rust (109k) | Borrow: Win32 window enumeration + snap/arrange logic for `savehorse pager` |
+| 2 | [RustWTM](https://github.com/rustwtm/rustwtm) | Windows task manager + resource governor, 8 crates (141k) | Borrow: working-set trim, policy engine, dry-run mode → `trestle trim`, `savehorse pulse` |
+| 3 | [VoidTweaker](./VoidTweaker/) | Windows tweaker: registry, services, network, power; Tauri + Rust (3.9k) | Borrow: tweak catalogue + backup/rollback UX → `trestle titan` |
+| 4 | [alacritty](https://github.com/alacritty/alacritty) | GPU terminal emulator, Rust (33k) | Reference only, unless the terminal app (P2-05) is greenlit |
+| 5 | [andromeda](https://github.com/tryandromeda/andromeda) | Embeddable JS/TS runtime in Rust, capability-gated extension crates (62k) | Strong idea match: same "opt-in capabilities" philosophy as your kits → KILN runtime (P3-01) |
+| 6 | [app-uninstaller](https://github.com/ducaoya/app-uninstaller) | Windows uninstaller + residue sweep, Tauri (1.6k) | Direct: the exact job of `trestle uproot` (P1-03) |
+| 7 | [async-graphql](https://github.com/async-graphql/async-graphql) | GraphQL server library for Rust (46k) | Only if a Rust service appears in HMS or `sui`; not now |
+| 8 | [awawausb](https://github.com/camil686/awawausb) | WebUSB bridge: native stub + browser extension (9.5k) | Direct for `weft8-hardware` — hardware into the browser (P2-08) |
+| 9 | [bat](https://github.com/sharkdp/bat) | `cat` with syntax highlighting (13k) | Port pattern into All4ONE/TTB viewers; `syntect` + paging |
+| 10 | [bottom](https://github.com/ClementTsang/bottom) | System monitor TUI (43k) | Borrow: widget/collector design → `savehorse pulse` |
+| 11 | [broot](https://github.com/Canop/broot) | File navigator with tree, fuzzy, previews (37k) | Borrow: tree + preview → CLDR, feather file picker |
+| 12 | [cowork-forge](https://github.com/sopaco/cowork-forge) | Multi-agent dev team: PM / architect / engineer roles (35k) | Borrow: role definitions + artefact gates → Forge (P3-02) |
+| 13 | [dbx](https://github.com/t8y2/dbx) | Desktop DB IDE, 100+ drivers, plugin system (1.6M) | Reference for a data workbench; too heavy to adopt whole |
+| 14 | [delta](https://github.com/dandavison/delta) | Syntax-highlighting diff pager (34k) | Borrow: side-by-side diff rendering → `code-kit` (P1-08) |
+| 15 | [dust](https://github.com/bootandy/dust) | `du` alternative with bars (4.1k) | Direct port target for `savehorse scout` / All4ONE disk tool (P1-06) |
+| 16 | [eva](https://github.com/nerdypepper/eva) | Calculator REPL (1.2k) | Optional: a calculator tool in All4ONE |
+| 17 | [exa](https://github.com/ogham/exa) | `ls` replacement, **archived upstream** (6.9k) | Borrow layout/icons only; its fork is `eza`. Do not adopt as dependency |
+| 18 | [fd](https://github.com/sharkdp/fd) | `find` alternative (5.7k) | Direct port target for `sift` / All4ONE find (P0-08) |
+| 19 | [firecracker](https://github.com/firecracker-microvm/firecracker) | microVM + jailer + seccomp (141k) | Borrow the isolation model for Samhati's `exec` tier (P1-01, P2-04) |
+| 20 | [flowgger](https://github.com/awslabs/flowgger) | Log collector: decoders + encoders + sinks (7.6k) | Borrow: RFC5424/LTSV/JSON encoders → HMS audit log, `app-monitor` |
+| 21 | [fractalide](https://github.com/fractalide/fractalide) | Dataflow-graph service platform, Nix + Racket + Rust (3.5k Rust) | Read for concepts only; dated. `pico` already has the better model |
+| 22 | [graphicle](https://github.com/graphicle-ai/graphicle) | Code graph + agent memory over MCP, cited to file:line (343k) | **Highest-value single source.** Drop-in MCP server for Samhati (P0-07) |
+| 23 | [helix](https://github.com/helix-editor/helix) | Modal editor (100k) | No home. Reference for LSP/DAP client design only |
+| 24 | [itsukiManager](https://github.com/AlejandroBast/itsukiManager) | Windows disk-space manager: MFT scan, duplicates, SMART (11k) | Direct: `trestle vanish` / disk tool in All4ONE (P1-03) |
+| 25 | [kdash](https://github.com/kdash-rs/kdash) | Kubernetes TUI dashboard (30k) | No fit — the fleet runs no k8s |
+| 26 | [kwant](https://github.com/alexsergivan/kwant) | Self-hosted AI bot team, MCP, approval gates (372k) | Borrow: approval-gate UX → Samhati; bot delegation → Forge (P3-02) |
+| 27 | [lini](https://github.com/monfa-red/lini) | Text → themeable SVG compiler, agent-authorable (91k) | New kit material: diagrams as source (P2-03) |
+| 28 | [localix-cli](https://github.com/localixai/localix-cli) | Terminal coding agent, ACP, providers, plugins (83k) | Borrow: ACP editor bridge + provider abstraction → Samhati (P1-02) |
+| 29 | [lsd](https://github.com/lsd-rs/lsd) | `ls` deluxe: icons, tree, themes (13k) | Port pattern → CLDR listing, All4ONE (P0-08) |
+| 30 | [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers) | gettext workflow for mdBook + coverage report (6.5k) | Direct: the gettext side `web-kit` i18n lacks (P0-06) |
+| 31 | [monolith](https://github.com/Y2Z/monolith) | Page → one self-contained HTML file (19k) | Direct: `a2z`/`kosh` capture, knowledge archiving (P0-04) |
+| 32 | [nfm](./nfm/) | TUI file manager + editor, Rust (1.8k) | Optional TTB/All4ONE tool; low priority |
+| 33 | [nushell](https://github.com/nushell/nushell) | Structured-data shell (429k) | Reference for a structured pipeline in `pico`; not adoptable whole |
+| 34 | [polars](https://github.com/pola-rs/polars) | DataFrame + SQL engine, Python bindings (638k Rust) | Direct for HMS reporting and `audit` metrics (P1-07) |
+| 35 | [portr](https://github.com/Brutus1066/portr) | Port inspector + process killer (6.5k) | Direct All4ONE/trestle tool (P0-08) |
+| 36 | [procs](https://github.com/dalance/procs) | `ps` replacement (17k) | Borrow column/format design → `savehorse pulse` |
+| 37 | [rip](https://github.com/nivekuil/rip) | `rm` with a graveyard, recoverable (0.6k) | Borrow: safe-delete semantics → `savehorse aegis` |
+| 38 | [ripgrep](https://github.com/BurntSushi/ripgrep) | Recursive regex search (50k) | Adopt as library (`grep` crates) → `code-kit`, Samhati grep (P0-07) |
+| 39 | [ripsecrets](https://github.com/sirwart/ripsecrets) | Pre-commit secret scanner (0.9k) | Direct: fleet-wide pre-commit guard (P0-01) |
+| 40 | [ruff](https://github.com/astral-sh/ruff) | Python linter/formatter + type checker (802k) | Direct: CI quality gate across the Python fleet (P0-02) |
+| 41 | [rust-fire](https://github.com/aisk/rust-fire) | Macro turning a function into a CLI (0.9k) | Small ergonomic win inside `trestle`/`savehorse` (S) |
+| 42 | [rustregistry](https://github.com/ersinkoc/rustregistry) | Windows registry inspect/repair with undo (37k) | Borrow: registry diff + backup/undo → `trestle titan`, GENTOOL (P1-04) |
+| 43 | [sd](https://github.com/chmln/sd) | Find & replace CLI (1.6k) | Port target for `savehorse sift` (P0-08) |
+| 44 | [starship](https://github.com/starship/starship) | Cross-shell prompt (57k Rust, 168k md) | No product fit; optional for the dev environment |
+| 45 | [tasklet](https://github.com/stav121/tasklet) | Async cron scheduler for Tokio: typed steps, parallel, retries (15k) | Borrow: scheduling model → `pico`, Forge scheduled workflows (P1-09) |
+| 46 | [tokei](https://github.com/XAMPPRocky/tokei) | LOC counter by language (4.8k) | Direct: fleet metrics for `dashboard`, `registry`, `audit` (P0-03) |
+| 47 | [tools-forge](./tools-forge/) | "Keys Tools": terminal games, fetch, dashboards, science viz (9.2k) | Ideas for TTB/TOOLWORKS; nothing to port wholesale |
+| 48 | [topgrade](https://github.com/topgrade-rs/topgrade) | Upgrade-everything CLI (17k) | Borrow: step registry pattern → `savehorse pulse` maintenance |
+| 49 | [typst](https://github.com/typst/typst) | Typesetting system: compiler, layout, PDF/SVG/HTML (154k) | **Biggest structural win.** Print engine for `abhilekh`, HMS, `book-kit`, `export-kit` (P2-01) |
+| 50 | [webclaw](https://github.com/0xMassi/webclaw) | URL → clean markdown/JSON; CLI, MCP server, server (67k) | Direct: Samhati fetch tool, `knowledge` ingest, `markdown-kit` (P0-05) |
+| 51 | [wezterm](https://github.com/wezterm/wezterm) | GPU terminal + multiplexer, Lua config (188k) | Reference for the terminal app (P2-05) |
+| 52 | [xcp](https://github.com/tarka/xcp) | Extended `cp` with progress (3.4k) | Minor: `savehorse arc` copy UX |
+| 53 | [xh](https://github.com/ducaale/xh) | HTTPie-compatible HTTP client (10k) | All4ONE network diagnostics; Samhati HTTP tool (S) |
+| 54 | [yal-file-listing](./yal-file-listing/) | Small `ls` clone with icons (0.6k) | Nothing — `lsd`/`exa` cover this better |
+| 55 | [zellij](https://github.com/zellij-org/zellij) | Terminal workspace/multiplexer, WASM plugins (567k) | WASM plugin model is worth studying; terminal app (P2-05) |
+| 56 | [zoxide](https://github.com/ajeetdsouza/zoxide) | Smarter `cd` with frecency (2.8k) | Borrow: frecency ranking → CLDR jump-to, All4ONE |
+
+---
+
+## Part 2 — The five decision tables
+
+### 2.1 Direct integration into existing repos
+
+| Source | Target repo | What to take | Effort | Value |
+|---|---|---|---|---|
+| [graphicle](https://github.com/graphicle-ai/graphicle) | Samhati | Its MCP server as the repo-map provider: functions, callers, impact, memory — cited to file:line | M | High |
+| [webclaw](https://github.com/0xMassi/webclaw) | Samhati, `knowledge`, markdown-kit | URL → clean markdown/JSON as the fetch tool instead of raw HTML | S | High |
+| [monolith](https://github.com/Y2Z/monolith) | `a2z`, `kosh`, `knowledge` | Single-file page capture with inlined assets + CSP handling | S | High |
+| [typst](https://github.com/typst/typst) | `abhilekh`, HMS, book-kit, export-kit | Typesetting engine as the print path for reports, accreditation documents, books | M | High |
+| [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers) | web-kit, book-kit | gettext extraction/normalisation + translation-coverage report | S | High |
+| [ripsecrets](https://github.com/sirwart/ripsecrets) | Forge template, all repos | Pre-commit secret scan (the one thing that must never regress) | S | High |
+| [ruff](https://github.com/astral-sh/ruff) | CI of every Python repo | Lint + format gate, one binary, no config drift | S | High |
+| [tokei](https://github.com/XAMPPRocky/tokei) | `dashboard`, `registry`, `audit` | LOC/language metrics per repo, generated at build time | S | High |
+| [polars](https://github.com/pola-rs/polars) | HMS, `audit` | DataFrame + SQL layer for reports and metric joins | M | High |
+| [app-uninstaller](https://github.com/ducaoya/app-uninstaller) | `trestle` (`uproot`) | Residue sweep paths and force-uninstall flow | S | High |
+| [itsukiManager](https://github.com/AlejandroBast/itsukiManager) | `trestle` (`vanish`), All4ONE | MFT-based disk scan, duplicate detection, SMART readout | M | High |
+| [RustWTM](https://github.com/rustwtm/rustwtm) | `trestle` (`trim`), savehorse (`pulse`) | Working-set trim, governor policy engine, dry-run mode | M | High |
+| [VoidTweaker](./VoidTweaker/) | `trestle` (`titan`) | Tweak catalogue (registry/services/network/power) + backup/rollback | S | High |
+| [rustregistry](https://github.com/ersinkoc/rustregistry) | `trestle` (`titan`), GENTOOL | Registry diff, verified backups, undo | M | High |
+| [firecracker](https://github.com/firecracker-microvm/firecracker) | Samhati | Jailer + seccomp isolation model for the `exec` tier | L | High |
+| [localix-cli](https://github.com/localixai/localix-cli) | Samhati, `ai-bridge` | ACP editor bridge; provider abstraction | M | High |
+| [lini](https://github.com/monfa-red/lini) | art-kit, markdown-kit, `knowledge` | Text → themeable SVG compiler; agent-authoring brief | M | High |
+| [awawausb](https://github.com/camil686/awawausb) | `weft8-hardware` | WebUSB native stub pattern (hardware ↔ browser) | M | High |
+| [fd](https://github.com/sharkdp/fd), [dust](https://github.com/bootandy/dust), [sd](https://github.com/chmln/sd), [portr](https://github.com/Brutus1066/portr) | All4ONE, savehorse (`sift`, `scout`) | Four behaviours worth porting one-for-one | S each | High |
+| [lsd](https://github.com/lsd-rs/lsd), [exa](https://github.com/ogham/exa), [broot](https://github.com/Canop/broot), [zoxide](https://github.com/ajeetdsouza/zoxide), [bat](https://github.com/sharkdp/bat) | CLDR, All4ONE, feather | Icon/theme grid, tree + preview, frecency jump, syntax-highlighted paging | M | Med |
+| [tasklet](https://github.com/stav121/tasklet) | `pico`, Forge | Cron + typed parallel steps + retry/timeout model | M | Med |
+| [cowork-forge](https://github.com/sopaco/cowork-forge), [kwant](https://github.com/alexsergivan/kwant) | Forge, Samhati | Role definitions, artefact gates, approval-gate UX | M | Med |
+| [flowgger](https://github.com/awslabs/flowgger) | HMS, `app-monitor` | Structured encoders (RFC5424, LTSV, JSON) + sink fan-out | S | Med |
+| [delta](https://github.com/dandavison/delta) | `code-kit` consumers, `audit` | Side-by-side diff rendering for review pages | S | Med |
+| [procs](https://github.com/dalance/procs), [bottom](https://github.com/ClementTsang/bottom) | savehorse (`pulse`), `app-monitor` | Column/format design; collector + widget split | M | Med |
+| [topgrade](https://github.com/topgrade-rs/topgrade) | savehorse (`pulse`), `trestle` | Step-registry pattern for "update everything" | S | Med |
+| [xh](https://github.com/ducaale/xh) | All4ONE, Samhati | HTTP client UX and diagnostics output | S | Med |
+| [rip](https://github.com/nivekuil/rip), [xcp](https://github.com/tarka/xcp) | savehorse (`aegis`, `arc`) | Recoverable delete; progress-reporting copy | S | Med |
+| [rust-fire](https://github.com/aisk/rust-fire) | `trestle`, savehorse | Function → CLI macro for internal tools | S | Med |
+| [andromeda](https://github.com/tryandromeda/andromeda) | KILN, `weft8-kit` | Capability-gated embedded JS runtime for generated apps | L | Med |
+| [nushell](https://github.com/nushell/nushell), [dbx](https://github.com/t8y2/dbx) | new data workbench (2.5) | Structured pipelines; driver abstraction + schema browser | L | Med |
+| [async-graphql](https://github.com/async-graphql/async-graphql) | HMS, `sui` | Only if a Rust service layer is added | M | Low |
+| [tools-forge](./tools-forge/) | TTB, TOOLWORKS | Ideas for terminal-native tools | S | Low |
+| [helix](https://github.com/helix-editor/helix), [kdash](https://github.com/kdash-rs/kdash), [fractalide](https://github.com/fractalide/fractalide), [starship](https://github.com/starship/starship), [eva](https://github.com/nerdypepper/eva), [yal-file-listing](./yal-file-listing/), [nfm](./nfm/) | — | No action. Documented so the list stays honest | — | — |
+
+### 2.2 Missing features in repos you already have
+
+| Repo | The gap | Source that fills it |
+|---|---|---|
+| Samhati | Repo map is grep-shaped; no callers/impact graph, no decision memory | graphicle |
+| Samhati | No editor-side protocol (ACP); it is terminal/CI first | localix-cli |
+| Samhati | `exec` tier runs commands on the host — blast-radius scoring, but no kernel isolation | firecracker (jailer/seccomp) |
+| Samhati | Fetch returns raw HTML | webclaw |
+| HMS | No analytics or reporting layer over the case/OPD data | polars |
+| HMS | No structured audit-log sink | flowgger |
+| HMS | No DB admin/browse view for the server-owned database | dbx (patterns, not the whole app) |
+| web-kit | Runtime i18n (EN/HI/GU) exists; no extraction, no coverage report, no translator handoff | mdbook-i18n-helpers |
+| markdown-kit | Cannot ingest a URL or a saved page | webclaw + monolith |
+| markdown-kit | No diagrams in a document | lini |
+| book-kit, `abhilekh` | Print output relies on HTML + print CSS; no real typesetting engine | typst |
+| offline-pdf-toolkit | 27 tools that edit PDFs; cannot author one | typst |
+| export-kit | No vector/PDF authoring path | typst |
+| CLDR | File listing and preview are shallow | lsd, exa, broot, zoxide |
+| All4ONE | 409 tools, but each is thinner than its dedicated equivalent | fd, dust, sd, portr, xh |
+| savehorse (`sift`, `scout`, `pulse`) | Ported behaviours can be sharpened against the originals | fd, ripgrep, dust, procs, bottom |
+| trestle (`uproot`, `vanish`, `titan`) | Residue list, MFT scan, tweak catalogue | app-uninstaller, itsukiManager, VoidTweaker, rustregistry |
+| `pico` | 114 rules with risk tiers, but no cron/parallel-step scheduler | tasklet |
+| Forge | Control plane, templates, workflows — but no multi-role agent orchestration | cowork-forge, kwant |
+| `dashboard`, `registry` | No per-repo LOC/language metrics | tokei |
+| `audit` | No secret scan, no lint gate | ripsecrets, ruff |
+| code-kit | Highlighter and snippets, but no diff view | delta |
+| `weft8-hardware` | No browser ↔ USB bridge | awawausb |
+| KILN | Generated apps are static; no runtime scripting layer | andromeda |
+| art-kit | SVG assets are authored by hand | lini |
+
+### 2.3 Effect on the 32 existing kits
+
+| Kit | Gains | Source | Effort |
+|---|---|---|---|
+| web-kit | gettext extraction + translation-coverage report beside its EN/HI/GU runtime | mdbook-i18n-helpers | S |
+| markdown-kit | URL and saved-page ingest; diagram blocks | webclaw, monolith, lini | M |
+| book-kit | A real typesetting path for print | typst | M |
+| export-kit | PDF/SVG authoring, not just serialisation | typst | M |
+| art-kit | Palettes already exist; add generated SVG from text | lini | M |
+| code-kit | Diff rendering next to the highlighter | delta | S |
+| offline-pdf-toolkit | Author-and-export tab beside its 27 edit tools | typst | M |
+| `weft8-kit` | Optional embedded JS runtime for complex rules | andromeda | L |
+| app-field-kit | Hardware capture in the browser | awawausb | M |
+| compress-kit | Nothing — CHCE is ahead of every source here | — | — |
+| search-kit | Nothing — in-app tf-idf index is the right tool, ripgrep is not | — | — |
+| tokens-kit, form-kit, ui-kit, frame-kit, motion-kit, widgets-kit, app-mind-kit, app-image-toolkit, audio-kit, game-kit, astro-kit, ml-kit, lm-kit, profile-kit, srs-kit, repertory-kit, case-kit, optical-kit, kitbox | Nothing | — | — |
+
+### 2.4 New kits worth creating
+
+| New kit | Job | Built from | Effort |
+|---|---|---|---|
+| **print-kit** | One print path for the fleet: template → typeset PDF/SVG, deterministic, offline | typst + book-kit + export-kit conventions | M |
+| **i18n-kit** | gettext pipeline: extract, normalise, coverage report, translator handoff; bridges to web-kit runtime | mdbook-i18n-helpers | S–M |
+| **diagram-kit** | Text → SVG figures (flow, mindmap, ER, sequence) for docs, knowledge, art-kit | lini + art-kit palettes | M |
+| **sandbox-kit** | Isolated execution for anything untrusted (Samhati `exec`, `pico` actions) | firecracker jailer model, or a Windows job-object jail | L |
+
+### 2.5 New repos, apps and suites
+
+| Proposal | What it would be | Sources | Effort | Recommendation |
+|---|---|---|---|---|
+| **app-terminal** | A portable, single-binary terminal + tab/pane workspace for the fleet — same no-install promise as All4ONE and MyChrome | wezterm, zellij, alacritty | L | Defer to Phase 3; only if you want a terminal in the suite |
+| **app-data-workbench** | Offline data bench: open CSV/SQLite/Parquet, query with SQL, chart, export — aimed at clinic and audit data | polars, dbx, nushell | L | Phase 2 if HMS analytics lands first |
+| **app-corpus** | Capture-and-archive: a page, a PDF, a folder → one clean self-contained artefact, indexed for search | monolith, webclaw, typst | M | Phase 2; strong fit with `knowledge` and CHCE |
+| **win-care (consolidation, not a new repo)** | One engine behind `trestle`, ULTIMATE-WINDOWS-OPTIMIZER and GENTOOL instead of three overlapping tool sets | RustWTM, VoidTweaker, rustregistry, app-uninstaller, itsukiManager | M | Do this before any new Windows tool |
+| **codegraph (or fold into Samhati)** | Standalone code-graph service any repo can query over MCP | graphicle, ripgrep, tokei | M | Prefer folding into Samhati first |
+
+### 2.6 Where your repo already beats the source
+
+| Your repo | Beats | On which axis | What is still worth borrowing |
+|---|---|---|---|
+| All4ONE (409 tools, one portable binary) | every single-purpose Rust CLI here | breadth, zero-install, no registry writes | Depth per tool: fd's filters, dust's tree, portr's Docker filter |
+| TTB (591) and TOOLWORKS (969) | tools-forge (6 tools) | breadth, browser delivery | Terminal-native interaction ideas only |
+| savehorse (12 modules, 22 tools ported) | procs, bottom, dust, topgrade individually | consolidation into one binary with one config | Governor/trim from RustWTM; collector split from bottom |
+| HMS | dbx | domain fit for homeopathic hospitals, LAN-owned database, no cloud | Driver abstraction, schema browser UX |
+| kosh, a2z, smlz, heavenzip | monolith | a whole compression/archive suite vs one capture tool | monolith's asset inlining and CSP rewriting are still better at page fidelity |
+| offline-pdf-toolkit (27 tools) | typst | editing, imposing, securing existing PDFs in a browser | typst wins authoring — hence print-kit, not a replacement |
+| Samhati | localix-cli, kwant, cowork-forge | explicit four-tier safety model, 26 languages, blast-radius classifier | ACP bridge; approval-gate UX |
+| `pico` (114 rules, risk tiers, budgets) | fractalide | modern, natural-language driven, measured | fractalide's typed dataflow vocabulary |
+| web-kit i18n | mdbook-i18n-helpers | runtime language switching in the app | gettext extraction and coverage reporting |
+| `knowledge` | graphicle | curated, reviewed material | graphicle wins on code graphs and citation-to-line |
+| `weft8-kit` | fractalide | usable today, testable, bounded | — |
+
+---
+
+## Part 3 — The plan, easy wins first
+
+Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an architecture decision.** Each item is a day or less, reversible, and independently useful. Phases 1–3 are ordered so that each depends only on what came before.
+
+### Phase 0 — Easy wins (target: one week)
+
+| ID | Task | Repo | Source | Done when |
+|---|---|---|---|---|
+| P0-01 | Add ripsecrets as a pre-commit hook in the Forge template, then roll it to every repo | Forge + all | [ripsecrets](https://github.com/sirwart/ripsecrets) | A commit containing a test key is refused locally |
+| P0-02 | Add `ruff check` + `ruff format --check` to CI for every Python repo | all Python | [ruff](https://github.com/astral-sh/ruff) | CI red on a deliberately bad commit; zero-config baseline green |
+| P0-03 | Generate per-repo LOC/language metrics with tokei; publish to `dashboard` and `registry` | dashboard, registry | [tokei](https://github.com/XAMPPRocky/tokei) | Metrics appear on the live page, refreshed by the build |
+| P0-04 | Vendor monolith and add a "save page as one file" tool to All4ONE; use it for capture in `a2z` | All4ONE, a2z | [monolith](https://github.com/Y2Z/monolith) | A saved page opens offline with all assets |
+| P0-05 | Wire webclaw's CLI as the URL→markdown path in markdown-kit and `knowledge` ingest | markdown-kit, knowledge | [webclaw](https://github.com/0xMassi/webclaw) | Same URL yields clean markdown, no nav/boilerplate |
+| P0-06 | Add the gettext flow (extract → normalise → coverage report) beside web-kit's EN/HI/GU runtime | web-kit, book-kit | [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers) | A coverage report for one real app, in the repo |
+| P0-07 | Run graphicle as an MCP server and connect Samhati to it for repo map + impact queries | Samhati | [graphicle](https://github.com/graphicle-ai/graphicle) | Samhati answers "who calls this function" with a file:line citation |
+| P0-08 | Port four All4ONE tools one-for-one: find (fd), size tree (dust), replace (sd), ports (portr) | All4ONE, savehorse | [fd](https://github.com/sharkdp/fd), [dust](https://github.com/bootandy/dust), [sd](https://github.com/chmln/sd), [portr](https://github.com/Brutus1066/portr) | Each tool matches the original on its documented flags |
+| P0-09 | Probe typst on the hardest real document you have (an `abhilekh` accreditation set) and time it | abhilekh | [typst](https://github.com/typst/typst) | One document rendered to PDF, timing recorded, decision made on P2-01 |
+
+### Phase 1 — Fill the gaps in repos you already have (2–3 weeks)
+
+| ID | Task | Repo | Source |
+|---|---|---|---|
+| P1-01 | Spec the isolated `exec` tier: what a jail must deny, what stays on host. Spec before code | Samhati | [firecracker](https://github.com/firecracker-microvm/firecracker) |
+| P1-02 | Add an ACP bridge so editors can drive Samhati; reuse localix's provider abstraction | Samhati, ai-bridge | [localix-cli](https://github.com/localixai/localix-cli) |
+| P1-03 | `trestle uproot` gains a residue sweep; `vanish` gains an MFT-based scan and duplicate detection | trestle | [app-uninstaller](https://github.com/ducaoya/app-uninstaller), [itsukiManager](https://github.com/AlejandroBast/itsukiManager) |
+| P1-04 | `trestle titan` gains a tweak catalogue with verified registry backup and undo | trestle, GENTOOL | [VoidTweaker](./VoidTweaker/), [rustregistry](https://github.com/ersinkoc/rustregistry) |
+| P1-05 | `savehorse pulse` gains working-set trim and a policy engine with dry-run mode | savehorse | [RustWTM](https://github.com/rustwtm/rustwtm), [bottom](https://github.com/ClementTsang/bottom) |
+| P1-06 | `sift` and `scout` sharpened against fd/ripgrep/dust behaviour, flag by flag | savehorse | [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep), [dust](https://github.com/bootandy/dust) |
+| P1-07 | HMS reporting layer on polars (OPD register, revenue, follow-up outcomes) + structured audit sink | HMS | [polars](https://github.com/pola-rs/polars), [flowgger](https://github.com/awslabs/flowgger) |
+| P1-08 | `code-kit` consumers get a side-by-side diff view | code-kit consumers, audit | [delta](https://github.com/dandavison/delta) |
+| P1-09 | Forge gains a scheduler: cron tasks, typed steps, retries, parallel steps | Forge | [tasklet](https://github.com/stav121/tasklet) |
+| P1-10 | markdown-kit gains diagram blocks rendered by lini, using art-kit palettes | markdown-kit, art-kit | [lini](https://github.com/monfa-red/lini) |
+
+### Phase 2 — New kits and suites (1–2 months)
+
+| ID | Task | Outcome | Sources |
+|---|---|---|---|
+| P2-01 | Build **print-kit** (typst engine + fleet templates), then point `abhilekh`, HMS reports and book-kit at it | One print path, deterministic PDF/SVG | [typst](https://github.com/typst/typst) |
+| P2-02 | Build **i18n-kit** (gettext pipeline + coverage report + web-kit runtime bridge) | Translator handoff without touching app code | [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers) |
+| P2-03 | Build **diagram-kit** (lini compiler + palettes + gallery) | Docs and knowledge get real figures | [lini](https://github.com/monfa-red/lini), [art-kit](https://github.com/drsamonline/art-kit) |
+| P2-04 | Build **sandbox-kit** behind Samhati's `exec` tier | Untrusted commands run in a jail, not on the host | [firecracker](https://github.com/firecracker-microvm/firecracker) |
+| P2-05 | Decide and, if greenlit, start **app-terminal** | Portable terminal workspace | [wezterm](https://github.com/wezterm/wezterm), [zellij](https://github.com/zellij-org/zellij), [alacritty](https://github.com/alacritty/alacritty) |
+| P2-06 | Decide and, if greenlit, start **app-data-workbench** | Offline SQL/DataFrame bench for clinic and audit data | [polars](https://github.com/pola-rs/polars), [dbx](https://github.com/t8y2/dbx), [nushell](https://github.com/nushell/nushell) |
+| P2-07 | Map the overlap between `trestle`, ULTIMATE-WINDOWS-OPTIMIZER and GENTOOL; pick one engine | One Windows-care engine, two front ends | [RustWTM](https://github.com/rustwtm/rustwtm), [VoidTweaker](./VoidTweaker/), [app-uninstaller](https://github.com/ducaoya/app-uninstaller), [itsukiManager](https://github.com/AlejandroBast/itsukiManager) |
+| P2-08 | `weft8-hardware` gains browser ↔ USB device bridging | Hardware demos in the browser | [awawausb](https://github.com/camil686/awawausb) |
+
+### Phase 3 — Big bets (only after Phase 2 proves out)
+
+| ID | Task | Sources |
+|---|---|---|
+| P3-01 | Capability-gated JS runtime for KILN's generated apps, so a generated app can script itself | [andromeda](https://github.com/tryandromeda/andromeda) |
+| P3-02 | Multi-role agent orchestration in Forge (PM / architect / engineer artefacts) with approval gates in Samhati | [cowork-forge](https://github.com/sopaco/cowork-forge), [kwant](https://github.com/alexsergivan/kwant) |
+| P3-03 | lini as the fleet's diagram language across docs, knowledge and art-kit | [lini](https://github.com/monfa-red/lini) |
+| P3-04 | Structured-data pipeline decision for `pico`: adopt nushell-style tables or extend the existing rule model | [nushell](https://github.com/nushell/nushell) |
+
+---
+
+## Part 4 — Progress checklist (living)
+
+**How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
+
+**Progress: 0 of 31 complete · 0 in progress · 31 open**
+
+| Phase | Done | Open |
+|---|---|---|
+| P0 — easy wins | 0 | 9 |
+| P1 — fill gaps | 0 | 10 |
+| P2 — kits & suites | 0 | 8 |
+| P3 — big bets | 0 | 4 |
+
+### Phase 0 — easy wins
+
+- [ ] **P0-01** ripsecrets pre-commit hook in Forge template, then fleet-wide
+- [ ] **P0-02** ruff lint + format gate in CI for every Python repo
+- [ ] **P0-03** tokei LOC/language metrics feeding `dashboard` and `registry`
+- [ ] **P0-04** monolith vendored into All4ONE; page capture in `a2z`
+- [ ] **P0-05** webclaw CLI as URL→markdown path in markdown-kit and `knowledge`
+- [ ] **P0-06** gettext flow + coverage report beside web-kit i18n
+- [ ] **P0-07** graphicle MCP wired into Samhati for repo map and impact
+- [ ] **P0-08** four All4ONE tools ported: find, size tree, replace, ports
+- [ ] **P0-09** typst probe on a real `abhilekh` document, with timing
+
+### Phase 1 — fill the gaps
+
+- [ ] **P1-01** isolated `exec` tier spec for Samhati
+- [ ] **P1-02** ACP editor bridge for Samhati
+- [ ] **P1-03** `trestle uproot` residue sweep + `vanish` MFT scan
+- [ ] **P1-04** `trestle titan` tweak catalogue with verified backup/undo
+- [ ] **P1-05** `savehorse pulse` trim + policy engine with dry-run
+- [ ] **P1-06** `sift` / `scout` sharpened against fd, ripgrep, dust
+- [ ] **P1-07** HMS polars reporting + flowgger audit sink
+- [ ] **P1-08** side-by-side diff view for code-kit consumers
+- [ ] **P1-09** Forge scheduler (cron, typed steps, retries, parallel)
+- [ ] **P1-10** markdown-kit diagram blocks via lini
+
+### Phase 2 — new kits and suites
+
+- [ ] **P2-01** print-kit built and adopted by `abhilekh`, HMS, book-kit
+- [ ] **P2-02** i18n-kit built
+- [ ] **P2-03** diagram-kit built
+- [ ] **P2-04** sandbox-kit built
+- [ ] **P2-05** app-terminal: decision recorded, work started if greenlit
+- [ ] **P2-06** app-data-workbench: decision recorded, work started if greenlit
+- [ ] **P2-07** Windows-care overlap mapped; one engine chosen
+- [ ] **P2-08** `weft8-hardware` USB bridging
+
+### Phase 3 — big bets
+
+- [ ] **P3-01** capability-gated JS runtime in KILN
+- [ ] **P3-02** multi-role agent orchestration in Forge + approval gates in Samhati
+- [ ] **P3-03** lini adopted fleet-wide as the diagram language
+- [ ] **P3-04** structured-data decision for `pico` recorded
+
+---
+
+## Part 5 — Decisions I need from you
+
+Nothing below blocks Phase 0. Answer when you reach the phase that needs it.
+
+1. **Terminal app (P2-05).** Build `app-terminal`, or leave terminals out of the suite? *Default if no answer: defer to Phase 3.*
+2. **Sandboxing (P1-01/P2-04).** Firecracker needs Linux + KVM; the fleet is Windows-first. Choose: (a) a Linux-only sandbox service, (b) a Windows job-object/AppContainer jail, (c) both behind one interface, (d) defer. *Default: (b) spec first, revisit firecracker after.*
+3. **print-kit vs extending offline-pdf-toolkit.** A new kit (P2-01) or a tab inside the existing toolkit? *Default: new kit, toolkit keeps editing.*
+4. **Windows consolidation (P2-07).** Is `trestle` the engine with ULTIMATE-WINDOWS-OPTIMIZER as a profile pack, or the other way round? *Default: trestle is the engine.*
+5. **Which new repos to greenlight** — app-terminal, app-data-workbench, app-corpus, or none this quarter?
+6. **Vendored binaries.** Commit monolith/typst/ripgrep/ruff binaries into the repos, or fetch at build time? This decides whether Phase 0 items stay offline-capable. *Default: fetch at build, with a checksum, and cache.*
+
+---
+
+## Part 6 — Source index with links
+
+**Windows & system** — [Astur](https://github.com/Page011/Astur), [RustWTM](https://github.com/rustwtm/rustwtm), [VoidTweaker](./VoidTweaker/), [app-uninstaller](https://github.com/ducaoya/app-uninstaller), [itsukiManager](https://github.com/AlejandroBast/itsukiManager), [rustregistry](https://github.com/ersinkoc/rustregistry), [awawausb](https://github.com/camil686/awawausb)
+
+**Files, search & process** — [fd](https://github.com/sharkdp/fd), [dust](https://github.com/bootandy/dust), [sd](https://github.com/chmln/sd), [rip](https://github.com/nivekuil/rip), [xcp](https://github.com/tarka/xcp), [lsd](https://github.com/lsd-rs/lsd), [exa](https://github.com/ogham/exa), [yal-file-listing](./yal-file-listing/), [broot](https://github.com/Canop/broot), [nfm](./nfm/), [zoxide](https://github.com/ajeetdsouza/zoxide), [ripgrep](https://github.com/BurntSushi/ripgrep), [bat](https://github.com/sharkdp/bat), [delta](https://github.com/dandavison/delta), [procs](https://github.com/dalance/procs), [bottom](https://github.com/ClementTsang/bottom), [portr](https://github.com/Brutus1066/portr), [topgrade](https://github.com/topgrade-rs/topgrade), [tokei](https://github.com/XAMPPRocky/tokei), [starship](https://github.com/starship/starship), [eva](https://github.com/nerdypepper/eva), [tools-forge](./tools-forge/)
+
+**Dev tooling & data** — [ruff](https://github.com/astral-sh/ruff), [ripsecrets](https://github.com/sirwart/ripsecrets), [rust-fire](https://github.com/aisk/rust-fire), [tasklet](https://github.com/stav121/tasklet), [polars](https://github.com/pola-rs/polars), [nushell](https://github.com/nushell/nushell), [dbx](https://github.com/t8y2/dbx), [async-graphql](https://github.com/async-graphql/async-graphql), [graphicle](https://github.com/graphicle-ai/graphicle), [localix-cli](https://github.com/localixai/localix-cli)
+
+**AI, agents & web** — [webclaw](https://github.com/0xMassi/webclaw), [monolith](https://github.com/Y2Z/monolith), [kwant](https://github.com/alexsergivan/kwant), [cowork-forge](https://github.com/sopaco/cowork-forge), [andromeda](https://github.com/tryandromeda/andromeda), [xh](https://github.com/ducaale/xh)
+
+**Docs, typesetting & diagrams** — [typst](https://github.com/typst/typst), [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers), [lini](https://github.com/monfa-red/lini)
+
+**Terminals & editors** — [alacritty](https://github.com/alacritty/alacritty), [wezterm](https://github.com/wezterm/wezterm), [zellij](https://github.com/zellij-org/zellij), [helix](https://github.com/helix-editor/helix)
+
+**Platform & experiments** — [firecracker](https://github.com/firecracker-microvm/firecracker), [fractalide](https://github.com/fractalide/fractalide), [kdash](https://github.com/kdash-rs/kdash), [flowgger](https://github.com/awslabs/flowgger)
