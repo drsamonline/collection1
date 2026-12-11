@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**9 of 40 complete.** Last updated 2026-12-11.
+**10 of 40 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -18,6 +18,7 @@ file is the history behind it.
 | P0-04 page capture in All4ONE | 0 | done | All4ONE `7c798f3` |
 | P0-12 minisign release signing | 0 | done | app-builder `26c22f5` |
 | P0-06 gettext flow for web-kit i18n | 0 | done | web-kit `7a74ca2` |
+| P0-05 webclaw ingest path | 0 | done | knowledge `f545731` |
 
 ---
 
@@ -324,11 +325,47 @@ broken comment is a broken handoff. Kit-dictionary keys now name the file only.
 
 ---
 
+## 2026-12-11 — P0-05 · webclaw as the ingest path in `knowledge`
+
+**What changed.** `knowledge/scripts/ingest_url.py` (new), `notes/README.md` (new),
+`scripts/build_index.py` gains `scan_notes()`, `index.json` regenerated,
+`tests/test_ingest_url.py` (new, 7 tests), README gains a Notes section.
+
+**Why `knowledge` and not markdown-kit.** markdown-kit renders markdown to HTML — the wrong
+direction for ingestion. `knowledge` is the repository whose whole purpose is keeping a
+record, and its loop was one-sided: everything in it was written by us about us. The other
+half is what somebody else wrote — the upstream changelog that explains a breakage, the
+standards page a claim rests on. Those arrived as a pasted paragraph with the URL in prose
+and no copy of what it said.
+
+**The rule that makes it a record rather than a bookmark**
+
+| Rule | Why |
+|---|---|
+| A note is a copy, not a link | A link rots silently; a copy can be re-fetched and diffed |
+| Front-matter carries source, title, fetched, tool+version, bytes, sha256 | The provenance is the point — a note with no source is a file nobody can check |
+| A changed page is **CHANGED** without `--force` | A silent overwrite erases the evidence that the page moved |
+| Bodies are unedited | A note that paraphrases its source cannot be checked |
+| Refuses without webclaw | The alternative is pasting raw HTML into a repository |
+
+**Verified**
+
+| Check | Result |
+|---|---|
+| New tests (stub webclaw) | 7 passed |
+| Real end-to-end, webclaw 0.7.7 | fetched example.com, wrote the note with provenance, re-run reported **unchanged** |
+| Index | `index.json` gains `notes` with source URL and fetch date |
+
+**Honest limit:** only hosts the sandbox can reach were tested live (example.com). The
+polyformproject.org fetch failed on connect — a sandbox allowlist matter, not a tool fault,
+and the error path was exercised by that failure.
+
+---
+
 ## Next up (Phase 0 remainder)
 
 | Task | Why it is next |
 |---|---|
 | P0-03 tokei metrics | Needs `dashboard`/`registry` build wiring, not a new tool |
-| P0-05 webclaw as the URL→markdown path | markdown-kit and `knowledge` both already have the seam |
 | P0-08 four All4ONE tool ports | Each is a day; they can run in parallel |
 | P0-08 four All4ONE tool ports | Each is a day; they can run in parallel |

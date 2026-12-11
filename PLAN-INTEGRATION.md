@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 9 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 10 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,11 +284,11 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 9 of 40 complete · 0 in progress · 31 open**
+**Progress: 10 of 40 complete · 0 in progress · 30 open**
 
 | Phase | Done | Open |
 |---|---|---|
-| P0 — easy wins | 9 | 3 |
+| P0 — easy wins | 10 | 2 |
 | P1 — fill gaps | 0 | 14 |
 | P2 — kits & suites | 0 | 10 |
 | P3 — big bets | 0 | 4 |
@@ -299,7 +299,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [x] **P0-02** ruff lint ratchet in forge CI — done 2026-12-11, forge `fc70fef` (`ruff.toml`, `tools/ruff-baseline.txt` = 329). Fleet-wide rollout still open as P1-14
 - [ ] **P0-03** tokei LOC/language metrics feeding `dashboard` and `registry`
 - [x] **P0-04** page capture in All4ONE — done 2026-12-11, All4ONE `7c798f3`: `page-save` tool (the 410th), monolith-driven, local-file path works offline. `a2z` capture still open
-- [ ] **P0-05** webclaw CLI as URL→markdown path in markdown-kit and `knowledge`
+- [x] **P0-05** webclaw as the ingest path — done 2026-12-11, `knowledge` `f545731`: `scripts/ingest_url.py` → `notes/` with provenance, index extended, 7 tests. markdown-kit ingest still open
 - [x] **P0-06** gettext flow beside web-kit i18n — done 2026-12-11, web-kit `7a74ca2`: `tools/i18n.mjs` (extract/merge/check), 8 tests, CI gate. Kit's own hi/gu seeded, not lost
 - [x] **P0-07** graphicle into Samhati — done 2026-12-11, Samhati `2c61b3e`: `code_graph` tool (read tier, 5 tests, 438 suite green). Wired as a tool, not an MCP client — Samhati exposes MCP, it does not consume it yet
 - [ ] **P0-08** four All4ONE tools ported: find, size tree, replace, ports
