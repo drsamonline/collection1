@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**10 of 40 complete.** Last updated 2026-12-11.
+**10 of 48 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -359,6 +359,43 @@ and no copy of what it said.
 **Honest limit:** only hosts the sandbox can reach were tested live (example.com). The
 polyformproject.org fetch failed on connect — a sandbox allowlist matter, not a tool fault,
 and the error path was exercised by that failure.
+
+---
+
+## 2026-12-11 — Correction: CHCE, lexora and the Aetheris family were under-mapped
+
+**What was wrong.** Part 2 of the plan was built application-shaped: it looked for tools that
+resemble the fleet's tools, so it mapped `savehorse` and All4ONE well and returned "nothing
+useful" for lexora and the browsers. Two real mistakes:
+
+1. I never mined awesome-rust's **Compression, Web, Testing and Encoding** sections — only
+   Applications, System tools and Text processing.
+2. I read lexora, nodus, sorex, volumen and The_Browser at description level, not past their
+   first paragraph. Their READMEs say exactly what they need; I did not read them.
+
+**What the deeper pass found** — eight new tasks, all grounded in a repo's own words:
+
+| Family | Real finding |
+|---|---|
+| volumen | Its **product** is a "deterministic markdown and JSON dump" — the same job as webclaw. That is not a weak analogue, it is the same feature, and extraction quality is volumen's product quality (P1-15) |
+| nodus, sorex, The_Browser, a2z | None has Save-Page-As-one-file; monolith already ships in All4ONE and is the natural implementation (P1-16) |
+| lexora | "Provably byte-exact" rests on hand-written fuzz suites; **property-based testing** (proptest / its ancestor Hypothesis, which is what Python has) is the discipline that proves it, plus insta-style snapshot vectors so a canonicalisation change is a reviewed diff (P1-17) |
+| lexora | stringzilla has **Python bindings** and SIMD string matching — a drop-in for boilerplate/template detection inside the 4 GiB budget (P1-18) |
+| ziptastic | "a single binary with the codecs embedded" still needs a C toolchain per target; pure-Rust ports (sevenz-rust2, lzma-rust2, bzip2-rs, zopfli) remove it (P1-19) |
+| heavenzip | A profile **is** a dependency graph with optional steps; tasklet's typed, dependency-ordered parallel steps is the scheduler it lacks (P1-20) |
+| nodus / sorex | A core with no JS engine renders only static pages — boa (Rust, embeddable) vs andromeda; and Ruffle for the Flash-era web that sorex explicitly targets (P2-12) |
+| volumen | markdown → typst → PDF gives "print this page" with no browser print stack (P2-11) |
+
+**Also recorded, as silence that is deliberate:** optical-kit, BLINKTRANSFER, blinkcode-ai and
+helioprism get nothing from either list — no source touches a rateless optical channel. seance
+and lockhtml get nothing useful either; cotp and rpgp are adjacent, not better.
+
+**And one gap this pass did not close:** script-aware segmentation for Devanagari, Gujarati
+and Chinese is lexora's real canonicalisation gap, and neither list has it. Naming it is not
+solving it.
+
+**Not yet re-audited:** HMS, tessera, the homeopathy apps and the Forge apps were still mapped
+from READMEs only.
 
 ---
 

@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 10 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 10 of 48 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,13 +284,13 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 10 of 40 complete · 0 in progress · 30 open**
+**Progress: 10 of 48 complete · 0 in progress · 38 open**
 
 | Phase | Done | Open |
 |---|---|---|
 | P0 — easy wins | 10 | 2 |
-| P1 — fill gaps | 0 | 14 |
-| P2 — kits & suites | 0 | 10 |
+| P1 — fill gaps | 0 | 20 |
+| P2 — kits & suites | 0 | 12 |
 | P3 — big bets | 0 | 4 |
 
 ### Phase 0 — easy wins
@@ -324,6 +324,12 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P1-12** document search (PDF/DOCX/EPUB) for feather, knowledge, HMS
 - [ ] **P1-13** any-file → markdown ingest for markdown-kit and knowledge
 - [ ] **P1-14** roll the ruff ratchet out from forge to every Python repo
+- [ ] **P1-15** volumen dump vs webclaw on 20 real pages, adopt the better extractor
+- [ ] **P1-16** save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z
+- [ ] **P1-17** property-based round-trip tests + snapshot vectors for lexora
+- [ ] **P1-18** stringzilla for lexora boilerplate matching
+- [ ] **P1-19** pure-Rust codec ports for ziptastic; crabz as the benchmark reference
+- [ ] **P1-20** parallel pipeline scheduler for heavenzip profiles
 
 ### Phase 2 — new kits and suites
 
@@ -337,6 +343,8 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P2-08** `weft8-hardware` USB bridging
 - [ ] **P2-09** app-data-workbench design absorbs the round-2 data sources
 - [ ] **P2-10** microsoft/mxc evaluated for Samhati's Windows `exec` sandbox
+- [ ] **P2-11** print path: volumen markdown → typst → PDF
+- [ ] **P2-12** JS/legacy decision: boa vs andromeda for nodus; Ruffle for sorex
 
 ### Phase 3 — big bets
 
@@ -442,3 +450,81 @@ Two lists were mined on 2026-12-11: [awesome-rust](https://github.com/rust-unoff
 3. **Three new Phase 1 items** — qsv, ripgrep-all, anymd — because they convert existing repos from "handles text" to "handles the documents clinics actually have".
 4. **One new Phase 2 item** — DuckLocal's shape for the data workbench — which makes P2-06 cheaper to start.
 5. **Nothing was removed.** None of the round-2 sources beats an existing plan item; they extend it.
+
+---
+
+## Part 8 — The families Part 2 under-served: CHCE, lexora, Aetheris
+
+**A correction first.** Part 2 was built application-shaped: it looked for tools that resemble
+the fleet's tools. That is why it mapped `savehorse` and All4ONE well and came back empty on
+lexora and the browsers. Those two families need **libraries and testing discipline**, not
+applications — and I never mined awesome-rust's Compression, Web, Testing or Encoding
+sections, or read those repos past their first paragraph. This part fixes that. Every claim
+below is from the repo's own README (fetched 2026-12-11) or from a line I can point at in
+awesome-rust.
+
+### 8.1 CHCE / compression fleet
+
+| Repo | What it says about itself | The real gap | Source that fills it | New task |
+|---|---|---|---|---|
+| **ziptastic** | "the CHCE native engine — a single binary with the codecs embedded"; admits "0.3–0.6 MB/s at `-9` against xz's 1–2 MB/s", and `--parallel` trades ratio for speed | A single binary that embeds C codecs still needs a C toolchain per target. Pure-Rust ports remove it and make cross-compiles clean | [sevenz-rust2](https://github.com/hasenbanck/sevenz-rust2), [lzma-rust2](https://github.com/hasenbanck/lzma-rust2), [bzip2-rs](https://github.com/trifectatechfoundation/bzip2-rs), [zopfli](https://github.com/zopfli-rs/zopfli) — all four are in awesome-rust's Compression section | P1-19 |
+| **heavenzip** | "chains prebuilt compression binaries into one pipeline"; profiles are `srep → ziptastic -9`, `paq8px -8`, `srep -m5f → paq8px` | A profile is a dependency graph with optional steps. Today it is a hand-ordered chain; there is no scheduler, no retry, no parallel step | [tasklet](https://github.com/stav121/tasklet) — cron + typed steps + dependency-ordered parallel execution + retries. The same source Part 2 sent to `pico` | P1-20 |
+| **HCS** | "the reference compressor sources the CHCE engines are built from"; sections for entropy coders, match finders, context mixing, BWT, **Numeric/Structured Data (pcodec, bitshuffle)**, preprocessors, recompressors | Nothing to add to the catalogue — but every decoder in it consumes untrusted bytes, and nothing in the repo's own description mentions a fuzz gate | Property/fuzz discipline: [proptest](https://crates.io/crates/proptest) (awesome-rust Testing, "inspired by Hypothesis"), [insta](https://github.com/mitsuhiko/insta) for snapshot vectors | P1-17 |
+| **kosh** | benchmark harness now exists (P0-11) | Its numbers are single-machine, single-run; the CHCE family's ratio claims are compared against `xz`/`gzip` which are multi-threaded by default | [crabz](https://github.com/sstadick/crabz) as the multi-threaded reference, so the comparison is like-for-like | P1-19 |
+| **a2z** | "Smart optimize": images convert, audio → Opus, text minifies, PDFs re-save, ZIPs recompress — all in the browser | No way to keep the *whole page* it came from; capture is not a feature | [monolith](https://github.com/Y2Z/monolith) — already shipped in All4ONE as `page-save` | P1-16 |
+| **smlz, compress-kit, frame-kit** | pack/unpack in the browser; shared deflate core; the transfer frame with rateless collector | No gap the 56 or the lists touch. Recorded so the silence is deliberate | — | — |
+| **optical-kit, BLINKTRANSFER, blinkcode-ai, helioprism** | LT fountain codes, QR/colour-matrix transport | **Nothing in either list helps these.** No compression, text, browser or CLI source touches a rateless optical channel | — | — |
+| **seance, lockhtml** | sealed one-time notes, AES-256-GCM page locking | Nothing useful. `cotp`/`rpgp` from round 2 are authenticators and a PGP manager — adjacent, not better than what you have | — | — |
+
+### 8.2 lexora
+
+lexora's own words: *"canonicalisation may lose information relative to the original source;
+compression after canonicalisation must never lose a single byte"*, proven *"via round-trip
+verification"*, with *"golden test vectors"*, *"deterministic fuzz suites"*, *"every serialized
+byte counts in the cost model"*, inside *"~4 GiB RAM"*, with language plugins for English,
+Hindi and Chinese.
+
+| Gap in lexora | Source | What it gives you | New task |
+|---|---|---|---|
+| "Provably byte-exact" is asserted by fuzz suites; there is no *property* test that generates structured text and asserts `decode(encode(C)) == C` for all of it | **[proptest](https://crates.io/crates/proptest)** in Rust, and its ancestor **Hypothesis** in Python (which is what lexora is written in) | Property-based generation finds the inputs a hand-written fuzz list never thinks of — the difference between "we tried 10,000 mutants" and "we tried the shape that breaks it" | P1-17 |
+| Golden vectors are hand-maintained; nothing fails when canonicalisation output changes silently | **[insta](https://github.com/mitsuhiko/insta)** (snapshot testing) — or `syrupy` in Python | A canonicalisation change becomes a reviewed diff, not a silent ratio shift | P1-17 |
+| Boilerplate/template detection over a document collection is string matching at scale, inside 4 GiB | **[stringzilla](https://github.com/ashvardanian/StringZilla)** — SIMD string search/sort/edit distance, **with Python bindings** | The one library here that is a drop-in for Python code and materially faster than `str.find` loops | P1-18 |
+| "Beats frozen generic baselines" is measured how? Multi-threaded `xz -T0` against a single-threaded lexora is not a fair fight | **[hyperfine](https://github.com/sharkdp/hyperfine)** — already adopted for kosh (P0-11) | Same harness, same rules, and a number that survives review | P1-17 |
+| Hindi/Gujarati/Chinese canonicalisation needs script-aware segmentation, not `split()` | Not from these lists — flagging it honestly: `regex` module `\X` grapheme clusters, or `icu4x`/`uniseg` if a Rust core ever appears | I could not source this from awesome-rust or the r/rust thread; it is a gap I am naming rather than filling | — |
+
+### 8.3 Aetheris browser family
+
+| Repo | What it is (its own words) | Source that helps | Why it is a real fit | New task |
+|---|---|---|---|---|
+| **volumen** | "The web as text, at the speed of reading. Fork of Lynx with **deterministic markdown and JSON dump**" | **[webclaw](https://github.com/0xMassi/webclaw)** | This is the same job: page → clean markdown/JSON. webclaw is a maintained extraction engine with CSS/XPath selection and table→JSON; volumen's dump is the product, so extraction quality *is* the product quality. Run both on the same 20 pages and let the better dump win, per case | P1-15 |
+| **volumen** (print) | text browser, no GUI by design | **[typst](https://github.com/typst/typst)** | volumen already produces markdown. `markdown → typst → PDF` gives "print this page" without a browser print stack, and the typst probe showed 164 ms and correct Devanagari/Gujarati | P2-11 |
+| **nodus** | "`libnodus` is the product: HTML parse, CSS cascade… one browser core, many frontends"; tier 0 hands off to a modern engine | **[boa](https://github.com/boa-dev/boa)** (awesome-rust Web) and **[andromeda](https://github.com/tryandromeda/andromeda)** | A core with no JS engine can only render static pages. boa is a Rust JS engine with an embeddable API; andromeda is the same idea one layer up (a whole embeddable runtime with capability-gated extensions). Pick per frontend: boa for page JS, andromeda for scripting the shell | P2-12 |
+| **sorex** | "a **no-JavaScript** browser, by policy and by architecture" | **[ruffle](https://github.com/ruffle-rs/ruffle)** | Not for JS — for the *other* dead web. Sorex targets "machines the modern web forgot"; Flash is the largest remaining corpse, and Ruffle is the only maintained emulator. It also respects the policy: Ruffle is an emulator, not a script engine you expose to pages | P2-12 |
+| **all four + a2z** | none has a "save this page as one file" story | **[monolith](https://github.com/Y2Z/monolith)** | Save-Page-As is table stakes in a browser and the hardest part is asset inlining plus CSP rewriting — exactly what monolith does. Already shipped in All4ONE (P0-04); the browsers are the natural second consumer | P1-16 |
+| **nodus** (isolation) | a browser core embedded in other apps | [firecracker](https://github.com/firecracker-microvm/firecracker) | Read, do not adopt: a microVM per tab is the wrong scale. What transfers is the jailer's shape — drop privileges, seccomp, a fixed filesystem view — for the process that parses hostile HTML | — |
+| **The_Browser (Aetheris)** | experimental C++ engine on a Ladybird/SerenityOS-derived base | [servo](https://github.com/servo/servo) | Reference, not a dependency: Servo is the only production-grade Rust engine and the honest yardstick for what a from-scratch layout/paint stack costs. Useful for the ROADMAP's "architectural optimization goals", not for code | — |
+| **awawausb** | WebUSB bridge | nodus as a library | A browser core that can expose device access needs exactly this native stub. Niche, but it is the only source in either list that has done it | — |
+
+### 8.4 New tasks from this pass
+
+| ID | Task | Repo | Source | Effort |
+|---|---|---|---|---|
+| P1-15 | Benchmark volumen's dump against webclaw on 20 real pages; adopt the better extractor per case | volumen | webclaw | M |
+| P1-16 | "Save page as one file" in all four browsers and `a2z`, on the All4ONE `page-save` implementation | nodus, sorex, volumen, The_Browser, a2z | monolith | M |
+| P1-17 | Property-based round-trip tests + snapshot golden vectors for lexora; hyperfine parity in every baseline comparison | lexora | proptest/Hypothesis, insta, hyperfine | M |
+| P1-18 | StringZilla for boilerplate and template matching inside the 4 GiB budget | lexora | stringzilla | S |
+| P1-19 | Evaluate pure-Rust codec ports for ziptastic (no C toolchain) and crabz as the multi-threaded benchmark reference | ziptastic, kosh | sevenz-rust2, lzma-rust2, bzip2-rs, zopfli, crabz | M |
+| P1-20 | Dependency-ordered parallel pipeline scheduler for heavenzip profiles, with retry and optional steps | heavenzip | tasklet | M |
+| P2-11 | Print path: volumen markdown → typst → PDF | volumen | typst | M |
+| P2-12 | JS/legacy-content decision: boa vs andromeda for nodus frontends; Ruffle for the Flash-era web in sorex | nodus, sorex, The_Browser | boa, andromeda, ruffle | L |
+
+### 8.5 What this pass did not fix
+
+- **Canonicalisation is still unsourced.** Script-aware segmentation for Devanagari, Gujarati
+  and Chinese is the one lexora gap neither list filled. Naming it is not solving it.
+- **Part 2's other tables were not re-audited.** This pass covered the three families you
+  named. `HMS`, `tessera`, the homeopathy apps and the Forge apps were mapped from READMEs
+  only — a deeper pass there is still owed, and I will not claim otherwise.
+- **The r/rust thread was read through a mirror**, because Reddit rate-limited the API call.
+  Its unique contributions were `atuin`, `hyperfine`, `typos`, `difftastic`, `minisign`,
+  `miniserve`, `rustdesk` and `mask` — none of which change the conclusions above.
