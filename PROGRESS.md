@@ -804,6 +804,37 @@ Two of the corrections carry a caveat that matters more than the correction:
 
 ---
 
+## 2026-12-11 — P1-24 cancelled, and the false premise found a real defect
+
+**The task was invented from a repo name.** "base-bench" is a number-**base** converter —
+"base" + "bench" as in workbench. Decimal, hex, binary, octal as four views of one number,
+unit conversion, timezones, BigInt integers, three languages, 116 assertions. There is nothing
+to benchmark and no measurement engine missing. My row said "a benchmarking app whose numbers
+are its product, with no harness named", which was wrong in every clause.
+
+**What the wrong premise exposed.** Running the i18n extractor I shipped in P0-06 against
+base-bench returned **0 keys** — on an app with 28 `data-i18n` attributes. The cause is a real
+defect in that tool:
+
+| | |
+|---|---|
+| `SKIP_DIRS` contains `docs` | correct — a `t("...")` quoted in a README is not a string to translate |
+| every repo in this fleet publishes its app from `docs/play/` | so the one directory that **is** the app was skipped |
+
+Fixed in web-kit `2aed868`, and the first attempt at the fix was wrong: checking
+`APP_DIRS.has(relDir)` at the skip decision never fired, because the skip happens at `docs`,
+one level above `docs/play`. A skipped directory now descends when it is the *ancestor* of an
+app directory. Markdown under `docs/` stays skipped, and the test asserts both halves.
+
+**Verified:** base-bench 0 → **27 keys**, with call sites naming `docs/play/index.html:279`;
+web-kit's own extraction unchanged at 8 keys and its coverage gate still passes;
+`test-i18n.mjs` 9 tests.
+
+**Lesson recorded in the plan:** do not infer a repo's purpose from its name. `base-bench`,
+`kitbox` and `feather` all had me guessing wrong before I read them.
+
+---
+
 ## Next up (Phase 0 remainder)
 
 | Task | Why it is next |
