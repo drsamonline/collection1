@@ -1,0 +1,77 @@
+[workspace]
+members = [
+    ".",
+    "libxcp",
+    "libfs",
+]
+default-members = [".", "libfs"]
+resolver = "2"
+
+[package]
+name = "xcp"
+description = "xcp is a (partial) clone of the Unix `cp` command, with more user-friendly feedback and some performance optimisations. See the README for features and limitations."
+version = "0.24.9"
+rust-version = "1.88.0"
+edition = "2024"
+
+authors = ["Steve Smith <tarkasteve@gmail.com>"]
+repository = "https://github.com/tarka/xcp"
+readme = "README.md"
+
+keywords = ["coreutils", "cp", "files", "filesystem"]
+categories =["command-line-utilities"]
+license = "GPL-3.0-only"
+
+[features]
+default = ["parblock", "use_linux"]
+parblock = ["libxcp/parblock"]
+use_linux = ["libfs/use_linux", "libxcp/use_linux"]
+# For CI; disable feature testing on filesystems that don't support
+# it. See .github/workflows/tests.yml
+test_no_reflink = ["libfs/test_no_reflink"]
+test_no_sparse = ["libfs/test_no_sparse"]
+test_no_extents = ["libfs/test_no_extents"]
+test_no_sockets = ["libfs/test_no_sockets"]
+test_no_acl = ["libfs/test_no_acl"]
+test_no_xattr = []
+test_no_symlinks = []
+test_no_perms = []
+test_no_root = []
+test_run_root = []
+test_run_expensive = []
+
+[dependencies]
+anyhow = "1.0.104"
+crossbeam-channel = "0.5.17"
+clap = { version = "4.6.9", features = ["derive"] }
+glob = "0.3.4"
+ignore = "0.4.34"
+indicatif = "0.18.6"
+libfs = { version = "0.9.5", path = "libfs" }
+libxcp = { version = "0.24.6", path = "libxcp" }
+log = "0.4.35"
+num_cpus = "1.17.0"
+simplelog = "0.12.2"
+unbytify = "0.2.0"
+terminal_size = "0.4.4"
+
+[dev-dependencies]
+cfg-if = "1.0.5"
+fslock = "0.2.1"
+rand = "0.10.4"
+rand_distr = "0.6.0"
+rand_xorshift = "0.5.0"
+rustix = { version = "1.1.6", features = ["process"] }
+tempfile = "3.27.0"
+test-case = "3.4.1"
+uuid = { version = "1.26.1", features = ["v4"] }
+walkdir = "2.5.1"
+xattr = "1.7.0"
+
+[profile.release]
+strip = true
+lto = "fat"
+codegen-units = 1
+
+[lints.clippy]
+upper_case_acronyms = "allow"

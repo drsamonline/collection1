@@ -1,0 +1,22 @@
+[package]
+name = "i18n-report"
+version = "0.2.0"
+authors = ["Andrew Walbran <qwandor@google.com>"]
+categories = ["command-line-utilities", "localization"]
+edition = "2021"
+keywords = ["i18n", "translation", "gettext"]
+license = "Apache-2.0"
+repository = "https://github.com/google/mdbook-i18n-helpers"
+description = "Utility to generate an HTML report from a set of PO files."
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap = { version = "4.6.1", features = ["derive"] }
+polib.workspace = true
+tera = { version = "2.1.0", default-features = false }
+
+[dev-dependencies]
+tempfile.workspace = true

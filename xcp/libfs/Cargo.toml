@@ -1,0 +1,41 @@
+[package]
+name = "libfs"
+description = "`libfs` is a library of file and filesystem operations that is supplementary to `std::fs`"
+version = "0.9.5"
+edition = "2024"
+rust-version = "1.88.0"
+
+authors = ["Steve Smith <tarkasteve@gmail.com>"]
+repository = "https://github.com/tarka/xcp/tree/master/libfs"
+readme = "README.md"
+
+keywords = ["coreutils", "files", "filesystem", "sparse"]
+categories =["filesystem"]
+license = "GPL-3.0-only"
+
+[features]
+default = ["use_linux"]
+use_linux = []
+# For CI; disable feature testing on filesystems that don't support
+# it. See .github/workflows/tests.yml
+test_no_acl = []
+test_no_reflink = []
+test_no_sparse = []
+test_no_extents = []
+test_no_sockets = []
+
+[dependencies]
+cfg-if = "1.0.5"
+libc = "0.2.191"
+linux-raw-sys = { version = "0.12.1", features = ["ioctl"] }
+log = "0.4.35"
+rustix = { version = "1.1.6", features = ["fs"] }
+thiserror = "2.0.21"
+xattr = "1.7.0"
+
+[dev-dependencies]
+exacl = "0.13.0"
+tempfile = "3.27.0"
+
+[lints.clippy]
+upper_case_acronyms = "allow"
