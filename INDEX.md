@@ -76,4 +76,5 @@ Nothing was modified inside a file; the kept files are byte-for-byte upstream.
 - Folder names drop the `-main` / `-master` suffix of the uploaded archive.
 - `dbx`, `ruff`, `kwant`, `polars`, `zellij`, `graphicle` and `wezterm` are the large folders — they are genuinely code-heavy projects; nothing bloated was kept.
 - `exa` is upstream-archived; its maintained fork is `eza`.
+- One redaction: `ripsecrets/src/matcher/p_random.rs` — two Stripe test-key literals inside a unit test were removed because GitHub push protection flags them as secrets. Nothing else was edited.
 - Source archives were `.zip` snapshots of each project's default branch, not git clones, so there is no commit history in this repository.
