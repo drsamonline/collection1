@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**12 of 56 complete.** Last updated 2026-12-11.
+**12 of 61 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -476,6 +476,47 @@ checking a fixture in. Suite: **205 passed, 18 skipped** (Windows-only), 226 sub
 
 Confirmed — there is no repo named `nova`; NEO's README calls the language NOVA. My P1-23
 row stands as written.
+
+---
+
+## 2026-12-11 — CLDR: the row that proved the sweep was still too shallow
+
+**What you caught.** CLDR's row said `fd`, `zoxide`, `lsd` — generic CLI utilities. I had not
+read past its tagline. CLDR is a **terminal tray palette with a routing cascade**: `/run`
+`/cmd` `/open` `/ls` `/find` `/web` `/calc` `/sys`, four crates total, no async runtime, and
+a design goal that says "fast" without a number attached.
+
+**What it actually needs, read from its own README**
+
+| Its words | The source that helps |
+|---|---|
+| `/find` is "recursive search (depth-capped)" over `walkdir` | **fd** — ignore-aware walking (gitignore, hidden files) |
+| "Command history ↑/↓, persisted" — a flat list | **zoxide** — frecency ranking, so the cascade offers what you actually run |
+| No content search at all, only names | **ripgrep**'s `grep` crate behind a feature flag — CLDR's four-crate budget is deliberate, so this must be optional |
+| `/ls` is "row-capped" plain output | **lsd** — icon/theme/tree rendering |
+| `/calc` is `+ - * / % ^ ( ) unary -` | **eva** — the reference for functions and constants without adding a crate |
+| "Fast" is a design goal (250 ms poll, redraw on change) | **hyperfine** — measure summon→first paint, so the goal has a number |
+| `/web` opens the default browser and nothing more | **monolith** — capture the page as one file instead of losing it |
+| `/sys` reports cores/OS/hostname/user | **procs** — a `/ps` beside it |
+
+Note what does **not** fit: `/cmd` already captures output (only `/run` is detached), so
+wezterm's PTY crate is not needed — I nearly recommended it before reading the `/cmd`
+section.
+
+**And the deeper problem the CLDR row exposed.** 94 software repos had a bare dash. Every one
+of them now has a **stated reason** in a new "Second pass" table, and 12 gained real rows:
+
+| Repo | What it needed |
+|---|---|
+| MATERIA-MEDICA-BUILDER, app-organon-reader, app-thermals, open-materia-medica | ripgrep-all + anymd — searching inside the classical source books |
+| faztest-fast-file-forge | crabz as the multi-threaded Brotli reference, hyperfine as the harness |
+| lan-kit, canteen-lan, chalk-lan | miniserve — "send a file to the room" is a directory server |
+| app-endpoints, sui | webclaw to keep 2,214 entries current; localix provider abstraction |
+| app-jacquard, weft8-kit | insta golden snapshots for an assembler and a rule engine |
+| app-opd-register | polars + qsv, the same work as HMS |
+| control-panel | tasklet — "what runs, when" is a schedule |
+
+5 new tasks (P1-28…P1-32). 12 of 61 done.
 
 ---
 

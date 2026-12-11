@@ -20,7 +20,7 @@
 | **APEX** | A browser-based open-world superpower simulation built on Three.js (WebGPU + TSL), Rust/WASM and | Save that cannot corrupt** / Versioned localStorage, every field coerced, an unreadable blob starts a new game instead of a white screen. Ported from eldervale. | — | — |
 | **All4ONE** | 403 working tools in one portable Windows binary — file and folder work, encoding and hashing, i | — | [monolith](https://github.com/Y2Z/monolith), [fd](https://github.com/sharkdp/fd), [dust](https://github.com/bootandy/dust), [sd](https://github.com/chmln/sd), [portr](https://github.com/Brutus1066/portr) | P0-04 ✓ / P0-08 |
 | **BLINKTRANSFER** | Offline file transfer over animated QR codes — no internet, no Bluetooth, no cables. | — | — | — |
-| **CLDR** | A single tiny Rust binary that sits in the system tray, pops up on a keystroke and runs whatever | — | [fd](https://github.com/sharkdp/fd), [zoxide](https://github.com/ajeetdsouza/zoxide), [lsd](https://github.com/lsd-rs/lsd) | P0-08 |
+| **CLDR** | A single tiny Rust binary that sits in the system tray, pops up on a keystroke and runs whatever | `/find` is depth-capped walkdir; history is a flat list; `/calc` is `+ - * / % ^`; "fast" is a design goal with no measured number | [zoxide](https://github.com/ajeetdsouza/zoxide) frecency for the cascade · [fd](https://github.com/sharkdp/fd) ignore-aware find · [ripgrep](https://github.com/BurntSushi/ripgrep) `grep` crate for a `/grep` · [lsd](https://github.com/lsd-rs/lsd) `/ls` rendering · [eva](https://github.com/nerdypepper/eva) calculator functions · [hyperfine](https://github.com/sharkdp/hyperfine) summon→paint budget · [monolith](https://github.com/Y2Z/monolith) `/web` capture · [procs](https://github.com/dalance/procs) a `/ps` | P1-28 |
 | **Cobble** | To cobble is to make a thing from whatever is at hand; a cobble is the stone underfoot on a stre | — | — | — |
 | **DayDoc** | — | — | [typst](https://github.com/typst/typst) | P2-01 |
 | **GAMEASSETS** | GAME ASSESTS COLLECTION | — | — | — |
@@ -32,7 +32,7 @@
 | **INDIA** | Twenty-four Indian monuments rebuilt as live 3D miniatures in the browser — every dome and latti | — | — | — |
 | **KILN** | Spec in. Finished app out. A deterministic compiler for offline single-file apps — no model, no  | and refuses to write something that cannot build. | [andromeda](https://github.com/tryandromeda/andromeda), [typst](https://github.com/typst/typst), [lini](https://github.com/monfa-red/lini) | P3-01 |
 | **LARGE_GLOBE** | A sourced reference library of hidden-world claims — the larger globe, the flat disc, the hollow | 1038 pages, 25.2 MB of HTML**, generated from a single source of truth for the navigation, footer and palette, so a new dossier cannot drift from the rest. | — | — |
-| **MATERIA-MEDICA-BUILDER** | Build your own materia medica and repertory — offline, private and yours to export. | — | — | — |
+| **MATERIA-MEDICA-BUILDER** | Build your own materia medica and repertory — offline, private and yours to export. | — | [ripgrep-all](https://github.com/phiresky/ripgrep-all), [anymd](https://github.com/SylphxAI/anymd) — search and lift text out of the classical source PDFs it ingests | P1-29 |
 | **Matneo** | An AI-powered digital products and automation platform — practical planners, templates, AI resou | — | — | — |
 | **MyChrome** | Portable browser launcher for Windows. Downloads a browser, unpacks it beside the executable and | — | [monolith](https://github.com/Y2Z/monolith) | P1-16 |
 | **NEO** | NOVA — a statically typed, compiled systems programming language whose compiler lowers to C, Jav | "No GC, file I/O, threading, async helpers (not yet linked to generated C)"; WASM struct fields cannot hold floats | [insta](https://github.com/mitsuhiko/insta) + ruff's `annotate-snippets` for diagnostics, [proptest](https://crates.io/crates/proptest) for parser round-trips | P1-23 |
@@ -72,12 +72,12 @@
 | **app-decay** | Forge app — offline, single-file, no account, no telemetry. | A firing note cannot even be reopened.** "Locked from being worked on" is taken literally: you can add to it, nothing else. | — | — |
 | **app-doc-diff** | Forge app — offline, single-file, no account, no telemetry. | "not live yet. The build credential cannot create a GitHub Pages site" | [ripgrep-all](https://github.com/phiresky/ripgrep-all) for text inside the documents it compares | P1-27 |
 | **app-encrypted-case-log** | Per-patient clinical notes encrypted on the device with AES-256-GCM — offline, no account, no se | — | — | — |
-| **app-endpoints** | Endpoints — find the right free API for a job: an offline directory of 2,214 public APIs, filter | not a monitor. `QUEUE/app-endpoints.md` in forge records each of these as not built. | — | — |
+| **app-endpoints** | Endpoints — find the right free API for a job: an offline directory of 2,214 public APIs, filter | not a monitor. `QUEUE/app-endpoints.md` in forge records each of these as not built. | [webclaw](https://github.com/0xMassi/webclaw) — 2,214 entries that must stay current need a fetch→clean path | P1-32 |
 | **app-esoteric** | Forge app — offline, single-file, no account, no telemetry. | Not built** / **A complete dictionary.** Seven symbols is a demonstration of the structure, not a dictionary — said on the page, in the app, in NOTICE and here. | — | — |
 | **app-field-kit** | Forge app — offline, single-file, no account, no telemetry. | Bad input** / Wrong band count → refused; no place → refused; a species that is not bundled cannot be confirmed. | — | — |
 | **app-hearth** | Forge app — offline, single-file, no account, no telemetry. | An event with no time is refused**, rather than defaulting to now: a rule engine that guesses the clock is a rule engine you cannot test. | — | — |
 | **app-image-toolkit** | Compress, resize, convert and strip the GPS from photos on your own device — nothing uploaded, n | — | — | — |
-| **app-jacquard** | Jacquard — the loom you program: a Weft-8 8-bit assembler and VM with the device's sensors as me | — | — | — |
+| **app-jacquard** | Jacquard — the loom you program: a Weft-8 8-bit assembler and VM with the device's sensors as me | — | [insta](https://github.com/mitsuhiko/insta) + [proptest](https://crates.io/crates/proptest) — golden disassembly and round-trip tests for an assembler/VM | P1-23 |
 | **app-lantern** | A whole library served over your own Wi-Fi — browse and search offline content on the LAN, with  | — | [monolith](https://github.com/Y2Z/monolith), [webclaw](https://github.com/0xMassi/webclaw) | P0-04b |
 | **app-ledger** | Forge app — offline, single-file, no account, no telemetry. | "no OCR exists in this estate, so entries are typed" | [anymd](https://github.com/SylphxAI/anymd) is the closest thing to the OCR it says the estate lacks | — |
 | **app-mail-merge** | Forge app — offline, single-file, no account, no telemetry. | Not built** / Attachments. A direct send of any kind — by design, not by omission. | — | — |
@@ -88,10 +88,10 @@
 | **app-monitor** | Forge app — offline, single-file, no account, no telemetry. | "Matched nothing" is a failure, not an empty success**, and the message says the rule may be wrong *or* the page may have changed — the app cannot tell which. | [flowgger](https://github.com/awslabs/flowgger), [rustrak](https://github.com/rustrak/rustrak), [tasklet](https://github.com/stav121/tasklet) | P1-07b |
 | **app-nearby** | Forge app — offline, single-file, no account, no telemetry. | Not built** / **The LAN transport**, and therefore real multi-device presence. Also QR joining. The demo runs the whole room on one device, and says so on the page. | — | — |
 | **app-nest** | Forge app — offline, single-file, no account, no telemetry. | Not built** / **The LAN transport**, so no real multi-device sync; and **"who is home"**, which needs the presence that transport would carry. Both named on the page. | — | — |
-| **app-opd-register** | A daily OPD register for multi-location clinics — month register, dashboard, day-wise statistics | — | — | — |
+| **app-opd-register** | A daily OPD register for multi-location clinics — month register, dashboard, day-wise statistics | — | [polars](https://github.com/pola-rs/polars) for the dashboard, [qsv](https://github.com/dathere/qsv) for CSV in/out | P1-07 |
 | **app-open-when-bad** | Forge app — offline, single-file, no account, no telemetry. | — | — | — |
 | **app-oracle** | Forge app — offline, single-file, no account, no telemetry. | Not built** / Face detection in browsers that do not ship `FaceDetector` — Firefox and Safari among them; there the app says so instead of pretending it looked. | — | — |
-| **app-organon-reader** | An offline reader for the Organon of Medicine, sixth edition, in the 1922 Boericke translation — | — | — | — |
+| **app-organon-reader** | An offline reader for the Organon of Medicine, sixth edition, in the 1922 Boericke translation — | — | [ripgrep-all](https://github.com/phiresky/ripgrep-all) for full-text search inside the book, [anymd](https://github.com/SylphxAI/anymd) for the text layer | P1-29 |
 | **app-palimpsest** | Forge app — offline, single-file, no account, no telemetry. | Not built** / Nothing else — no tags, folders, search or sync. The spec forbids a second job and the engine has no shape for one. | [ripgrep-all](https://github.com/phiresky/ripgrep-all) | P1-26 |
 | **app-panchang** | A daily Indian almanac — tithi, nakshatra, yoga, karana, rahu-kaal and muhurat, computed offline | — | — | — |
 | **app-pantry** | Forge app — offline, single-file, no account, no telemetry. | "reading ingredients from a photo needs an on-device vision model" | [anymd](https://github.com/SylphxAI/anymd) — same OCR/vision gap, same closest source | — |
@@ -107,7 +107,7 @@
 | **app-study** | Forge app — offline, single-file, no account, no telemetry. | — | — | — |
 | **app-sundial** | Forge app — offline, single-file, no account, no telemetry. | One function for both marks and shadows.** `timeAt(dial, position)` is used by the hour marks and by every shadow, which is why they cannot disagree. | — | — |
 | **app-symbiote** | Forge app — offline, single-file, no account, no telemetry. | Not built** / **A language model.** There is none: answers are assembled with fixed phrasings, which is exactly why the app can show its work. | — | — |
-| **app-thermals** | Homoeopathic remedies by thermal reaction — what each classical source actually says, quoted in  | — | — | — |
+| **app-thermals** | Homoeopathic remedies by thermal reaction — what each classical source actually says, quoted in  | — | [ripgrep-all](https://github.com/phiresky/ripgrep-all) — "what each classical source actually says" needs the sources searchable | P1-29 |
 | **app-voice** | An elder's own words, kept and printed as they were given — and your written voice, measured so  | The clip is kept even with no words.** An elder's recording is the irreplaceable thing; a missing transcript is recoverable, a deleted recording is not. | — | — |
 | **app-weft-puzzles** | Weft Puzzles — small programming puzzles you solve in Weft-8 assembly, on the machine from Jacqu | — | — | — |
 | **art-kit** | The art primitives Forge was missing: an indexed palette, a pixel canvas, draw ops, a delta undo | The art primitives Forge was missing.** Zero dependencies, one file, no assets. | [lini](https://github.com/monfa-red/lini) | P1-10 |
@@ -121,15 +121,15 @@
 | **bmi-bmr-tdee-macros-fluid-calculator** | A single-file clinical calculator — BMI, BMR (Mifflin–St Jeor), TDEE, macros, fluids and body co | — | — | — |
 | **boericke-repertory** | Boericke's Repertory as a free, offline single-file web app — a searchable clinical repertory an | — | [ripgrep-all](https://github.com/phiresky/ripgrep-all) | — |
 | **book-kit** | The companion-app-from-a-book pattern: chapters, key points, practices, flashcards, search and r | — | [typst](https://github.com/typst/typst), [mdbook-i18n-helpers](https://github.com/google/mdbook-i18n-helpers) | P2-01/P2-02 |
-| **canteen-lan** | Order from your table over the room's own Wi-Fi — a LAN canteen board built with Forge. | — | — | — |
+| **canteen-lan** | Order from your table over the room's own Wi-Fi — a LAN canteen board built with Forge. | — | [miniserve](https://github.com/svenstaro/miniserve) for the menu/asset drop | P1-31 |
 | **case-kit** | Clinical case tracking: sections, dated symptoms, follow-ups, a timeline and a summary. | — | — | — |
-| **chalk-lan** | A shared whiteboard for the room: everyone on the same Wi-Fi draws on the same board, live. | bounded at 5000), so a buggy or hostile peer on the LAN cannot break the board. | — | — |
+| **chalk-lan** | A shared whiteboard for the room: everyone on the same Wi-Fi draws on the same board, live. | bounded at 5000), so a buggy or hostile peer on the LAN cannot break the board. | [miniserve](https://github.com/svenstaro/miniserve) for sharing the exported board | P1-31 |
 | **code-kit** | QR encoding (versions 1-40, L/M/Q/H, all eight masks), a small syntax highlighter and copyable s | — | [delta](https://github.com/dandavison/delta), [graphicle](https://github.com/graphicle-ai/graphicle) | P1-08 |
 | **collection1** | — | — | — | — |
 | **compfactory** | The development workspace for the CHCE multi-repository project. | — | — | — |
 | **compress-kit** | The shared compression core: gzip, deflate and deflate-raw via the platform's Compression Stream | — | — | — |
 | **conqueror-os** | A private, offline resilience workspace in a single HTML file — read, reflect, journal, track an | — | — | — |
-| **control-panel** | Every workflow in every repo: what runs, when, what calls what, and what is connected to nothing | This panel** (public) is the **map** — what runs, what calls what, what is missing, and the routes. | — | — |
+| **control-panel** | Every workflow in every repo: what runs, when, what calls what, and what is connected to nothing | This panel** (public) is the **map** — what runs, what calls what, what is missing, and the routes. | [tasklet](https://github.com/stav121/tasklet) — "what runs, when" is a schedule, and the workflows are steps with dependencies | P1-20 |
 | **corefit-md** | CoreFit MD — a five-minute video-guided morning core routine. Clip-accurate playback (every set  | missing, and as the source for the `scripts/figures.py` pipeline. | — | — |
 | **corpus-extendum** | The public domain, properly shelved — a free library of out-of-copyright books, readable in the  | — | [anymd](https://github.com/SylphxAI/anymd), [ripgrep-all](https://github.com/phiresky/ripgrep-all), [monolith](https://github.com/Y2Z/monolith) | P1-26 |
 | **corpus-extendum-vault-01** | Book storage for Corpus Extendum — the public-domain library. Ten books, PDF + EPUB + text + rec | — | [anymd](https://github.com/SylphxAI/anymd) | P1-26 |
@@ -147,7 +147,7 @@
 | **eldervale** | A third-person low-poly action RPG that runs in a browser tab. Sword, sprint, quest, save — Thre | — | — | — |
 | **eon-commando** | EON COMMANDO — a retro run-and-gun platformer in one self-contained HTML file: three eras, five  | Broad-phase bullets** skip enemies they cannot reach before doing box maths. | — | — |
 | **export-kit** | Save text, JSON, CSV and binary to the user's device, and bundle files into a store-only ZIP. | — | [typst](https://github.com/typst/typst) | P2-01 |
-| **faztest-fast-file-forge** | A Brotli front end for files you would rather not upload: compress and decompress in the browse | — | — | — |
+| **faztest-fast-file-forge** | A Brotli front end for files you would rather not upload: compress and decompress in the browse | — | [crabz](https://github.com/sstadick/crabz) as the multi-threaded Brotli reference, [hyperfine](https://github.com/sharkdp/hyperfine) as the harness | P1-30 |
 | **feather** | A read-only document viewer that opens before you blink — small, portable, cross-platform, summo | "EPUB can [copy]; PDF cannot yet, because hayro hands back a page image" — no text layer, so no copy and no search | [ripgrep-all](https://github.com/phiresky/ripgrep-all) + [anymd](https://github.com/SylphxAI/anymd) — a PDF text layer, which hayro does not give you | P1-21 |
 | **forge** | Forge - the drsamonline system kit: control plane, templates, prompts, workflows, and the live d | — | [ripsecrets](https://github.com/sirwart/ripsecrets) ✓, [ruff](https://github.com/astral-sh/ruff) ✓, [typos](https://github.com/crate-ci/typos) ✓, [tasklet](https://github.com/stav121/tasklet), [cowork-forge](https://github.com/sopaco/cowork-forge) | P0-01/02/10 ✓ / P1-09 |
 | **form-kit** | 24 form controls for offline apps — inputs, OTP, select, autocomplete, calendar, upload, checkbo | — | — | — |
@@ -165,7 +165,7 @@
 | **kitbox** | 493 tools across 27 categories in one HTML file | The landing page. Built from the app's own stylesheet, so the two cannot drift. | — | — |
 | **knowledge** | Forge knowledge base: run logs, resolved issues, and the system documents (plans, build order, m | — | [webclaw](https://github.com/0xMassi/webclaw) ✓, [anymd](https://github.com/SylphxAI/anymd), [graphicle](https://github.com/graphicle-ai/graphicle) | P0-05 ✓ / P1-26 |
 | **kosh** | The CHCE file workbench — split, squeeze, archive, verify and inspect files. CLI plus a local we | — | [crabz](https://github.com/sstadick/crabz) as the multi-threaded benchmark reference | P1-19 |
-| **lan-kit** | The shared LAN core: a local room with a real-time channel over Server-Sent Events and POST. | — | — | — |
+| **lan-kit** | The shared LAN core: a local room with a real-time channel over Server-Sent Events and POST. | — | [miniserve](https://github.com/svenstaro/miniserve) — "send a file to the room" is a directory server, which the board transport is not | P1-31 |
 | **lexora** | LEXORA — Layered EXact-text Repository and Adaptive compression architecture: canonicalise text, | — | [proptest](https://crates.io/crates/proptest)/Hypothesis, [insta](https://github.com/mitsuhiko/insta), [stringzilla](https://github.com/ashvardanian/StringZilla), [hyperfine](https://github.com/sharkdp/hyperfine) | P1-17/P1-18 |
 | **lm-kit** | — | — | — | — |
 | **local-first-tools** | Curated list of local-first, offline-capable, privacy-respecting tools | — | — | — |
@@ -188,7 +188,7 @@
 | **ntet-course-source** | PRIVATE — source, question bank, build tooling and licence keys for the NTET 2026 Homoeopathy co | — | — | — |
 | **ntet-homoeopathy-cbt** | Offline-first NTET 2026 (Homoeopathy) preparation console: 8-unit blueprint, 15-day plan, 100-qu | — | — | — |
 | **offline-pdf-toolkit** | Merge, split, rotate, reorder, watermark, number and compress PDFs entirely in the browser — no  | Form fields** / Reads the AcroForm, fills it, and flattens the values into the page so they cannot be edited back. | [typst](https://github.com/typst/typst) for authoring (it edits, it cannot create) | P2-01 |
-| **open-materia-medica** | The classical homeopathic materia medica in plain language — 344 remedy portraits, with a free w | — | [ripgrep-all](https://github.com/phiresky/ripgrep-all) for search across scanned pages | — |
+| **open-materia-medica** | The classical homeopathic materia medica in plain language — 344 remedy portraits, with a free w | — | [ripgrep-all](https://github.com/phiresky/ripgrep-all) for search across scanned pages | P1-29 |
 | **optical-kit** | The shared optical-transfer core: a systematic LT fountain code, self-describing frames and a pl | — | — | — |
 | **pico** | A personal automation engine on the Python standard library alone: 66 rules, four risk tiers, un | — | [tasklet](https://github.com/stav121/tasklet), [nushell](https://github.com/nushell/nushell) | P1-09/P3-04 |
 | **planner-pro** | An offline-first planner for day, week, month and year. Multi-profile, PIN locked, no accounts,  | Data health** — a check for missing ids, duplicates, dangling repeats and trash; repair fixes what can be fixed and never deletes a day or a note. | — | — |
@@ -212,7 +212,7 @@
 | **smlz** | Pack, compress and unpack files in the browser. No upload, no account, no CDN. | What shipped, what is blocked and every enhancement proposed: **the ledger** · as a page. | — | — |
 | **sorex** | A featherweight FLTK browser for machines the modern web forgot. Fork of Dillo, hardened for spe | `tools/build.sh` passes flags and tells you what is missing. | [ruffle](https://github.com/ruffle-rs/ruffle), [monolith](https://github.com/Y2Z/monolith) | P2-12/P1-16 |
 | **srs-kit** | Spaced repetition (SM-2) for flashcards — scheduling, lapses, due cards and stats. | — | — | — |
-| **sui** | Sui — verification-first, privacy-aware free-tier AI gateway. Free tiers, verified before use. | Budgets that cannot be fooled** — daily and per provider, counted from a per-day total rather than a memory window, so a busy day does not silently stop counting. | — | — |
+| **sui** | Sui — verification-first, privacy-aware free-tier AI gateway. Free tiers, verified before use. | Budgets that cannot be fooled** — daily and per provider, counted from a per-day total rather than a memory window, so a busy day does not silently stop counting. | [localix-cli](https://github.com/localixai/localix-cli) provider abstraction; [webclaw](https://github.com/0xMassi/webclaw) for clean page fetch | P1-32 |
 | **tessera** | UNDER DEVELOPMENT — not finished, not released. Federation mesh + CRM core with a hash-chained l | committed document does not match a fresh run, so it cannot drift into being a claim. | [async-graphql](https://github.com/async-graphql/async-graphql) if a query layer appears — low confidence, repo is unfinished | — |
 | **tessera-app** | UNDER DEVELOPMENT — not finished, not released. Single-file CRM console: provenance per field, h | — | — | — |
 | **the-symphony-companion** | A pocket PWA companion to The Symphony of the Present — the book's ideas as cards, its practices | gracefully — if a script is blocked, the content is shown rather than hidden. | — | — |
@@ -226,7 +226,7 @@
 | **weft8-classroom** | Weft-8 Classroom — a teacher's pack and exercises for teaching how a computer works, offline, in | is missing — then the check names the register and the value that was expected. | — | — |
 | **weft8-compare** | Weft-8 beside x86 and ARM — the same algorithm in three machines, so you can see which part is t | — | — | — |
 | **weft8-hardware** | Weft-8 on real silicon — a C port of the Loom's 8-bit machine, an Arduino/ESP32 sketch and a par | — | [awawausb](https://github.com/camil686/awawausb) | P2-08 |
-| **weft8-kit** | The Loom's Weft-8 as a reusable kit — an auditable, step-limited rule engine you can drop into a | — | [andromeda](https://github.com/tryandromeda/andromeda) | P3-01 |
+| **weft8-kit** | The Loom's Weft-8 as a reusable kit — an auditable, step-limited rule engine you can drop into a | — | [andromeda](https://github.com/tryandromeda/andromeda) · [insta](https://github.com/mitsuhiko/insta) golden snapshots | P3-01 / P1-23 |
 | **whispering-body-first-aid** | A home homeopathic first-aid companion of 30 remedies with a symptom finder, dosing guidance and | — | — | — |
 | **widgets-kit** | The component layer for offline apps: buttons, tags, avatars, alerts, progress, modals, drawers, | — | — | — |
 | **ziptastic** | The CHCE native engine — a single binary with the codecs embedded. | "0.3–0.6 MB/s at -9 against xz's 1–2 MB/s"; parallel trades ratio for speed | [sevenz-rust2](https://github.com/hasenbanck/sevenz-rust2), [lzma-rust2](https://github.com/hasenbanck/lzma-rust2), [bzip2-rs](https://github.com/trifectatechfoundation/bzip2-rs), [zopfli](https://github.com/zopfli-rs/zopfli) | P1-19 |
@@ -292,3 +292,144 @@ any of the 56 sources — they need one afternoon and the credentials/CI you alr
 **One naming note:** there is no repository called `nova`. `NEO`'s README describes the
 language as **NOVA**, so I treated "nova" as NEO. If you meant a separate repo, it is not in
 the 213.
+
+---
+
+## Second pass — the software repos that still get a dash, and why
+
+You were right that a dash was doing too much work. Every software repo below was looked at
+again after CLDR: what it is, what it lacks, and whether anything in either list could help.
+A dash here is now a stated reason.
+
+| Repo | Why no source fits |
+|---|---|
+| **BLINKTRANSFER** | Optical transport; no fit |
+| **Matneo** | A products platform; no source maps to it |
+| **TOOLWORKS** | Same: an index of 969 tools |
+| **TTB** | An index of 591 tools, not a tool — the sources that help its tools help All4ONE instead |
+| **UniRep** | Cross-repertory search is search-kit's job, and its index is already the right shape |
+| **Veldra** | A game |
+| **ambient-sound-studio** | An audio app; nothing fits |
+| **app-argue** | Single-file app; kit features only |
+| **app-attention** | Single-file app; kit features only |
+| **app-belief** | Single-file app; kit features only |
+| **app-calm-room** | Single-file app; kit features only |
+| **app-carrier** | Single-file app; kit features only |
+| **app-clip-loom** | Clipboard text programs; nothing fits |
+| **app-companion-forge** | Forge tooling; the Forge tasks cover it |
+| **app-daily-doodle** | Single-file app; kit features only |
+| **app-decay** | Single-file app; kit features only |
+| **app-encrypted-case-log** | Crypto records; crypto-kit covers it |
+| **app-esoteric** | Single-file app; kit features only |
+| **app-field-kit** | Single-file app; awawausb (P2-08) is the hardware path |
+| **app-image-toolkit** | No image-processing source in either list — All4ONE's own image tools are the reference |
+| **app-mail-merge** | Single-file app; print path is print-kit (P2-01) |
+| **app-memory-palace** | Single-file app; graphicle/anymd reach it through knowledge (P1-26) |
+| **app-nearby** | Single-file app; lan-kit's transport is the answer, not a source |
+| **app-nest** | Single-file app; kit features only |
+| **app-open-when-bad** | Single-file app; kit features only |
+| **app-oracle** | Single-file app; kit features only |
+| **app-poets-studio** | Needs a pronunciation dictionary, which no source provides |
+| **app-quorum** | Single-file app; kit features only |
+| **app-rally** | Single-file app; kit features only |
+| **app-repair** | Single-file app; kit features only |
+| **app-rota** | Single-file app; kit features only |
+| **app-semaphore** | Single-file app; kit features only |
+| **app-stethoscope** | Single-file app; kit features only |
+| **app-sundial** | Single-file app; kit features only |
+| **app-symbiote** | Single-file app; kit features only |
+| **app-voice** | Voice capture and print; nothing fits |
+| **astro-kit** | Meeus astronomy; no source provides it |
+| **audio-kit** | DSP primitives; no source provides them |
+| **blinkcode-ai** | Optical transport; no fit |
+| **bmi-bmr-tdee-macros-fluid-calculator** | A clinical calculator; nothing fits |
+| **case-kit** | Domain record, already built |
+| **compfactory** | A workspace for CHCE; the CHCE tasks cover it |
+| **compress-kit** | The platform's own Compression Streams; CHCE is ahead |
+| **conqueror-os** | A journal; kit features only |
+| **corefit-md** | Video-guided routine; content |
+| **crypto-kit** | AES-GCM and envelopes, already built — cotp/rpgp are adjacent, not better |
+| **drsamonline** | A profile page; content |
+| **drsamonline.github.io** | A project index; content |
+| **form-kit** | 24 controls; nothing fits |
+| **frame-kit** | Transfer frame + rateless collector; no source touches it |
+| **gentle-pediatrics-companion** | Triage content |
+| **helioprism** | Optical transport; no fit |
+| **kitbox** | Same: 493 tools in one file |
+| **lm-kit** | Language-model plumbing; nothing fits |
+| **lockhtml** | Crypto page locking; nothing in either list improves it |
+| **lofi-studio-pro** | An audio app; nothing fits |
+| **ml-kit** | Classic algorithms from scratch; adopting a library would defeat the point |
+| **mnemosyne-companion** | A book companion; content |
+| **mood-mixer** | A colour tool; tokens-kit is the layer |
+| **motion-kit** | Springs and easings; nothing fits |
+| **music** | Audio content |
+| **musicgen** | Audio generation; nothing fits |
+| **ntet-course-source** | Course content |
+| **ntet-homoeopathy-cbt** | Exam preparation content |
+| **optical-kit** | LT fountain codes; no source touches it |
+| **planner-pro** | A planner; no source is a planner |
+| **read-live-transform-app** | A book companion; content |
+| **remedy-finder** | A repertory workbench; repertory-kit covers the scoring |
+| **remedy-relationship-explorer** | A view over existing data |
+| **repertory-kit** | Domain scoring, already built |
+| **seance** | One-time sealed notes; ditto |
+| **search-kit** | It *is* the search layer; nothing here beats an in-process tf-idf index |
+| **skills** | An extraction pipeline for its own repos; no source is a skill extractor |
+| **skin-case-tracker** | Domain tracker on the HMS dashboard |
+| **smlz** | In-browser pack/unpack; nothing to add |
+| **srs-kit** | SM-2 scheduling, already built |
+| **the-symphony-companion** | A book companion; content |
+| **today-card** | A single-card app; kit features only |
+| **tokens-kit** | Token data; nothing fits |
+| **ui-kit** | A reactive layer; nothing fits |
+| **unstoppable-mind-companion** | A book companion; content |
+| **whispering-body-first-aid** | Remedy content |
+| **widgets-kit** | Component layer; nothing fits |
+| **APEX** | A 3D game — no source in either list is a game |
+| **Cobble** | A 3D illustrated city; nothing fits |
+| **GAMEASSETS** | An asset collection, not a program |
+| **GAMEASSETS2** | An asset collection, not a program |
+| **Hellgate** | A browser FPS |
+| **INDIA** | 3D monument miniatures |
+| **LARGE_GLOBE** | A reference library of claims; content |
+| **Scrap-and-Gun** | A browser shooter |
+| **Single-File-Web-Apps** | A list, not a program |
+| **awesome-singlefile-tools** | A list, not a program |
+| **local-first-tools** | A list, not a program |
+| **iamsingle-sfwa-directory** | A directory, not a program |
+| **SmartNotes** | Notes that schedule themselves — the scheduling idea is tasklet's, and the app is single-file |
+| **smartnote-scheduler** | Retired, merged into SmartNotes |
+| **accent-oracle** | Speech classification — needs a model, which no source provides |
+| **aethelgard-games** | Games |
+| **aethelgard-rpg-engine** | A game engine; no source is one |
+| **saga-vn-engine** | A visual-novel engine; ditto |
+| **neon-engine** | A game engine; ditto |
+| **neon-games** | Games |
+| **neon-runner** | A game |
+| **neon-velocity** | A game |
+| **neonboom** | An audio workstation; nothing fits |
+| **retro-strike** | A game |
+| **dance-fight** | A game |
+| **eldervale** | A game |
+| **eon-commando** | A game |
+| **idle-city-ages-of-growth** | A game |
+| **game-kit** | The shared game core; no source is a game engine |
+| **raylib-starter** | A C starter; nothing fits |
+| **kinemorph** | An animation studio; nothing fits |
+| **kinemotif** | An animation studio; nothing fits |
+| **app-hearth** | Single-file app; kit features only |
+| **app-panchang** | Almanac arithmetic (tithi, nakshatra); no source provides it |
+| **app-study** | Single-file app; kit features only |
+| **app-weft-puzzles** | Weft-8 puzzles — the engine's own tests are the reference |
+| **weft8-classroom** | Teaching material; content |
+| **weft8-compare** | A comparison document; content |
+| **holistic** | Numerology and astrology content |
+| **dumps** | Backup data, not a program |
+| **dumps-2** | Backup data |
+| **dumps-3** | Backup data |
+| **dumps-4** | Backup data |
+| **dumps-5** | Backup data |
+| **dumps-6** | Backup data |
+| **tessera-app** | Unfinished; async-graphql is the only plausible source and it is already noted on tessera |
+| **collection1** | This collection — the sources themselves |
