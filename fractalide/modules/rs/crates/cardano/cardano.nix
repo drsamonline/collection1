@@ -1,0 +1,1 @@
+fetchgit { url = "https://github.com/input-output-hk/rust-cardano.git"; rev = "4403a9fbd156213fcee3c0611b4f225e96de28d5"; sha256 = "06gkfzhfswjdynm1pb4d9y085q3y171abd9d4sl87y1b80mfpw9j"; }

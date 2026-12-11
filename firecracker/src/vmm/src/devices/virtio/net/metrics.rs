@@ -1,0 +1,269 @@
+// Copyright 2023 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+// SPDX-License-Identifier: Apache-2.0
+
+//! Defines the metrics system for Network devices.
+//!
+//! # Metrics format
+//! The metrics are flushed in JSON when requested by vmm::logger::metrics::METRICS.write().
+//!
+//! ## JSON example with metrics:
+//! ```json
+//! {
+//!  "net_eth0": {
+//!     "activate_fails": "SharedIncMetric",
+//!     "cfg_fails": "SharedIncMetric",
+//!     "no_rx_avail_buffer": "SharedIncMetric",
+//!     "no_tx_avail_buffer": "SharedIncMetric",
+//!     ...
+//!  }
+//!  "net_eth1": {
+//!     "activate_fails": "SharedIncMetric",
+//!     "cfg_fails": "SharedIncMetric",
+//!     "no_rx_avail_buffer": "SharedIncMetric",
+//!     "no_tx_avail_buffer": "SharedIncMetric",
+//!     ...
+//!  }
+//!  ...
+//!  "net_iface_id": {
+//!     "activate_fails": "SharedIncMetric",
+//!     "cfg_fails": "SharedIncMetric",
+//!     "no_rx_avail_buffer": "SharedIncMetric",
+//!     "no_tx_avail_buffer": "SharedIncMetric",
+//!     ...
+//!  }
+//!  "net": {
+//!     "activate_fails": "SharedIncMetric",
+//!     "cfg_fails": "SharedIncMetric",
+//!     "no_rx_avail_buffer": "SharedIncMetric",
+//!     "no_tx_avail_buffer": "SharedIncMetric",
+//!     ...
+//!  }
+//! }
+//! ```
+//! Each `net` field in the example above is a serializable `NetDeviceMetrics` structure
+//! collecting metrics such as `activate_fails`, `cfg_fails`, etc. for the network device.
+//! `net_eth0` represent metrics for the endpoint "/network-interfaces/eth0",
+//! `net_eth1` represent metrics for the endpoint "/network-interfaces/eth1", and
+//! `net_iface_id` represent metrics for the endpoint "/network-interfaces/{iface_id}"
+//! network device respectively and `net` is the aggregate of all the per device metrics.
+//!
+//! # Limitations
+//! Network device currently do not have `vmm::logger::metrics::StoreMetrics` so aggregate
+//! doesn't consider them.
+//!
+//! # Design
+//! The main design goals of this system are:
+//! * To improve network device metrics by logging them at per device granularity.
+//! * Continue to provide aggregate net metrics to maintain backward compatibility.
+//! * Move NetDeviceMetrics out of from logger and decouple it.
+//! * Use lockless operations, preferably ones that don't require anything other than simple
+//!   reads/writes being atomic.
+//! * Rely on `serde` to provide the actual serialization for writing the metrics.
+//! * Since all metrics start at 0, we implement the `Default` trait via derive for all of them, to
+//!   avoid having to initialize everything by hand.
+//!
+//! * Devices could be created in any order i.e. the first device created could either be eth0 or
+//!   eth1 so if we use a vector for NetDeviceMetrics and call 1st device as net0, then net0 could
+//!   sometimes point to eth0 and sometimes to eth1 which doesn't help with analysing the metrics.
+//!   So, use Map instead of Vec to help understand which interface the metrics actually belongs to.
+//! * We use "net_$iface_id" for the metrics name instead of "net_$tap_name" to be consistent with
+//!   the net endpoint "/network-interfaces/{iface_id}".
+//!
+//! The system implements 1 types of metrics:
+//! * Shared Incremental Metrics (SharedIncMetrics) - dedicated for the metrics which need a counter
+//!   (i.e the number of times an API request failed). These metrics are reset upon flush.
+//!
+//! We use net::metrics::METRICS instead of adding an entry of NetDeviceMetrics
+//! in Net so that metrics are accessible to be flushed even from signal handlers.
+
+use std::collections::BTreeMap;
+use std::sync::{Arc, RwLock};
+
+use serde::ser::SerializeMap;
+use serde::{Serialize, Serializer};
+
+use crate::logger::{IncMetric, LatencyAggregateMetrics, SharedIncMetric};
+
+/// Pool of Network-related metrics per device behind a lock to
+/// keep things thread safe. Since the lock is initialized here
+/// it is safe to unwrap it without any check.
+pub(crate) static METRICS: RwLock<BTreeMap<String, Arc<NetDeviceMetrics>>> =
+    RwLock::new(BTreeMap::new());
+
+/// This function facilitates aggregation and serialization of
+/// per net device metrics.
+pub fn flush_metrics<S: Serializer>(serializer: S) -> Result<S::Ok, S::Error> {
+    let net_metrics = METRICS.read().unwrap();
+    let metrics_len = net_metrics.len();
+    // +1 to accommodate aggregate net metrics
+    let mut seq = serializer.serialize_map(Some(1 + metrics_len))?;
+
+    let mut net_aggregated: NetDeviceMetrics = NetDeviceMetrics::default();
+
+    for (name, metrics) in net_metrics.iter() {
+        let devn = format!("net_{}", name);
+        // serialization will flush the metrics so aggregate before it.
+        let m: &NetDeviceMetrics = metrics;
+        net_aggregated.aggregate(m);
+        seq.serialize_entry(&devn, m)?;
+    }
+    seq.serialize_entry("net", &net_aggregated)?;
+    seq.end()
+}
+
+/// Network-related metrics.
+#[derive(Default, Debug, Serialize)]
+pub struct NetDeviceMetrics {
+    /// Number of times when activate failed on a network device.
+    pub activate_fails: SharedIncMetric,
+    /// Number of times when interacting with the space config of a network device failed.
+    pub cfg_fails: SharedIncMetric,
+    /// No available buffer for the net device rx queue.
+    pub no_rx_avail_buffer: SharedIncMetric,
+    /// No available buffer for the net device tx queue.
+    pub no_tx_avail_buffer: SharedIncMetric,
+    /// Number of times when handling events on a network device failed.
+    pub event_fails: SharedIncMetric,
+    /// Number of events associated with the receiving queue.
+    pub rx_queue_event_count: SharedIncMetric,
+    /// Number of events associated with the rate limiter installed on the receiving path.
+    pub rx_event_rate_limiter_count: SharedIncMetric,
+    /// Number of RX rate limiter throttling events.
+    pub rx_rate_limiter_throttled: SharedIncMetric,
+    /// Number of events received on the associated tap.
+    pub rx_tap_event_count: SharedIncMetric,
+    /// Number of bytes received.
+    pub rx_bytes_count: SharedIncMetric,
+    /// Number of packets received.
+    pub rx_packets_count: SharedIncMetric,
+    /// Number of errors while receiving data.
+    pub rx_fails: SharedIncMetric,
+    /// Number of successful read operations while receiving data.
+    pub rx_count: SharedIncMetric,
+    /// Number of times reading from TAP failed.
+    pub tap_read_fails: SharedIncMetric,
+    /// Number of times writing to TAP failed.
+    pub tap_write_fails: SharedIncMetric,
+    /// Duration of all tap write operations.
+    pub tap_write_agg: LatencyAggregateMetrics,
+    /// Number of transmitted bytes.
+    pub tx_bytes_count: SharedIncMetric,
+    /// Number of malformed TX frames.
+    pub tx_malformed_frames: SharedIncMetric,
+    /// Number of errors while transmitting data.
+    pub tx_fails: SharedIncMetric,
+    /// Number of successful write operations while transmitting data.
+    pub tx_count: SharedIncMetric,
+    /// Number of transmitted packets.
+    pub tx_packets_count: SharedIncMetric,
+    /// Number of events associated with the transmitting queue.
+    pub tx_queue_event_count: SharedIncMetric,
+    /// Number of events associated with the rate limiter installed on the transmitting path.
+    pub tx_rate_limiter_event_count: SharedIncMetric,
+    /// Number of RX rate limiter throttling events.
+    pub tx_rate_limiter_throttled: SharedIncMetric,
+    /// Number of packets with a spoofed mac, sent by the guest.
+    pub tx_spoofed_mac_count: SharedIncMetric,
+    /// Number of remaining requests in the TX queue.
+    pub tx_remaining_reqs_count: SharedIncMetric,
+}
+
+impl NetDeviceMetrics {
+    /// Const default construction.
+    pub fn new() -> Self {
+        Self {
+            tap_write_agg: LatencyAggregateMetrics::new(),
+            ..Default::default()
+        }
+    }
+
+    /// Net metrics are SharedIncMetric where the diff of current vs
+    /// old is serialized i.e. serialize_u64(current-old).
+    /// So to have the aggregate serialized in same way we need to
+    /// fetch the diff of current vs old metrics and add it to the
+    /// aggregate.
+    pub fn aggregate(&mut self, other: &Self) {
+        self.activate_fails.add(other.activate_fails.fetch_diff());
+        self.cfg_fails.add(other.cfg_fails.fetch_diff());
+        self.no_rx_avail_buffer
+            .add(other.no_rx_avail_buffer.fetch_diff());
+        self.no_tx_avail_buffer
+            .add(other.no_tx_avail_buffer.fetch_diff());
+        self.event_fails.add(other.event_fails.fetch_diff());
+        self.rx_queue_event_count
+            .add(other.rx_queue_event_count.fetch_diff());
+        self.rx_event_rate_limiter_count
+            .add(other.rx_event_rate_limiter_count.fetch_diff());
+        self.rx_rate_limiter_throttled
+            .add(other.rx_rate_limiter_throttled.fetch_diff());
+        self.rx_tap_event_count
+            .add(other.rx_tap_event_count.fetch_diff());
+        self.rx_bytes_count.add(other.rx_bytes_count.fetch_diff());
+        self.rx_packets_count
+            .add(other.rx_packets_count.fetch_diff());
+        self.rx_fails.add(other.rx_fails.fetch_diff());
+        self.rx_count.add(other.rx_count.fetch_diff());
+        self.tap_read_fails.add(other.tap_read_fails.fetch_diff());
+        self.tap_write_fails.add(other.tap_write_fails.fetch_diff());
+        self.tap_write_agg
+            .sum_us
+            .add(other.tap_write_agg.sum_us.fetch_diff());
+        self.tx_bytes_count.add(other.tx_bytes_count.fetch_diff());
+        self.tx_malformed_frames
+            .add(other.tx_malformed_frames.fetch_diff());
+        self.tx_fails.add(other.tx_fails.fetch_diff());
+        self.tx_count.add(other.tx_count.fetch_diff());
+        self.tx_packets_count
+            .add(other.tx_packets_count.fetch_diff());
+        self.tx_queue_event_count
+            .add(other.tx_queue_event_count.fetch_diff());
+        self.tx_rate_limiter_event_count
+            .add(other.tx_rate_limiter_event_count.fetch_diff());
+        self.tx_rate_limiter_throttled
+            .add(other.tx_rate_limiter_throttled.fetch_diff());
+        self.tx_spoofed_mac_count
+            .add(other.tx_spoofed_mac_count.fetch_diff());
+        self.tx_remaining_reqs_count
+            .add(other.tx_remaining_reqs_count.fetch_diff());
+    }
+}
+
+#[cfg(test)]
+pub mod tests {
+    use super::*;
+
+    #[test]
+    fn test_net_metrics_aggregation() {
+        let metrics1 = NetDeviceMetrics::default();
+        metrics1.rx_bytes_count.add(1000);
+        metrics1.tx_bytes_count.add(1500);
+
+        let metrics2 = NetDeviceMetrics::default();
+        metrics2.rx_bytes_count.add(800);
+        metrics2.tx_bytes_count.add(200);
+
+        // Create an aggregated metrics instance
+        let mut aggregated = NetDeviceMetrics::default();
+        aggregated.aggregate(&metrics1);
+        aggregated.aggregate(&metrics2);
+
+        // Verify aggregated values
+        assert_eq!(aggregated.rx_bytes_count.count(), 1800);
+        assert_eq!(aggregated.tx_bytes_count.count(), 1700);
+
+        // Verify serialization of aggregated metrics
+        let serialized = serde_json::to_string(&aggregated).expect("Failed to serialize");
+        let json_value: serde_json::Value =
+            serde_json::from_str(&serialized).expect("Failed to parse");
+        let obj = json_value.as_object().unwrap();
+
+        assert_eq!(
+            obj.get("rx_bytes_count").and_then(|v| v.as_u64()),
+            Some(1800)
+        );
+        assert_eq!(
+            obj.get("tx_bytes_count").and_then(|v| v.as_u64()),
+            Some(1700)
+        );
+    }
+}

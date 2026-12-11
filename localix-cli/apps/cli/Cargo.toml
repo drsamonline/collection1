@@ -1,0 +1,51 @@
+[package]
+name = "localix-cli"
+description = "A lightweight coding agent for your terminal, editor and CI"
+homepage = "https://cli.localix.ai"
+repository = "https://github.com/localixai/localix-cli"
+keywords = ["agent", "agent-runtime", "coding-agent", "cli", "llm"]
+categories = ["command-line-utilities", "development-tools"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# `cargo binstall --git https://github.com/localixai/localix-cli localix-cli` takes the release's archive for its
+# target (scripts/dist.sh: localix-cli-<target>.tar.gz, llx at its top).
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/localix-cli-{ target }.tar.gz"
+pkg-fmt = "tgz"
+bin-dir = "{ bin }{ binary-ext }"
+
+# Documented as the server's library, `llx`, whose name it shares (cargo#6313).
+[[bin]]
+name = "llx"
+path = "src/main.rs"
+doc = false
+
+# The binary (ARCHITECTURE.md D7): the server and the interface it composes, and the protocol the
+# server's `Front` hands over (the channels' frames and the offer).
+[dependencies]
+server.workspace = true
+tui.workspace = true
+protocol.workspace = true
+
+# The process's hardening, on Linux: a call std has no wrapper for.
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+
+# The server and the interface again, with what the binary's tests drive them with
+# (`llx::test_support`, `tui::testing`), and what the integration tests read the binary with.
+[dev-dependencies]
+server = { workspace = true, features = ["testing"] }
+tui = { workspace = true, features = ["testing"] }
+crossterm.workspace = true
+flowschema.workspace = true
+insta.workspace = true
+libc.workspace = true
+serde_json.workspace = true
+vt100.workspace = true
+
+[lints]
+workspace = true

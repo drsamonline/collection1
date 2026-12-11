@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/fractalide/racket2nix.git",
+  "rev": "746bcc7793d8d851a3c1e57a31711c94882f0ba4",
+  "date": "2019-04-18T16:10:28+08:00",
+  "sha256": "1glm2cblg687js3nrn5p0ywm3sqlvndf499wrg9wrw6lccjnm25j",
+  "fetchSubmodules": false
+}

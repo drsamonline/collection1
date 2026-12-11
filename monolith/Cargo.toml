@@ -1,0 +1,130 @@
+[package]
+name = "monolith"
+version = "3.0.0"
+authors = [
+    "Sunshine <snshn@tutanota.com>",
+    "Mahdi Robatipoor <mahdi.robatipoor@gmail.com>",
+    "Emmanuel Delaborde <th3rac25@gmail.com>",
+    "Emi Simpson <emi@alchemi.dev>",
+    "rhysd <lin90162@yahoo.co.jp>",
+    "Andriy Rakhnin <a@rakhnin.com>",
+]
+edition = "2024"
+description = "GUI/CLI tool and library for saving web pages as a single (M)HTML file"
+homepage = "https://github.com/Y2Z/monolith"
+repository = "https://github.com/Y2Z/monolith"
+readme = "README.md"
+keywords = ["web", "http", "html", "download", "command-line"]
+categories = ["command-line-utilities", "web-programming"]
+include = [
+    "LICENSE",
+    "src/*.rs",
+    "Cargo.toml",
+    "build.rs",
+    "assets/icon/icon-128.png",
+    "assets/icon/icon.ico",
+    "assets/scripts/replay.js",
+]
+license = "0BSD"
+
+[dependencies]
+base64 = "=0.23.1" # Used for integrity attributes
+brotli-decompressor = "=6.4.2" # Used for reading WARC archives
+chrono = "=0.4.45" # Used for formatting timestamps
+clap = { version = "=4.6.10", features = [
+    "derive",
+], optional = true } # Used for processing CLI arguments
+ctrlc = { version = "=3.5.4", features = [
+    "termination",
+], optional = true } # Used for cleaning up after being interrupted
+cssparser = "=0.38.0" # Used for dealing with CSS
+dataurl = "=0.3.1" # Used for creating and parsing data URLs, and detecting media types
+directories = { version = "=6.0.0", optional = true } # Used for GUI
+eframe = { version = "=0.38.0", default-features = false, features = [
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+], optional = true } # Used for GUI
+encoding_rs = "=0.8.44" # Used for parsing and converting document charsets
+flate2 = "=1.1.11" # Used for reading WARC archives
+html5ever = "=0.40.1" # Used for all things DOM
+markup5ever_rcdom = "=0.40.1" # Used for manipulating DOM
+sha2 = "=0.11.3" # Used for calculating checksums during integrity checks
+rayon = { version = "=1.12.0", optional = true } # Used for thread pooling
+redb = { version = "=5.0.1", optional = true } # Used for on-disk caching of remote assets
+rfd = { version = "=0.18.0", optional = true } # Used for GUI file dialogs
+serde_json = "=1.0.157" # Used for talking to browsers
+tempfile = { version = "=3.27.0", optional = true } # Used for on-disk caching of remote assets and browser profiles
+tungstenite = { version = "=0.30.0", default-features = false, features = [
+    "handshake",
+], optional = true } # Used for talking to browsers
+url = "=2.5.9" # Used for parsing URLs
+
+# Used for making network requests
+[dependencies.reqwest]
+version = "=0.13.5"
+optional = true
+default-features = false
+features = [
+    "blocking",
+    "gzip",
+    "brotli",
+    "deflate",
+    "http2",
+    "rustls",
+]
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "=0.2.191", optional = true } # Used for ending browsers along with their helper processes
+
+[build-dependencies]
+winresource = { version = "=0.1.34", optional = true } # Used for embedding the icon into Windows executables
+
+[dev-dependencies]
+assert_cmd = "=2.2.2"
+tempfile = "=3.27.0"
+
+[features]
+default = ["browser", "cli", "disk-cache", "http", "threads"]
+browser = ["dep:libc", "dep:tempfile", "dep:tungstenite"] # Make it possible to render pages in browsers before saving them
+cli = ["clap", "ctrlc", "dep:tempfile", "disk-cache", "http", "threads"] # Build a CLI tool that includes main() function
+disk-cache = ["dep:redb"] # Allow caching large assets and exchanges in an on-disk database
+gui = [
+    "ctrlc",
+    "dep:tempfile",
+    "directories",
+    "disk-cache",
+    "eframe",
+    "http",
+    "rfd",
+    "threads",
+    "winresource",
+] # Build a GUI executable that includes main() function
+http = ["dep:reqwest"] # Include the built-in blocking HTTP(S) client
+threads = ["dep:rayon"] # Prefetch assets concurrently on a thread pool
+vendored-openssl = [] # Deprecated, being kept as a remnant (probably until 2.15.x/3.x.x)
+
+[lib]
+name = "monolith"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[[bin]]
+name = "monolith"
+path = "src/main.rs"
+test = false
+required-features = ["cli"]
+
+[[bin]]
+name = "monolith-gui"
+path = "src/gui.rs"
+test = false
+required-features = ["gui"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

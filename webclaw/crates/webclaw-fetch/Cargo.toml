@@ -1,0 +1,44 @@
+[package]
+name = "webclaw-fetch"
+description = "HTTP client with browser TLS fingerprint impersonation via wreq"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+exclude = ["testdata/*"]
+
+[dependencies]
+webclaw-core = { workspace = true }
+webclaw-pdf = { path = "../webclaw-pdf" }
+serde = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+async-trait = "0.1"
+# Pinned to exact pre-release versions: wreq/wreq-util are release candidates
+# with no semver stability between rc.N builds. An exact pin keeps `cargo build`,
+# `cargo install` (which ignores Cargo.lock), and the release workflow all on the
+# version that compiles.
+wreq = { version = "=6.0.0-rc.29", features = ["cookies", "gzip", "brotli", "zstd", "deflate", "stream"] }
+wreq-util = "=3.0.0-rc.14"
+http = "1"
+bytes = "1"
+# Stream adapter for `wreq::Response::bytes_stream()` (wreq 6.0.0-rc.29 dropped
+# `Response::chunk()`); used to buffer bodies under the running size ceiling.
+futures-util = "0.3"
+url = "2"
+rand = "0.8"
+quick-xml = { version = "0.41", features = ["serde"] }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json.workspace = true
+calamine = "0.36"
+encoding_rs = "0.8"
+zip = "2"
+flate2 = "1"
+chromey = { version = "=2.58.2", optional = true, default-features = false, features = ["rust-tls", "auto-detect-executable", "serde0", "bytes"] }
+
+[features]
+browser = ["dep:chromey"]
+
+[dev-dependencies]
+tempfile = "3"

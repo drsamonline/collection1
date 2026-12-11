@@ -1,0 +1,14 @@
+[package]
+name = "protocol"
+description = "What the interface and the server say to each other: the seam's types only"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+# No dependency at all: the seam is a leaf (ARCHITECTURE.md L6).
+[dependencies]
+
+[lints]
+workspace = true

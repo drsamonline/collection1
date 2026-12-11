@@ -1,0 +1,102 @@
+/** @type {import('tailwindcss').Config} */
+const SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+const ch = (name) => `rgb(var(--kw-${name}) / <alpha-value>)`;
+const ramp = (fam) => Object.fromEntries(SHADES.map((n) => [n, ch(`${fam}-${n}`)]));
+const tok = (name) => ch(`${name}-rgb`);
+
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      // new-look-foundation (PR A): every ramp kwant paints with is a channel var from src/styles/generated/look.css
+      // (built from look.json), so [data-theme] on <html> flips the whole app and `/50` opacity keeps working.
+      // Dark = Lantern dark (rose, amber and teal stay Tailwind stock); light = the inverted ramp. Names: impl.md §Names.
+      colors: {
+        zinc: ramp('zinc'),
+        sky: ramp('sky'),
+        rose: ramp('rose'),
+        amber: ramp('amber'),
+        teal: ramp('teal'),
+        black: ch('black'),
+        // "You have the wheel" in a bot's browser (Mira's stage spec §1): never sky-* (violet here), never amber
+        control: {
+          DEFAULT: tok('control'),
+          ink: tok('control-ink'),
+          edge: tok('border-control'),
+        },
+        // Lantern semantic colours (tokens.json > color), per theme.
+        canvas: tok('canvas'),
+        panel: tok('panel'),
+        raised: tok('raised'),
+        sunken: tok('sunken'),
+        overlay: tok('overlay'),
+        ink: tok('ink'),
+        ink2: tok('ink2'),
+        muted: tok('muted'),
+        // The solid soft accent is accent-tint: bg-accent-soft is already the soft gradient (backgroundImage below).
+        accent: { DEFAULT: tok('accent'), hover: tok('accent-hover'), tint: tok('accent-soft'), ink: tok('accent-ink') },
+        'on-accent': tok('on-accent'),
+        // Status colours, one meaning each: ok = healthy/kept, working = busy, warn = needs you, bad = failed, info = neutral news.
+        ok: { DEFAULT: tok('ok'), soft: tok('ok-soft') },
+        working: { DEFAULT: tok('working'), soft: tok('working-soft') },
+        warn: { DEFAULT: tok('warn'), soft: tok('warn-soft') },
+        bad: { DEFAULT: tok('bad'), soft: tok('bad-soft') },
+        info: tok('info'),
+        focus: tok('focus'),
+      },
+      // Layered surfaces, dark to light: rail < side < main < raised < overlay. Use these instead of
+      // picking a zinc shade, so depth reads the same everywhere. Backed by CSS variables (look.css).
+      backgroundColor: {
+        'surface-rail': 'var(--kw-surface-rail)',
+        'surface-side': 'var(--kw-surface-side)',
+        'surface-main': 'var(--kw-surface-main)',
+        'surface-raised': 'var(--kw-surface-raised)',
+        'surface-overlay': 'var(--kw-surface-overlay)',
+        glass: 'var(--kw-glass)',
+        scrim: 'var(--kw-scrim)',
+      },
+      ringColor: { hairline: 'var(--kw-hairline)', 'hairline-strong': 'var(--kw-hairline-strong)' },
+      borderColor: {
+        hairline: 'var(--kw-hairline)',
+        'hairline-strong': 'var(--kw-hairline-strong)',
+      },
+      backgroundImage: {
+        // The one accent gradient: primary buttons, the active item, the bot-home hero glow
+        'accent-gradient': 'linear-gradient(135deg, #745bef 0%, #5b47d6 100%)',
+        'accent-soft': 'linear-gradient(135deg, rgb(122 98 240 / 0.22) 0%, rgb(91 71 214 / 0.10) 100%)',
+      },
+      boxShadow: {
+        card: 'var(--kw-sh-card)',
+        raised: 'var(--kw-sh-raised)',
+        panel: 'var(--kw-sh-panel)',
+        float: 'var(--kw-sh-float)',
+        glow: '0 0 0 1px rgb(157 143 255 / 0.35), 0 8px 24px -8px rgb(122 98 240 / 0.55)',
+      },
+      // Softer corners: buttons 8-10px, cards 12px, panels 16px (chips use rounded-full)
+      borderRadius: {
+        lg: '0.5rem',
+        xl: '0.625rem',
+        '2xl': '0.75rem',
+        '3xl': '1rem',
+      },
+      // The type scale (new-look D5, look.json > type): five sizes and nothing else. meta 12 · ui 14 · body 16 ·
+      // title 20 · display 28, all rem through --kw-fs-*, so Settings › Appearance › Text size scales every one.
+      // tests/lookBudget.test.mjs keeps it at five; scripts/calmPass.mjs maps any other size onto these.
+      fontSize: {
+        meta: ['var(--kw-fs-meta)', { lineHeight: 'var(--kw-lh-meta)' }],
+        ui: ['var(--kw-fs-ui)', { lineHeight: 'var(--kw-lh-ui)' }],
+        body: ['var(--kw-fs-body)', { lineHeight: 'var(--kw-lh-body)', letterSpacing: 'var(--kw-tr-body)' }],
+        title: ['var(--kw-fs-title)', { lineHeight: 'var(--kw-lh-title)', letterSpacing: 'var(--kw-tr-title)' }],
+        display: ['var(--kw-fs-display)', { lineHeight: 'var(--kw-lh-display)', letterSpacing: 'var(--kw-tr-display)' }],
+      },
+      fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+    },
+  },
+  plugins: [],
+}

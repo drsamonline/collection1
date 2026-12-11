@@ -1,0 +1,126 @@
+title: Grok Bot Alternative: Open-Source & Self-Hosted
+description: kwant is an open-source, self-hosted alternative to Grok Bot. Run a team of AI bots on your own machine and import your Grok Bot in minutes.
+path: alternatives/grok-bot.html
+active: alternatives
+faq: yes
+card_title: Grok Bot alternative
+card: Open-source and self-hosted. Import your Grok Bot export.
+card_art: avatar:brand
+---
+<section class="page-head">
+  <div class="wrap">
+    <h1>An open-source Grok Bot alternative you run yourself</h1>
+    <p class="lede">kwant is an open-source (AGPL-3.0), self-hosted team of AI bots in one binary. It runs on your laptop, a VPS or Docker, and bots hand work to each other with @mentions. It can bring your Grok bot across: send it a message kwant gives you, then paste the reply back.</p>
+    <div class="cta">
+      <a class="btn btn-violet" href="../deploy.html">Install kwant</a>
+      <a class="btn btn-soft" href="https://github.com/alexsergivan/kwant" rel="noopener">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <article class="prose solo">
+<p>Grok Bot is xAI's agent app. According to <a href="https://www.igeeksblog.com/grok-bot-macos-ios-launch/" rel="noopener">launch coverage</a>, it runs always-on agents, each with its own computer in the cloud. kwant works the other way round: your bots run on a machine you control, with the logins you already have, and the source code is public. You keep the machine, the logins and the code.</p>
+<p>If you want to try kwant without starting over, it can recreate your bot: send your Grok bot a message kwant gives you and paste its reply back, or upload a Grok Bot export file if you have one. <a href="#import">See how the import works</a>.</p>
+
+<h2 id="why">Why people look for a Grok Bot alternative</h2>
+<p>The reasons are usually practical:</p>
+<ul>
+  <li><strong>Where the agent runs.</strong> Some people want their bots on hardware they control, not on a cloud computer someone else operates.</li>
+  <li><strong>Source you can read.</strong> kwant is AGPL-3.0, and the code is public on <a href="https://github.com/alexsergivan/kwant" rel="noopener">GitHub</a>.</li>
+  <li><strong>More than one model.</strong> kwant bots can run on Claude, Codex or Grok CLI logins, API keys, local Ollama or any OpenAI-compatible server, so you are not tied to one provider.</li>
+  <li><strong>Control over what bots do.</strong> kwant asks before bots run commands or edit files outside their folder.</li>
+</ul>
+<p>None of this makes Grok Bot a bad product. These are the cases where a self-hosted setup fits better.</p>
+
+<h2 id="kwant">kwant in one paragraph</h2>
+<p>kwant is a <a href="../index.html">self-hosted AI agent team</a>: bots share chats and hand work to each other with @mentions. Bots can work on a schedule or while you are away, using routines and cron rules that run on your own machine. You add the logins you already have, several per engine if you like, with failover when one runs out of usage. The program you install is called <code>kwnt</code> (start it with <code>kwnt serve</code>). kwant sends no telemetry to its developers. See all <a href="../features.html">features</a>.</p>
+
+<h2 id="compare">Grok Bot vs kwant</h2>
+<p>We only list what we can show from kwant's own docs. Where we have not verified a Grok Bot detail, we point you to xAI's site rather than guess.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Topic</th><th scope="col">Grok Bot</th><th scope="col">kwant</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Where it runs</th><td>Each agent has its own computer in the cloud, according to launch coverage</td><td>Your laptop, a VPS or Docker, on hardware you control</td></tr>
+    <tr><th scope="row">Scheduled work</th><td>Always-on agents, according to launch coverage</td><td>Routines and cron rules on your own machine; they run while the machine is on</td></tr>
+    <tr><th scope="row">Models</th><td>See xAI's site</td><td>Claude, Codex or Grok CLI logins, API keys, local Ollama or any OpenAI-compatible server, with failover across accounts</td></tr>
+    <tr><th scope="row">Importing a Grok Bot</th><td>Not applicable</td><td>Send your Grok bot a message kwant gives you and paste its reply back, or upload a Grok Bot export file if you have one (<a href="#import">details</a>)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="open-source">Open-source Grok Bot alternatives compared</h2>
+<p>Several open-source projects cover parts of what Grok Bot does. This table lists what each project says about itself, checked on its own repository or site on 25 Nov 2026. We have not tested the other projects, so we do not rank them.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Topic</th><th scope="col"><a href="https://github.com/alexsergivan/kwant#readme" rel="noopener">kwant</a></th><th scope="col"><a href="https://github.com/elie222/rakazo#readme" rel="noopener">Rakazo</a></th><th scope="col"><a href="https://github.com/openclaw/openclaw#readme" rel="noopener">OpenClaw</a></th><th scope="col"><a href="https://github.com/NousResearch/hermes-agent#readme" rel="noopener">Hermes Agent</a></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Licence</th><td>AGPL-3.0 (commercial licence available)</td><td>Apache-2.0</td><td>MIT</td><td>MIT</td></tr>
+    <tr><th scope="row">Language</th><td>Rust</td><td>TypeScript</td><td>TypeScript</td><td>Python</td></tr>
+    <tr><th scope="row">What it is</th><td>A team of AI bots that share chats and hand work to each other with @mentions, with a Mission board where a task counts as Verified only when a check passes</td><td>Persistent AI teammates with memory, routines and their own computer; the README calls it an open-source, self-hosted alternative to Grok Bot</td><td>An AI assistant on your own devices that answers in the chat apps you already use (Discord, iMessage, Slack, Teams, Telegram, WhatsApp and 20+ more)</td><td>A self-improving agent that creates skills from experience and keeps memory across sessions, reachable from Telegram, Discord, Slack, WhatsApp, Signal and the CLI</td></tr>
+    <tr><th scope="row">Where it runs</th><td>Your laptop, a VPS or Docker</td><td>Your own machine or server with Docker; web, desktop, iPhone and Android apps</td><td>Your own computer; macOS, iOS, Android, Windows and Linux apps</td><td>A $5 VPS, a GPU cluster or serverless; terminal backends include local, Docker, SSH, Modal, Daytona and Vercel Sandbox</td></tr>
+    <tr><th scope="row">Models</th><td>Claude, Codex or Grok CLI logins, API keys, local Ollama or any OpenAI-compatible server</td><td>Any model, with your own keys</td><td>Claude, Codex and local models are swappable plugins</td><td>Any model: Nous Portal, OpenRouter, OpenAI or your own endpoint</td></tr>
+    <tr><th scope="row">Imports a Grok Bot</th><td>Yes, with a message you send to your Grok bot (<a href="#import">details</a>)</td><td>Not stated</td><td>Not stated</td><td>Not stated</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Sources: <a href="https://github.com/alexsergivan/kwant#readme" rel="noopener">kwant README</a>, <a href="https://github.com/elie222/rakazo#readme" rel="noopener">Rakazo README</a>, <a href="https://github.com/openclaw/openclaw#readme" rel="noopener">OpenClaw README</a>, <a href="https://github.com/NousResearch/hermes-agent#readme" rel="noopener">Hermes Agent README</a>. Licences from each repository's GitHub page, 25 Nov 2026.</p>
+<p>Which one fits depends on what you want. Rakazo is the closest to Grok Bot's "every bot gets a computer" idea. OpenClaw is built around chatting with one assistant in your messaging apps. Hermes Agent is built around an agent that learns skills over time. kwant is for people who want a small team of bots with handoffs, approvals and a Mission board that checks the work, on a machine they control. If you only need one assistant in WhatsApp or Telegram, one of the others is likely simpler.</p>
+
+<h2 id="import">Bring your Grok Bot into kwant</h2>
+<p>Open a space's settings and choose <strong>Import bots</strong>. Under <strong>Bring a bot from…</strong>, pick Grok, and kwant gives you a message to send to your Grok bot. Paste the bot's reply back into kwant and it recreates the bot from that. It brings across:</p>
+<ul>
+  <li>the bot's name and role</li>
+  <li>its instructions</li>
+  <li>its memories</li>
+  <li>its skills</li>
+  <li>its scheduled routines</li>
+  <li>its list of plugins</li>
+</ul>
+<p>Plugins arrive as setup notes, not working connections. You reconnect the tools you want yourself, for example through kwant's <a href="../docs/mcp.html">MCP tools</a>.</p>
+<p>Or upload a Grok Bot export file if you have one: choose <strong>Upload a file</strong> in the same dialog and kwant reads it the same way. If the export holds only the bot's details, kwant warns you that the instructions may be missing, so check the result before you rely on it.</p>
+<p>That is everything the import does. Review the imported bot, then give it a task.</p>
+
+<h2 id="after">What you get in kwant after you move</h2>
+<ul>
+  <li><strong>Teams and handoffs.</strong> Group bots into teams with a lead and let them pass work with @mentions. See <a href="../docs/bots-and-teams.html">teams and handoffs</a>.</li>
+  <li><strong>Routines.</strong> Schedule bot work with routines, cron rules and follow-ups. See <a href="../docs/routines.html">routines</a>.</li>
+  <li><strong>Approvals.</strong> Three <a href="../docs/approvals.html">approval</a> modes per space or bot, and <a href="../docs/flight-school.html">Flight School</a> tiers (Observe, Sandbox, Act) that set how much freedom each bot has earned. Payments always ask.</li>
+  <li><strong>A mission board.</strong> A task counts as Verified only when a check passes, and checkpoints let you undo a task's file changes. See the <a href="../docs/mission-board.html">mission board</a>.</li>
+  <li><strong>Your models, your accounts.</strong> Add <a href="../docs/accounts.html">multiple Claude, Codex and Grok accounts</a> or API keys with failover. See <a href="../docs/models.html">models and routing</a>.</li>
+  <li><strong>Tools through MCP.</strong> Connect Model Context Protocol servers with per-bot access and approval before risky calls. See <a href="../docs/mcp.html">MCP tools</a>.</li>
+  <li><strong>Spaces.</strong> Keep work and home apart, each with its own bots, routines and approval rules. See <a href="../docs/spaces.html">spaces</a>.</li>
+</ul>
+
+<h2 id="stay">When Grok Bot is still the better fit</h2>
+<p>kwant runs on a machine you look after. If you would rather not run any server or computer yourself, a hosted product is simpler. And if your bots live only on a laptop that is switched off, scheduled routines wait until it is back on. A small VPS with the systemd setup in <a href="../docs/install.html">Install &amp; run</a> avoids that.</p>
+
+<h2 id="start">Get started</h2>
+<p>Install <code>kwnt</code> on a laptop, a VPS or with Docker, add a login, and import your bot.</p>
+{{install:grok}}
+<ul>
+  <li><a href="../docs/install.html">Install kwnt</a></li>
+  <li><a href="../docs/quickstart.html">Quickstart</a></li>
+  <li><a href="https://github.com/alexsergivan/kwant" rel="noopener">Source and releases on GitHub</a></li>
+</ul>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+<h2 id="faq-title">Questions about kwant and Grok Bot</h2>
+<h3>What is the best open-source alternative to Grok Bot?</h3>
+<p>It depends on what you need, but kwant is an open-source (AGPL-3.0), self-hosted option: a team of AI bots in one binary that runs on your laptop, a VPS or Docker, with bots that hand work to each other with @mentions.</p>
+<h3>Which open-source Grok Bot alternatives are there?</h3>
+<p>Besides kwant, projects people compare include Rakazo, OpenClaw and Hermes Agent. They differ in what they focus on: Rakazo gives each bot its own computer, OpenClaw answers inside your messaging apps, Hermes Agent learns skills over time, and kwant runs a team of bots that hand work to each other. See the <a href="#open-source">comparison above</a>, with sources.</p>
+<h3>Can I self-host a Grok Bot?</h3>
+<p>Check xAI's site for what Grok Bot offers. If you want your bots on your own machine, kwant runs on a laptop, a VPS or Docker, and it can recreate your bot there: send your Grok bot a message kwant gives you and paste its reply back, or upload a Grok Bot export file if you have one.</p>
+<h3>Can I import my Grok Bot into kwant?</h3>
+<p>Yes. kwant gives you a message to send to your Grok bot; paste its reply back and kwant recreates the bot with its name, role, instructions, memories, skills, scheduled routines and plugin list. Plugins come across as setup notes, not working connections. Or upload a Grok Bot export file if you have one; if the export only holds the bot's details, kwant warns you that the instructions may be missing.</p>
+<h3>Do I need a Grok account to use kwant?</h3>
+<p>No. kwant bots can run on a Claude, Codex or Grok CLI login, an API key, local Ollama or any OpenAI-compatible server. A Grok login is one option among several.</p>
+<h3>Is kwant free?</h3>
+<p>The software is free under the AGPL-3.0, and commercial licenses are available. You pay for whatever model accounts or API keys you connect. kwant sends no telemetry to its developers.</p>
+<h3>What is kwnt?</h3>
+<p>It is the program you install and run for kwant. Start it with <code>kwnt serve</code>.</p>
+</section>
+  </article>
+</div>

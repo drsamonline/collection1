@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "llx",
+  "description": "llx, a lightweight coding agent for your terminal, editor and CI, on any model",
+  "owner": {
+    "name": "rsaryev"
+  },
+  "plugins": [
+    {
+      "name": "llx",
+      "description": "llx in your agent: a coding agent and one-task runs for scripts and CI, helpers on any model, and fast decisions (llx decide), with rg a search of the code by what it does",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/llx"
+      ],
+      "category": "development"
+    }
+  ]
+}

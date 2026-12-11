@@ -1,0 +1,31 @@
+[package]
+name = "andromeda-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+publish = true
+
+[features]
+default = []
+hotpath = ["hotpath/hotpath"]
+hotpath-alloc = ["hotpath/hotpath-alloc"]
+jsx = ["nova_vm/jsx"]
+
+[dependencies]
+nova_vm.workspace = true
+anymap.workspace = true
+tokio.workspace = true
+oxc-miette.workspace = true
+oxc_diagnostics.workspace = true
+oxc_parser.workspace = true
+oxc_ast.workspace = true
+oxc_span.workspace = true
+oxc_allocator.workspace = true
+thiserror.workspace = true
+url.workspace = true
+ureq.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hotpath.workspace = true

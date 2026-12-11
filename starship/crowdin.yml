@@ -1,0 +1,12 @@
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+preserve_hierarchy: true
+
+files:
+  - source: /docs/**/*.md
+    ignore:
+      - /docs/%locale%
+      - /docs/guide
+    translation: /docs/%locale%/**/%original_file_name%
+  - source: /README.md
+    translation: /docs/%locale%/guide/%file_name%.%file_extension%

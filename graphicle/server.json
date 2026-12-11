@@ -1,0 +1,69 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Graphicle-AI/graphicle",
+  "title": "Graphicle",
+  "description": "Code graph and project memory for coding agents, cited to exact files and lines, on your machine.",
+  "version": "0.1.13",
+  "websiteUrl": "https://github.com/Graphicle-AI/graphicle/blob/v0.1.13/docs/mcp.md",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Graphicle-AI/graphicle/3bdbe313294a1559caf89b862770ca4ee4e4579a/packaging/mcpb/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/Graphicle-AI/graphicle",
+    "source": "github",
+    "id": "1418870464"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.13/graphicle-0.1.13-aarch64-apple-darwin.mcpb",
+      "version": "0.1.13",
+      "fileSha256": "db1e2ec7420a9007746d4d2a1518840d782e419147a14d2ae021083994b005e8",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.13/graphicle-0.1.13-x86_64-apple-darwin.mcpb",
+      "version": "0.1.13",
+      "fileSha256": "e13670e5e54b7f57088283aeb4d5a5d88ca83e92fafd6bdc638599e81311a589",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.13/graphicle-0.1.13-x86_64-pc-windows-msvc.mcpb",
+      "version": "0.1.13",
+      "fileSha256": "541a62860daafd53d1363cebd07dfbab4c9eaf0c8824ce12fdca803b3f8599a8",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.13/graphicle-0.1.13-x86_64-unknown-linux-gnu.mcpb",
+      "version": "0.1.13",
+      "fileSha256": "0023e3a0d087276a43c95a0490328585e13c8e556647a450f4ceeca7dcd9b625",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.13/graphicle-0.1.13-aarch64-unknown-linux-gnu.mcpb",
+      "version": "0.1.13",
+      "fileSha256": "718096fd93232d1acd7833ec906ec474e36ae0e9ccd0b49e6b8140e3889c7432",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

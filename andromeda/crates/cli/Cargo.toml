@@ -1,0 +1,127 @@
+[package]
+name = "andromeda"
+default-run = "andromeda"
+description = "JS/TS Runtime in rust powered by Nova with no transpilation BS"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+
+[features]
+default = ["canvas", "crypto", "ffi", "jsx", "serve", "storage", "transpile", "window"]
+hotpath = [
+    "hotpath/hotpath",
+    "andromeda-core/hotpath",
+    "andromeda-ext-cache-storage?/hotpath",
+    "andromeda-ext-canvas?/hotpath",
+    "andromeda-ext-command/hotpath",
+    "andromeda-ext-console/hotpath",
+    "andromeda-ext-cron/hotpath",
+    "andromeda-ext-crypto?/hotpath",
+    "andromeda-ext-fetch/hotpath",
+    "andromeda-ext-ffi?/hotpath",
+    "andromeda-ext-file/hotpath",
+    "andromeda-ext-http?/hotpath",
+    "andromeda-ext-local-storage?/hotpath",
+    "andromeda-ext-net/hotpath",
+    "andromeda-ext-process/hotpath",
+    "andromeda-ext-sqlite?/hotpath",
+    "andromeda-ext-streams/hotpath",
+    "andromeda-ext-time/hotpath",
+    "andromeda-ext-tls/hotpath",
+    "andromeda-ext-transpile?/hotpath",
+    "andromeda-ext-url/hotpath",
+    "andromeda-ext-virtualfs?/hotpath",
+    "andromeda-ext-web/hotpath",
+    "andromeda-ext-web-locks/hotpath",
+    "andromeda-ext-webidl/hotpath",
+    "andromeda-ext-workers/hotpath",
+]
+hotpath-alloc = ["hotpath", "hotpath/hotpath-alloc"]
+hotpath-cloud = ["hotpath", "hotpath/hotpath-cloud"]
+hotpath-callgrind = ["hotpath", "hotpath/hotpath-callgrind"]
+canvas = ["dep:andromeda-ext-canvas", "andromeda-ext-window?/canvas"]
+crypto = ["dep:andromeda-ext-crypto"]
+ffi = ["dep:andromeda-ext-ffi"]
+storage = ["dep:andromeda-ext-cache-storage", "dep:andromeda-ext-local-storage", "dep:andromeda-ext-sqlite"]
+virtualfs = ["storage", "dep:andromeda-ext-virtualfs"]
+serve = ["dep:andromeda-ext-http"]
+transpile = ["dep:andromeda-ext-transpile"]
+window = ["dep:andromeda-ext-window"]
+jsx = ["andromeda-core/jsx", "andromeda-ext-workers/jsx"]
+
+[lib]
+name = "andromeda"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "andromeda"
+path = "src/main.rs"
+
+[[bin]]
+name = "wpt"
+path = "src/bin/wpt.rs"
+
+[[bin]]
+name = "andromeda-installer"
+path = "src/bin/installer.rs"
+
+[dependencies]
+clap.workspace = true
+clap_complete.workspace = true
+console.workspace = true
+reedline.workspace = true
+nu-ansi-term.workspace = true
+nova_vm = { workspace = true, features = ["typescript"] }
+andromeda-core.workspace = true
+andromeda-ext-cache-storage = { workspace = true, optional = true }
+andromeda-ext-canvas = { workspace = true, optional = true }
+andromeda-ext-command.workspace = true
+andromeda-ext-console.workspace = true
+andromeda-ext-cron.workspace = true
+andromeda-ext-crypto = { workspace = true, optional = true }
+andromeda-ext-fetch.workspace = true
+andromeda-ext-ffi = { workspace = true, optional = true }
+andromeda-ext-file.workspace = true
+andromeda-ext-fs.workspace = true
+andromeda-ext-http = { workspace = true, optional = true }
+andromeda-ext-local-storage = { workspace = true, optional = true }
+andromeda-ext-net.workspace = true
+andromeda-ext-process.workspace = true
+andromeda-ext-sockets.workspace = true
+andromeda-ext-sqlite = { workspace = true, optional = true }
+andromeda-ext-streams.workspace = true
+andromeda-ext-time.workspace = true
+andromeda-ext-tls.workspace = true
+andromeda-ext-transpile = { workspace = true, optional = true }
+andromeda-ext-tty.workspace = true
+andromeda-ext-url.workspace = true
+andromeda-ext-virtualfs = { workspace = true, optional = true }
+andromeda-ext-web.workspace = true
+andromeda-ext-web-locks.workspace = true
+andromeda-ext-webidl.workspace = true
+andromeda-ext-window = { workspace = true, optional = true }
+andromeda-ext-workers.workspace = true
+rustls.workspace = true
+oxc-miette = { workspace = true, features = ["fancy"] }
+oxc_diagnostics.workspace = true
+owo-colors.workspace = true
+thiserror.workspace = true
+ureq.workspace = true
+sha2.workspace = true
+url.workspace = true
+serde.workspace = true
+regex.workspace = true
+anymap.workspace = true
+tokio = { workspace = true, features = ["io-std", "macros", "rt-multi-thread"] }
+serde_json.workspace = true
+serde_yaml.workspace = true
+toml.workspace = true
+chrono.workspace = true
+hotpath = { workspace = true }
+tempfile.workspace = true
+
+[dev-dependencies]
+tokio-test.workspace = true

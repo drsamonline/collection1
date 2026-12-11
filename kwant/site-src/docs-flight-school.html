@@ -1,0 +1,94 @@
+title: Flight School: earned freedom for AI agents
+description: Set each bot's tier per kind of work: Observe, Sandbox or Act. Bots earn a step up with a scorecard, only you grant it, payments always ask, and you can revoke a tier in a click.
+card_title: Flight School
+path: docs/flight-school.html
+nav: flight-school
+card: Observe, Sandbox or Act, per bot and per kind of work. Payments always ask.
+card_art: avatar:qa
+---
+<h1>Flight School: give each bot only the freedom it has earned</h1>
+<p class="intro">A new bot doesn't have to get the same freedom as one you've worked with for months. Flight School lets you set how much each bot may do on its own, per kind of work, and take it back in one click.</p>
+
+<h2 id="tiers">The three tiers</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tier</th><th>What the bot may do on its own</th></tr></thead>
+  <tbody>
+    <tr><td>Observe</td><td>Plans, reads and reports. Every change asks you first.</td></tr>
+    <tr><td>Sandbox</td><td>Changes files in its task folder when kwant has a checkpoint to undo them. Commands that can change things ask you; reading its own folder doesn't.</td></tr>
+    <tr><td>Act</td><td>Works as it does today, with its usual approvals.</td></tr>
+  </tbody>
+</table></div>
+<p>A tier only ever <strong>adds</strong> approval cards. It never lets a bot skip one, even with approvals off.</p>
+
+<h2 id="on">On from the start</h2>
+<p>Since 0.6.5, Flight School is on from the start, also on installs that never changed it, and every bot starts at Act, so nothing new asks. It keeps a scorecard for each bot, so you can lower a bot's tier whenever you want and it can earn it back. Turn it off, or pick where new bots start, in <strong>Settings → All spaces → Flight School: limit what each bot may do on its own</strong>. A choice you saved is kept. While it is off, nothing on screen changes and no tier applies, whatever you saved.</p>
+<figure>
+  <div class="frame">{{shot:v3-flight-settings|Settings with the Flight School switch on. It says bots you already have stay at Act, and offers the tier that bots you add from now on start at, here set to Sandbox.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>Bots you already have stay at Act. New bots start at Act unless you pick a lower tier here.</figcaption>
+</figure>
+<p>Bots you already have stay at Act until you lower one.</p>
+
+<h2 id="per-bot">A bot's tiers</h2>
+<p>Open a bot's settings to see its tier for all work, and per kind of work, such as <code>release-notes</code> or <code>deploys</code>. Each row says where its tier comes from, and the recent changes are listed underneath.</p>
+<figure>
+  <div class="frame">{{shot:v3-tier-panel|QA's Flight School settings: Sandbox for all work, Observe for deploys (already the lowest tier, so no Revoke), Act for release notes and Sandbox for releases, each with where it comes from and a Revoke button where one applies, plus a field to add another kind of work and the recent tier changes.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>Set a tier for all work, then make exceptions per kind of work.</figcaption>
+</figure>
+<ul>
+  <li><strong>Kind of work.</strong> Every task on the <a href="mission-board.html">Mission board</a> has one, <code>general</code> unless you or the planning bot set another. You can change it from the task's panel.</li>
+  <li><strong>Revoke.</strong> One click moves a tier one step down. It applies from the bot's next action; an action already allowed and running finishes.</li>
+  <li><strong>Only you</strong> can change a tier. A bot can see its own and <a href="#requests">ask for a step up</a>, but can't raise it.</li>
+</ul>
+
+<h2 id="scorecards">Scorecards: freedom a bot has earned</h2>
+<p>New in 0.6. Each bot has a scorecard for each kind of work, built from the board's own records of the last 30 days: how many of its tasks were verified, how many on the first try, and how many failed a check or had a call you denied. Open it with <strong>Scorecard</strong> next to a kind of work in the bot's settings.</p>
+<figure>
+  <div class="frame">{{shot:v6-scorecard-panel|QA's settings, Flight School tier section: Sandbox for all work with a Revoke to Observe button, a request from QA for Act on release notes with Grant Act and Decline buttons, and rows for General and Release notes, each with a Scorecard link.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>A request shows in the bot's settings too, next to the tiers it would change.</figcaption>
+</figure>
+<p>The scorecard also says what the bot still needs for the next tier:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Step up</th><th>What the last 30 days must show</th></tr></thead>
+  <tbody>
+    <tr><td>Observe → Sandbox</td><td>At least 5 verified tasks of that kind, and no denied call in the last 5.</td></tr>
+    <tr><td>Sandbox → Act</td><td>At least 10 verified, at least 70% of them on the first try, none of them a false success, and no denied call in the last 10.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="requests">When a bot asks for more</h2>
+<p>A bot that qualifies can ask you for the next tier, with a reason. The request shows on the <a href="mission-board.html">Mission board</a> under <strong>Needs you</strong> and in the bot's settings, with the scorecard it had when it asked.</p>
+<figure>
+  <div class="frame">{{shot:v6-tier-request|The Mission board's Needs you section: QA asks for Act on release notes, Sandbox to Act. Its reason says 12 release-note drafts were verified in the last month, 10 on the first try. The scorecard shows 12 of 13 settled verified, 10 of 12 on the first try, none denied in its last 10, and "Qualifies to ask for Act. Only you can grant it." Below are Grant Act and Decline buttons.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>The request carries its scorecard. Payments still ask, whatever the tier.</figcaption>
+</figure>
+<ul>
+  <li><strong>Grant</strong> moves the bot up one tier for that kind of work. <strong>Decline</strong> takes an optional reason, and the bot can't ask for the same step again for 7 days.</li>
+  <li><strong>Only you decide.</strong> kwant refuses a bot that tries to grant itself, and refuses a request from a bot that doesn't qualify yet, saying what's missing.</li>
+  <li>If you answer in two tabs at once, the first answer counts and the other tab says someone got there first.</li>
+  <li>A request that stops qualifying while it waits, for example after a denied call, is closed and says why.</li>
+  <li>Revoking stays one click, and applies from the bot's next action.</li>
+</ul>
+
+<h2 id="sandbox">What Sandbox asks about</h2>
+<p>At Sandbox, a bot works on files in its task folder without asking, because kwant took a checkpoint first and you can <a href="mission-board.html#checkpoints">restore</a> it. Anything that can change something outside that folder asks first, and the card says why:</p>
+<figure>
+  <div class="frame">{{video:clip-sandbox|Demo: a bot at Sandbox wants to run npm run build for a release task. An approval card says "Sandbox: commands that can change things ask", the user clicks Allow Once, the bot finishes and the task ends Verified.}}</div>
+  <figcaption>A Sandbox bot asks before running a build. You allow it, and the task ends Verified.</figcaption>
+</figure>
+<p>Reading and searching files never asks. On Claude, read-only commands in the bot's own folder, such as <code>ls</code> or <code>cat</code>, run without asking; any other command asks below Act. A bot that works through an API key runs commands through kwant's own shell tool, and below Act every command it runs asks, even read-only ones. At Observe, file changes ask too, even inside the task folder.</p>
+<p>Tiers apply only while a bot works on a task. Ordinary chat follows your normal approval rules.</p>
+
+<h2 id="payments">Payments always ask</h2>
+<p>Whatever the tier, and even with approvals off, anything that looks like paying shows a card first. The card says why it looks like a payment, and offers only <strong>Allow Once</strong> and <strong>Deny</strong>: allowing a payment covers that one payment, so there's no "Always" button.</p>
+<figure>
+  <div class="frame">{{shot:v071-wallet-payment|An Approval needed card: Ann wants to use send transfer from a wallet tool. It says this looks like a payment, because send_transfer moves an amount to another account or asset, and that payments always ask, even with approvals off. The only buttons are Deny and Allow once.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>A payment card has no Always button.</figcaption>
+</figure>
+<p>kwant recognises payment apps and their actions (Stripe, PayPal, Square, Wise, Coinbase and others), commands that post to payment services or send crypto, tools whose arguments carry an amount and a wallet address or crypto asset (such as a wallet's <code>send_transfer</code> or <code>send_swap</code>), and, in its browser, pay buttons, clicks on checkout pages and typed card numbers. It can't catch everything, such as a plain "Continue" on an unusual checkout page or a card a site already saved.</p>
+<p>When you choose <strong>Don't ask</strong> for a space or a bot, kwant first says plainly what bots can then do without asking, such as send messages, delete files, publish and sign in, and that payments still ask. Nothing changes until you press <strong>Turn off approvals</strong>. See <a href="approvals.html#modes">Approvals</a>.</p>
+
+<h2 id="engines">Codex and Custom API accounts</h2>
+<p>kwant can hold Claude and Grok bots to their tier, because it sees each of their tool calls. Codex runs its own shell and file tools, and Custom API accounts run outside kwant's gateway, so kwant can't see every call. So a task for one of those bots below Act doesn't run: it waits under <strong>Needs you</strong> and says what to do. Raise the bot to Act for that kind of work, or give the task to a Claude or Grok bot.</p>
+
+<h2 id="off">Turning it off</h2>
+<p>Switch Flight School off in Settings. Every bot goes back to its usual approvals at once. The tiers you set are kept, so they apply again if you switch it back on. Payments still always ask.</p>

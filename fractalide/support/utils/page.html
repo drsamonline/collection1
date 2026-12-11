@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://d3js.org/d3-selection.v1.min.js"></script>
+
+  </head>
+<body id="main">
+
+</body>
+    <script>
+      var conn = "";
+      var s = function(msg) {
+        conn.send(msg);
+      };
+      var connection = new WebSocket('ws://localhost:3012');
+
+      connection.onmessage = function(e){
+        var msg = e.data;
+        eval(msg);
+      }
+
+    console.log(connection);
+    conn = connection;
+
+    d3.select("#main").on("click mouseover mouseout dblclick focusin focusout", function() {
+      e = d3.event;
+      conn.send(e.type + "#" + e.target.id);
+    });
+
+    d3.select("#main").on("keyup", function() {
+      e = d3.event;
+      conn.send(e.type + "#" + e.target.id + "#" + e.keyCode);
+    });
+
+    d3.select("#main").on("input", function() {
+      e = d3.event;
+      conn.send(e.type + "#" + e.target.id + "#" + e.target.value);
+    });
+    </script>
+</html>

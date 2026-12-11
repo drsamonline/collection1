@@ -1,0 +1,105 @@
+[package]
+name = "kwnt"
+version = "0.12.4"
+edition = "2021"
+description = "A self-hosted team of AI bots: spaces, multiple accounts, handoffs, approvals and routines, in one binary"
+license = "AGPL-3.0-only"
+repository = "https://github.com/alexsergivan/kwant"
+homepage = "https://kwant.si"
+documentation = "https://kwant.si/docs/quickstart"
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "self-hosted", "chatbot"]
+categories = ["command-line-utilities", "web-programming::http-server"]
+publish = false
+
+[lib]
+name = "kwnt"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kwnt"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1.40", features = ["full"] }
+axum = { version = "0.7", features = ["macros", "ws"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "fs", "trace"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "sqlite", "migrate", "chrono"] }
+reqwest = { version = "0.12", features = ["json", "stream"] }
+# The agent-VM credential broker serves HTTP/1 on a Unix socket (sandbox::agent_vm::broker);
+# all three were already in the tree through axum and reqwest. "client": the ACME (Let's Encrypt)
+# calls of `kwnt serve --domain` go over kwant's own ring-only rustls client (src/https/acme.rs)
+hyper = { version = "1", features = ["server", "client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+futures = "0.3"
+tokio-stream = { version = "0.1", features = ["sync"] }
+tokio-util = "0.7"
+rust-embed = "8.5"
+mime_guess = "2.0"
+clap = { version = "4.5", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+async-trait = "0.1"
+uuid = { version = "1.10", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+toml = "0.8"
+thiserror = "1.0"
+dirs = "5.0"
+tokio-tungstenite = { version = "0.24", features = ["connect"] }
+sha2 = "0.10"
+unicode-normalization = "0.1"
+qrcode = { version = "0.14", default-features = false }
+ring = "0.17"
+base64 = "0.22"
+url = "2"
+tz-rs = "0.7"
+percent-encoding = "2"
+flate2 = "1"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+# pa14b: small previews of wall photos for the best-30 pick (decode + resize + JPEG, pure Rust, in memory only)
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+serde_norway = "0.9"
+pdf-extract = "0.12"
+# Bitwarden vault crypto (AES-256-CBC + HMAC, Argon2id KDF), done in process; see sandbox::bitwarden
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+argon2 = "0.5"
+zeroize = "1"
+# Zombie Mission Hunter: read-only IMAP (TLS via rustls, the same stack as reqwest) and mail parsing
+async-imap = { version = "0.12", default-features = false, features = ["runtime-tokio"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+webpki-roots = "1"
+mail-parser = "0.11"
+# Bot email: SMTP sending over rustls only (no OpenSSL), the same TLS stack as async-imap above
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "ring", "webpki-roots", "hostname"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# Windows: a Job Object per bot turn, so Stop ends the whole process tree (0.7.6 Windows port)
+[target.'cfg(windows)'.dependencies]
+# Windows has no system tz database: the IANA zones, bundled (routines::parse_tz)
+tzdb_data = "0.2"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[features]
+# Test-only seams: the moved clock (src/clock.rs, KWNT_TEST_NOW_OFFSET_SECS) and the Telegram API
+# address (KWNT_TELEGRAM_API_BASE). Never on by default and never in a shipped or `make run` build;
+# `cargo test` turns it on through the dev-dependency on this crate below.
+test-seams = []
+# Package-manager builds (Homebrew: `std_cargo_args(features: "no-update-check")`): the server never
+# looks for a new kwant release, exactly as with KWNT_UPDATE_CHECK=off. The package manager updates it.
+no-update-check = []
+
+[build-dependencies]
+# build.rs reads the kwant manual's features registry and What's new files (kwant_help)
+serde_json = "1.0"
+
+[dev-dependencies]
+tempfile = "3"
+# Tests (unit and integration) build kwnt with its test seams on
+kwnt = { path = ".", features = ["test-seams"] }

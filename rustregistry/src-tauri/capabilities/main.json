@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Local scanning, interface sizing, and explicitly reviewed fixed-scope registry/SCM repairs with backups. No shell, unrestricted filesystem, elevation, or service start/stop plugins.",
+  "windows": ["main"],
+  "permissions": []
+}

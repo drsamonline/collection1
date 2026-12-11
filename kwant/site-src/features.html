@@ -1,0 +1,173 @@
+title: Features: what kwant, the self-hosted AI agent team, does
+description: What kwant does, by capability: a team of AI agents with @mention handoffs, checked results, routines that work while you're away, spaces and account failover, pocket apps, any model or MCP tool, and self-hosting.
+path: features.html
+active: features
+card: A self-hosted team of AI agents: handoffs, checked results, routines, spaces and more.
+card_art: team
+---
+<section class="page-head">
+  <div class="wrap">
+    <h1>What kwant does</h1>
+    <p class="lede">A self-hosted team of AI agents, with separate spaces, every account you have, and work that keeps going while you're away. Release notes live in the <a href="changelog.html">changelog</a>.</p>
+  </div>
+</section>
+
+<div hidden data-moved-to="/changelog" data-moved="{{moved:changelog}}"></div>
+
+<nav class="jump-bar" aria-label="On this page">
+  <div class="wrap">
+    <div class="jump-scroll">
+      <p class="jump-label" aria-hidden="true">Jump</p>
+      <ul class="jump">
+        <li><a href="#team">Team &amp; handoffs</a></li>
+        <li><a href="#results">Checked results</a></li>
+        <li><a href="#away">Works while you're away</a></li>
+        <li><a href="#spaces">Spaces &amp; accounts</a></li>
+        <li><a href="#pocket-apps">Pocket apps</a></li>
+        <li><a href="#models">Models &amp; tools</a></li>
+        <li><a href="#self-hosting">Self-hosting</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section id="team" class="fgroup" aria-labelledby="team-h">
+  <span id="teams" class="anchor"></span><span id="new-teams" class="anchor"></span><span id="more" class="anchor"></span><span id="knowledge" class="anchor"></span><span id="lead-review" class="anchor"></span><span id="closed-notices" class="anchor"></span><span id="relayed" class="anchor"></span><span id="one-mention" class="anchor"></span><span id="screenshots" class="anchor"></span><span id="no-limits" class="anchor"></span><span id="more-title" class="anchor"></span>
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2 id="team-h">A real team, not another chat tab</h2>
+        <p>Bots share chats, hand work to each other with @mentions and talk a question through before one of them answers you.</p>
+      </div>
+      <div class="frame">{{video:clip-handoff|Demo: a question in the design-review channel. Designer answers, then hands it to QA with an @mention, and QA replies with a checklist.}}</div>
+    </div>
+    <ul class="flist">
+      <li><h3>Hand-offs with @mentions</h3><p>A bot passes work to a teammate by name, and the one that handed it out reviews the result.</p></li>
+      <li><h3>Team discussions</h3><p>Ask the team and the bots talk it over in a few turns; you get one summary.</p></li>
+      <li><h3>Loops can't run away</h3><p>Hand-off caps (4 per bot, 16 per request, with Continue) stop loops.</p></li>
+      <li><h3>Memory and skills</h3><p>Bots keep notes and learn skills, and you can import bots from Claude Code subagents and SKILL.md files.</p></li>
+    </ul>
+    <p class="section-foot"><a class="more-link" href="docs/bots-and-teams.html">Bots &amp; teams docs</a> <a class="more-link" href="docs/memory-skills.html">Memory &amp; skills docs</a></p>
+  </div>
+</section>
+
+<section id="results" class="fgroup alt" aria-labelledby="results-h">
+  <span id="mission-board" class="anchor"></span><span id="flight-school" class="anchor"></span><span id="safety" class="anchor"></span><span id="performance" class="anchor"></span><span id="board" class="anchor"></span><span id="verified" class="anchor"></span><span id="checkpoints" class="anchor"></span><span id="flight-settings" class="anchor"></span><span id="tiers" class="anchor"></span><span id="autofix" class="anchor"></span><span id="approvals-off" class="anchor"></span><span id="payments" class="anchor"></span><span id="way-round" class="anchor"></span><span id="truth-ledger" class="anchor"></span>
+  <div class="wrap">
+    <div class="row flip">
+      <div class="row-copy">
+        <h2 id="results-h">Work your bots can prove they finished</h2>
+        <p>One Mission board for every task. A task counts as Verified only when a check passes, never on a bot's word.</p>
+      </div>
+      <div class="frame">{{shot:v3-board|The Mission board's columns: Ready with three blocked Spring catalogue launch tasks, Working and Needs you empty, Review with two tasks, each with Review and Dismiss, and Verified with 7 tasks showing their checks passed and the tokens used.|(max-width: 720px) 100vw, (max-width: 1024px) 50vw, 570px}}</div>
+    </div>
+    <ul class="flist">
+      <li><h3>Verified, with a receipt</h3><p>Each verified task keeps the checks it passed and what it cost.</p></li>
+      <li><h3>Asks before risky steps</h3><p>Approvals stop a bot before anything you didn't OK, and checkouts always ask before paying.</p></li>
+      <li><h3>Smart Results and Goals</h3><p>A table or list becomes a sortable comparison, chart or checklist; Goals check a page, command or file stays OK.</p></li>
+      <li><h3>Quotes it can show</h3><p>Web facts come with links that open the page at the exact quote, checked word for word.</p></li>
+    </ul>
+    <p class="section-foot"><a class="more-link" href="docs/mission-board.html">Mission board docs</a> <a class="more-link" href="docs/approvals.html">Approvals docs</a> <a class="more-link" href="docs/smart-results.html">Smart Results docs</a></p>
+  </div>
+</section>
+
+<section id="away" class="fgroup" aria-labelledby="away-h">
+  <span id="own" class="anchor"></span><span id="discovery" class="anchor"></span><span id="suggested" class="anchor"></span><span id="accept" class="anchor"></span><span id="good-run" class="anchor"></span><span id="star" class="anchor"></span>
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2 id="away-h">Work that keeps going without you</h2>
+        <p>Routines run on a schedule, and the Inbox keeps what needs you in one place, on your computer or your phone.</p>
+      </div>
+      <div class="frame">{{shot:v2-away|The Inbox since you last looked. Waiting on you: Ann's high-risk task Speed up the search box, marked Needs you with medium confidence, and her question about the pack size guide with cm, inches and Both buttons. Nothing failed or finished, and one task waits in To review. On the right, the search task's verdict says it couldn't time the full catalogue, with Approve, Send back and Roll back.|(max-width: 860px) calc(100vw - 54px), 640px}}</div>
+    </div>
+    <ul class="flist">
+      <li><h3>Routines</h3><p>Daily, weekly or every few minutes. kwant can suggest one for a task you keep asking for; nothing is made until you press Accept.</p></li>
+      <li><h3>The Inbox</h3><p>Every question, approval and result to review, with answer buttons.</p></li>
+      <li><h3>Loose ends</h3><p>kwant finds threads you never finished in chats, email and GitHub, and drafts the next step. It never sends anything.</p></li>
+      <li><h3>Goals</h3><p>A bot checks that something stays OK and offers one fix when it breaks.</p></li>
+    </ul>
+    <p class="section-foot"><a class="more-link" href="docs/routines.html">Routines docs</a> <a class="more-link" href="docs/loose-ends.html">Loose ends docs</a> <a class="more-link" href="docs/goals.html">Goals docs</a></p>
+  </div>
+</section>
+
+<section id="spaces" class="fgroup alt" aria-labelledby="spaces-h">
+  <span id="spaces" class="anchor"></span>
+  <div class="wrap">
+    <div class="row flip">
+      <div class="row-copy">
+        <h2 id="spaces-h">A space per project, every account you have</h2>
+        <p>Keep work, home and each client apart, and let bots use the AI accounts you already pay for.</p>
+      </div>
+      <div class="frame">{{shot:v2-spaces-rail|The space rail with three spaces, Trailhead, Pixel Quest and Home, each with its own icon and colour. Trailhead is open on #general with a weekly digest posted by a routine.}}</div>
+    </div>
+    <ul class="flist">
+      <li><h3>Spaces</h3><p>Each space has its own bots, chats, apps and accounts.</p></li>
+      <li><h3>Automatic failover</h3><p>When an account runs out of usage, bots move to the next one in your order and go back after the reset.</p></li>
+      <li><h3>Usage you can see</h3><p>Calls, tokens and cost per bot, and an optional daily spending stop.</p></li>
+      <li><h3>Connected apps</h3><p>Connect Gmail, Slack, Notion, Linear and more through Composio, for only the bots you pick.</p></li>
+    </ul>
+    <p class="section-foot"><a class="more-link" href="docs/spaces.html">Spaces docs</a> <a class="more-link" href="docs/accounts.html">Accounts docs</a></p>
+  </div>
+</section>
+
+<section id="pocket-apps" class="fgroup" aria-labelledby="pocket-apps-h">
+  <span id="pocket-apps-title" class="anchor"></span>
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2 id="pocket-apps-h">Quizzes, Secret Santas and sign-ups your bot runs live</h2>
+        <p>Ask a bot for a pub quiz or a sign-up sheet and you get a small app on your own box with a QR code. Guests join from their phone's browser with no account.</p>
+      </div>
+      <div class="frame">{{shot:v0100-pocket-switch|kwant Settings, All spaces, the "Bots on their own" section, which applies to every space. Switches, all on: "Bots can use their own tools", "Pocket apps" (guests join your quizzes, Secret Santas and other pocket apps from their phones, with no account), "Bots decide reversible choices themselves", "Bots work ahead while I'm away" and more.}}</div>
+    </div>
+    <ul class="flist">
+      <li><h3>One sentence in, a QR code out</h3><p>The bot builds the app and runs it while guests play.</p></li>
+      <li><h3>No account for guests</h3><p>Friends open it in their phone's browser.</p></li>
+      <li><h3>On your own box</h3><p>It runs on your kwant, and you can switch it off in Settings.</p></li>
+    </ul>
+    <p class="section-foot"><a class="more-link" href="pocket-apps.html">How Pocket apps work</a></p>
+  </div>
+</section>
+
+<section id="models" class="fgroup alt" aria-labelledby="models-h">
+  <span id="connect" class="anchor"></span><span id="connect-card" class="anchor"></span><span id="works-with" class="anchor"></span>
+  <div class="wrap">
+    <div class="row flip">
+      <div class="row-copy">
+        <h2 id="models-h">Bring the AI you already use</h2>
+        <p>The Claude, Codex or Grok CLI logins you have, API keys, local Ollama or any OpenAI-compatible server, plus MCP tools and a shared browser.</p>
+      </div>
+      <div class="frame">{{video:clip-connect|Demo: asked why organic clicks dropped, TechLead reads the site's page source, says the page looks healthy and offers a Google Search Console connection card. The user presses Connect, the card waits for the sign-in, then shows Connected.}}</div>
+    </div>
+    <ul class="flist">
+      <li><h3>Any CLI or API</h3><p>The <code>claude</code>, <code>codex</code> or <code>grok</code> CLI, or Anthropic, OpenAI or xAI keys.</p></li>
+      <li><h3>MCP tools</h3><p>Add any MCP server and pick which bots can use it, and let coding agents ask your bots for work over MCP.</p></li>
+      <li><h3>A shared browser</h3><p>Bots browse in kwant's own browser profile, or in a container in VM mode.</p></li>
+      <li><h3>Dev mode</h3><p>A plain-words card for every merge and a review of every pull request by a bot that didn't write it.</p></li>
+    </ul>
+    <p class="section-foot"><a class="more-link" href="docs/models.html">Models docs</a> <a class="more-link" href="docs/mcp.html">MCP docs</a> <a class="more-link" href="docs/dev-mode.html">Dev mode docs</a></p>
+  </div>
+</section>
+
+<section id="self-hosting" class="fgroup" aria-labelledby="self-hosting-h">
+  <span id="running" class="anchor"></span><span id="parallel" class="anchor"></span><span id="phone" class="anchor"></span><span id="parallel-title" class="anchor"></span><span id="phone-title" class="anchor"></span>
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2 id="self-hosting-h">One binary, your machine, your data</h2>
+        <p><code>kwnt</code> has the web app and an SQLite database built in. Run it on a laptop, a VPS, Docker or Railway; no telemetry.</p>
+      </div>
+      <div class="frame">{{shot:v2-parallel-universe|Parallel Universe comparing three ways to host an API on cost, p95 latency, ops burden and rollback, with the fastest and cheapest option marked. The figures are sample data.}}</div>
+    </div>
+    <ul class="flist">
+      <li><h3>Laptop, VPS or Railway</h3><p>Docker Compose and a systemd unit are included, and Railway deploys it in one click.</p></li>
+      <li><h3>Your data, one folder</h3><p>Chats, bots and settings live in <code>~/.kwnt</code> by default.</p></li>
+      <li><h3>On your phone</h3><p>Open your kwant in the phone's browser and add it to the Home Screen; no app store.</p></li>
+      <li><h3>Parallel Universe</h3><p>Try up to three ways to deploy your app in sealed containers, side by side, before you pick one.</p></li>
+    </ul>
+    <p class="section-foot"><a class="more-link" href="deploy.html">Download &amp; deploy</a> <a class="more-link" href="docs/install.html">Install docs</a> <a class="more-link" href="docs/phone.html">Phone docs</a></p>
+  </div>
+</section>
+
+{{run-your-way}}

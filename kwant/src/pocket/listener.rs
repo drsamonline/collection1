@@ -1,0 +1,255 @@
+//! The guest listener's supervisor. Every 5 s it reads the `pocket_apps` switch: on, with at least
+//! one pocket stored, starts the guest port (main port + 1, or `KWNT_POCKET_PORT`); off, or no
+//! pocket, stops it. While on it also sweeps
+//! expired pockets every minute (after pa7's reminders and results, `schedule::run_once`) and runs
+//! watched pockets' kit timers every second. While off it binds nothing and touches no pocket,
+//! except the once-a-minute scrub of stored states ([`super::SCRUBS`]: unlinking old votes). It
+//! also stops a quick tunnel when the switch goes off, and on macOS keeps the computer awake while
+//! a tunnel or an open pocket runs (pa6).
+
+use crate::server::AppState;
+use std::net::SocketAddr;
+use std::sync::atomic::Ordering;
+use std::sync::Mutex;
+use std::time::Duration;
+use tokio_util::sync::CancellationToken;
+
+const RECONCILE_EVERY: Duration = Duration::from_secs(5);
+const SWEEP_EVERY: Duration = Duration::from_secs(60);
+const TICK_EVERY: Duration = Duration::from_secs(1);
+
+struct Running {
+    addr: SocketAddr,
+    cancel: CancellationToken,
+}
+
+/// The running guest listener, if any.
+#[derive(Default)]
+pub struct ListenerSlot {
+    running: Mutex<Option<Running>>,
+}
+
+impl ListenerSlot {
+    /// Where the guest listener is bound right now (`None`: not running).
+    pub fn addr(&self) -> Option<SocketAddr> {
+        self.running.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|r| r.addr)
+    }
+
+    fn stop(&self) {
+        if let Some(r) = self.running.lock().unwrap_or_else(|e| e.into_inner()).take() {
+            r.cancel.cancel();
+            tracing::info!("pocket apps: guest listener stopped");
+        }
+    }
+}
+
+/// Brings the listener (and the quick tunnel, and the Mac's keep-awake) in line with the
+/// switch and the stored pockets. Returns whether pocket apps are on.
+///
+/// pocket-default-on (0.10.0): the guest port listens only while the switch is on *and* a pocket
+/// of a kit it lets through is stored ([`super::any_live`]); with none it is closed, so a default
+/// install (switch on, no pockets) has no idle open port. [`super::create`] calls this at once, and
+/// the 5 s tick closes the port after the last pocket is deleted or swept. If the pockets can't be
+/// read, the port stays as it is until the next tick.
+pub async fn reconcile(state: &AppState) -> bool {
+    let switch = super::switch(&state.db).await;
+    let on = switch.any();
+    state.pocket.on.store(on, Ordering::SeqCst);
+    let listen = match super::any_live(&state.db, &switch).await {
+        Some(live) => live,
+        None => on && state.pocket.listener.addr().is_some(),
+    };
+    if listen {
+        open(state).await;
+    } else {
+        state.pocket.tunnel.stop_all();
+        state.pocket.listener.stop();
+    }
+    super::tunnel::keep_awake(state, on).await;
+    on
+}
+
+/// Opens the guest port if it isn't open yet.
+async fn open(state: &AppState) {
+    let slot = &state.pocket.listener;
+    if slot.addr().is_some() {
+        return;
+    }
+    let Some(port) = super::pocket_port(&state.config) else {
+        tracing::warn!("pocket apps: no guest port (the main port is 65535); set KWNT_POCKET_PORT");
+        return;
+    };
+    let listener = match tokio::net::TcpListener::bind((state.config.host.as_str(), port)).await {
+        Ok(l) => l,
+        Err(e) => {
+            tracing::warn!(port, "pocket apps: couldn't open the guest port, trying again shortly: {e}");
+            return;
+        }
+    };
+    let addr = listener.local_addr().unwrap_or_else(|_| SocketAddr::from(([127, 0, 0, 1], port)));
+    let cancel = CancellationToken::new();
+    {
+        let mut running = slot.running.lock().unwrap_or_else(|e| e.into_inner());
+        if running.is_some() {
+            return;
+        }
+        *running = Some(Running { addr, cancel: cancel.clone() });
+    }
+    let app = super::guest::router(state.clone()).into_make_service_with_connect_info::<SocketAddr>();
+    tokio::spawn(async move {
+        let stop = cancel.clone();
+        if let Err(e) = axum::serve(listener, app).with_graceful_shutdown(async move { stop.cancelled().await }).await {
+            tracing::warn!("pocket apps: guest listener ended: {e}");
+        }
+    });
+    tracing::info!(%addr, "pocket apps: guest listener started");
+}
+
+/// One sweep period. While on: pa7's reminders and results first (posted before the sweep
+/// deletes), then [`super::sweep`]. While off only the scrub of stored states runs
+/// (secret-ballot-unlinkable: a vote an older version closed is unlinked without waiting for the
+/// switch); `sweep` runs that scrub itself when on.
+pub async fn sweep_once(state: &AppState, now: chrono::DateTime<chrono::Utc>) {
+    if state.pocket.on.load(Ordering::SeqCst) {
+        super::schedule::run_once(state, now).await;
+        super::sweep(state, now).await;
+    } else {
+        super::scrub_stored(state).await;
+    }
+}
+
+/// Starts the supervisor; it stops with kwant (and takes the guest listener with it).
+pub fn spawn(state: AppState, cancel: CancellationToken) {
+    tokio::spawn(async move {
+        let st = &state;
+        supervise(&cancel, [RECONCILE_EVERY, SWEEP_EVERY, TICK_EVERY], move |arm| async move {
+            match arm {
+                Arm::Reconcile => {
+                    reconcile(st).await;
+                }
+                Arm::Sweep => sweep_once(st, chrono::Utc::now()).await,
+                Arm::Tick => {
+                    if st.pocket.on.load(Ordering::SeqCst) {
+                        super::tick(st).await;
+                    }
+                }
+            }
+        })
+        .await;
+        state.pocket.tunnel.stop_all();
+        state.pocket.awake.set(false);
+        state.pocket.listener.stop();
+    });
+}
+
+/// One of the supervisor's three periodic jobs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Arm {
+    Reconcile,
+    Sweep,
+    Tick,
+}
+
+impl Arm {
+    fn name(self) -> &'static str {
+        match self {
+            Arm::Reconcile => "reconcile",
+            Arm::Sweep => "sweep",
+            Arm::Tick => "tick",
+        }
+    }
+}
+
+/// The supervisor loop: runs `run(arm)` on each arm's interval (`every`: reconcile, sweep, tick)
+/// until `cancel`. pocket-tick-panic-isolated: a panic inside an arm is caught and logged, and
+/// the loop goes on, so it only ever ends on `cancel`. Before, one kit's panic ended this task
+/// and every pocket's timers, sweep and reconcile stopped until kwant restarted.
+pub(crate) async fn supervise<F, Fut>(cancel: &CancellationToken, every: [Duration; 3], mut run: F)
+where
+    F: FnMut(Arm) -> Fut,
+    Fut: std::future::Future<Output = ()>,
+{
+    use futures::FutureExt;
+    let [r, s, t] = every;
+    let mut reconcile_tick = tokio::time::interval(r);
+    let mut sweep_tick = tokio::time::interval(s);
+    let mut timer_tick = tokio::time::interval(t);
+    for t in [&mut reconcile_tick, &mut sweep_tick, &mut timer_tick] {
+        t.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+    }
+    loop {
+        let arm = tokio::select! {
+            _ = cancel.cancelled() => break,
+            _ = reconcile_tick.tick() => Arm::Reconcile,
+            _ = sweep_tick.tick() => Arm::Sweep,
+            _ = timer_tick.tick() => Arm::Tick,
+        };
+        if std::panic::AssertUnwindSafe(run(arm)).catch_unwind().await.is_err() {
+            tracing::error!(arm = arm.name(), "pocket apps: the supervisor's {} step crashed; it carries on", arm.name());
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::AtomicUsize;
+    use std::sync::Arc;
+
+    /// pocket-tick-panic-isolated: a panicking arm doesn't end the supervisor. The tick arm
+    /// panics on every other run; the loop keeps running all three arms and ends only on cancel.
+    #[tokio::test]
+    async fn a_panicking_arm_does_not_end_the_supervisor() {
+        let cancel = CancellationToken::new();
+        let ticks = Arc::new(AtomicUsize::new(0));
+        let others = Arc::new(AtomicUsize::new(0));
+        let (t, o, c) = (ticks.clone(), others.clone(), cancel.clone());
+        let stop = cancel.clone();
+        let ms = Duration::from_millis;
+        let sup = tokio::spawn(async move {
+            supervise(&stop, [ms(5), ms(7), ms(2)], move |arm| {
+                let (t, o, c) = (t.clone(), o.clone(), c.clone());
+                async move {
+                    if arm != Arm::Tick {
+                        o.fetch_add(1, Ordering::SeqCst);
+                        return;
+                    }
+                    let n = t.fetch_add(1, Ordering::SeqCst) + 1;
+                    if n >= 10 {
+                        c.cancel();
+                    }
+                    tokio::task::yield_now().await;
+                    if n % 2 == 1 {
+                        panic!("test: a kit's timer step crashed");
+                    }
+                }
+            })
+            .await;
+        });
+        let ended = tokio::time::timeout(Duration::from_secs(10), sup).await.expect("the supervisor ends once cancelled");
+        assert!(ended.is_ok(), "the supervisor's own task didn't panic");
+        assert!(ticks.load(Ordering::SeqCst) >= 10, "the tick arm ran again after each panic");
+        assert!(others.load(Ordering::SeqCst) > 0, "reconcile and the sweep kept running");
+    }
+
+    /// Without cancel the loop never ends, even when every run of every arm panics.
+    #[tokio::test]
+    async fn only_cancel_ends_the_supervisor() {
+        let cancel = CancellationToken::new();
+        let runs = Arc::new(AtomicUsize::new(0));
+        let (r, c) = (runs.clone(), cancel.clone());
+        let ms = Duration::from_millis;
+        let sup = tokio::spawn(async move {
+            supervise(&c, [ms(1), ms(1), ms(1)], move |_| {
+                r.fetch_add(1, Ordering::SeqCst);
+                async { panic!("test: every arm crashes") }
+            })
+            .await;
+        });
+        tokio::time::sleep(ms(50)).await;
+        assert!(!sup.is_finished(), "still running after {} crashed runs", runs.load(Ordering::SeqCst));
+        assert!(runs.load(Ordering::SeqCst) > 3);
+        cancel.cancel();
+        tokio::time::timeout(Duration::from_secs(10), sup).await.expect("ends on cancel").expect("no panic escaped");
+    }
+}

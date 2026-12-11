@@ -1,0 +1,143 @@
+// Channels people make themselves: the name rules, what "New channel" sends, and when Laya picks
+// who answers. No imports, so the node tests can load it on its own.
+
+const unique = (ids: string[]) => ids.filter((id, i) => ids.indexOf(id) === i);
+
+type ChannelLike = { name: string; lead_kwant_id?: string | null; member_kwants?: string[] | string | null; routing_mode?: string | null };
+
+/** What a typed name becomes: no leading #, lower case, spaces and other characters as dashes. */
+export function channelSlug(typed: string): string {
+  return typed
+    .trim()
+    .replace(/^#+/, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/** Why `slug` can't be a new channel here, or null when it can. */
+export function channelNameError(slug: string, existing: { name: string }[]): string | null {
+  if (!slug) return 'Give the channel a name.';
+  if (slug.length > 80) return 'Use 80 characters or fewer.';
+  if (slug.startsWith('team-')) return 'Names starting with "team-" are kept for team chats.';
+  if (existing.some((c) => c.name.toLowerCase() === slug)) return `#${slug} already exists in this space.`;
+  return null;
+}
+
+export interface NewChannelBody {
+  name: string;
+  description?: string;
+  lead_kwant_id: string;
+  member_kwants: string[];
+  routing_mode: 'auto';
+}
+
+/** The `POST /api/channels` body: the first bot picked leads, and the lead is always a member. */
+export function newChannelBody(name: string, description: string, members: string[]): NewChannelBody {
+  const ids = unique(members);
+  const body: NewChannelBody = { name, lead_kwant_id: ids[0] ?? '', member_kwants: ids, routing_mode: 'auto' };
+  const d = description.trim();
+  if (d) body.description = d;
+  return body;
+}
+
+/** A channel's member list: the server sends it as a JSON string, older code as an array. */
+function memberList(raw: ChannelLike['member_kwants']): string[] {
+  if (Array.isArray(raw)) return raw;
+  if (typeof raw !== 'string') return [];
+  try {
+    const v = JSON.parse(raw);
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The channel's bots: its members, plus its lead where an older row leaves it out. */
+export function channelBotIds(c: ChannelLike): string[] {
+  const ids = memberList(c.member_kwants);
+  return unique(c.lead_kwant_id ? [c.lead_kwant_id, ...ids] : ids);
+}
+
+/** Whether Laya picks who answers in `c`: #general once the space has 2+ bots, any other channel
+ * on auto routing with 2+ bots of its own. */
+export function layaRoutes(c: ChannelLike, botsInSpace: number): boolean {
+  if ((c.routing_mode ?? 'auto') !== 'auto') return false;
+  if (c.name === 'general') return botsInSpace >= 2;
+  return channelBotIds(c).length >= 2;
+}
+
+/** The line under the bot picker, for `picked` bots. */
+export function routingHint(picked: number): string {
+  if (picked === 0) return 'Pick at least one bot.';
+  if (picked === 1) return 'With one bot, it answers every message. Add another and kwant picks who answers.';
+  return 'kwant picks which of these bots answers each message.';
+}
+
+// ---------- sidebar-and-channels-tidy (#1805, Mira D2): the New channel picker and the channel home ----------
+
+type PickBot = { id: string; name: string; title?: string | null };
+type PickTeam = { id: string; name: string; lead_kwant_id?: string | null; member_kwants?: string[] | string | null };
+
+/** Who the picker starts with: only the space's lead (#general's lead), else the first bot. Never everyone (#1805). */
+export function pickerDefault(bots: PickBot[], spaceLeadId?: string | null): string[] {
+  if (spaceLeadId && bots.some((b) => b.id === spaceLeadId)) return [spaceLeadId];
+  return bots.length > 0 ? [bots[0].id] : [];
+}
+
+/** A team's bots for its "Add a team" chip: lead first, then members, each once. */
+export function teamBotIds(team: PickTeam): string[] {
+  return channelBotIds({ name: team.name, lead_kwant_id: team.lead_kwant_id, member_kwants: team.member_kwants });
+}
+
+/** The bots a search keeps: name, title or a team's name contains what was typed (any case). Blank keeps all. */
+export function searchBots<B extends PickBot>(bots: B[], teams: PickTeam[], typed: string): B[] {
+  const q = typed.trim().replace(/^@/, '').toLowerCase();
+  if (!q) return bots;
+  const teamHit = new Set(teams.filter((t) => t.name.toLowerCase().includes(q)).flatMap(teamBotIds));
+  return bots.filter((b) => b.name.toLowerCase().includes(q) || (b.title ?? '').toLowerCase().includes(q) || teamHit.has(b.id));
+}
+
+/** The edit picker's row order, fixed when it opens: the channel's bots first (its lead, then the rest
+ * in sidebar order), then everyone else in sidebar order. Never re-sorted while toggling. */
+export function pickerOrder<B extends { id: string }>(bots: B[], channelIds: string[], leadId?: string | null): string[] {
+  const at = (id: string) => bots.findIndex((b) => b.id === id);
+  const inChannel = bots.filter((b) => channelIds.includes(b.id)).map((b) => b.id).sort((a, b) => (a === leadId ? -1 : b === leadId ? 1 : at(a) - at(b)));
+  return [...inChannel, ...bots.map((b) => b.id).filter((id) => !inChannel.includes(id))];
+}
+
+/** A team chip: pressed only when every bot of the team is picked; its count reads "2 of 3" while partly picked. */
+export function teamChip(team: PickTeam, picked: string[], botIds: string[]): { pressed: boolean; count: string } {
+  const ids = teamBotIds(team).filter((id) => botIds.includes(id));
+  const on = ids.filter((id) => picked.includes(id)).length;
+  const pressed = ids.length > 0 && on === ids.length;
+  return { pressed, count: on > 0 && !pressed ? `${on} of ${ids.length}` : String(ids.length) };
+}
+
+/** Pressing a team chip: a pressed chip takes the whole team out, any other adds the whole team. Order is kept. */
+export function toggleTeam(picked: string[], team: PickTeam, botIds: string[]): string[] {
+  const ids = teamBotIds(team).filter((id) => botIds.includes(id));
+  if (ids.length > 0 && ids.every((id) => picked.includes(id))) return picked.filter((id) => !ids.includes(id));
+  return unique([...picked, ...ids]);
+}
+
+/** "4 of 7 picked". */
+export const pickedLine = (picked: number, total: number) => `${picked} of ${total} picked`;
+
+/** The channel header's subtitle: always "Channel · N bots"; what it's for lives in the home (D2). */
+export const channelSubtitle = (bots: number) => `Channel · ${bots} ${bots === 1 ? 'bot' : 'bots'}`;
+
+/** The channel home's two starters, built from its members (D2). Picking one fills the composer, never sends.
+ * With one bot the second one asks "you", not "each of you" (the rule suggestedPrompts.ts uses). */
+export function channelStarters(leadName?: string | null, bots = 2): string[] {
+  // The lead's @handle, as mentionHandle (mentionHandle.ts) makes it; inlined so this file keeps no imports.
+  const lead = (leadName ?? '').trim().split(/\s+/).filter(Boolean).map((w, i) => (i === 0 ? w : w[0].toUpperCase() + w.slice(1))).join('');
+  return [lead ? `@${lead} what should we tackle first?` : 'What should we tackle first?', bots > 1 ? 'What can each of you help me with?' : 'What can you help me with?'];
+}
+
+/** The channel home's last line: kwant picks only when there is more than one bot to pick from. */
+export function channelHomeHint(bots: number, onlyBot?: string | null): string {
+  if (bots >= 2) return 'kwant picks who answers. Type @ and a name to ask one bot.';
+  return `${onlyBot?.trim() || 'Its bot'} answers every message here. Add a bot and kwant picks who answers.`;
+}

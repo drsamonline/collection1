@@ -1,0 +1,175 @@
+title: Mission board: AI agent tasks with proof
+description: One board for all bot work. A task is Verified only when a check passes. Leads review hand-offs, AutoFix retries safely, Insights shows verified results and their cost.
+card_title: Mission board, checkpoints & AutoFix
+path: docs/mission-board.html
+nav: mission-board
+card: A task is Verified only when a check passes, never on a bot's word.
+card_art: avatar:tech_lead
+---
+<h1>Mission board</h1>
+<p class="intro">One board for everything your bots work on: planned missions, hand-offs, routine runs and loose ends you take on. A task counts as done only when a check you can see has passed, never because a bot said so.</p>
+<figure>
+  <div class="frame">{{shot:v3-board|The Mission board's columns: Ready with three blocked Spring catalogue launch tasks, Working and Needs you empty, Review with two tasks, each with Review and Dismiss, and Verified with 7 tasks showing their checks passed and the tokens used.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>The board from Ready to Verified: three blocked launch tasks waiting, two in Review, seven verified.</figcaption>
+</figure>
+
+<h2 id="on">On from the start</h2>
+<p>The board is on from the start. To hide it, turn off <strong>Settings → All spaces → Mission board → Show the Mission board</strong>. Turning it off hides the board and stops new tasks; nothing is deleted.</p>
+
+<h2 id="columns">The columns</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Column</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>Ready</td><td>A bot can pick it up. Dimmed tasks are waiting on another task to be verified first.</td></tr>
+    <tr><td>Working</td><td>A bot holds it and is working on it now.</td></tr>
+    <tr><td>Needs you</td><td>Something waits on you: a question, an approval card, a check that needs your OK, a failure to fix, or a proposed change.</td></tr>
+    <tr><td>Review</td><td>The bot says it's done. kwant is running the task's checks, or the lead, a teammate or you still have to look.</td></tr>
+    <tr><td>Verified</td><td>Every check that counts has passed.</td></tr>
+  </tbody>
+</table></div>
+<p>The <strong>Needs you now</strong> tile counts the same cards as the Needs you column, so the two always match.</p>
+
+<h2 id="verified">What "Verified" means</h2>
+<p>A task becomes Verified only when its checks pass, and its card wears <span class="kw-sticker kw-sticker-holo kw-sticker-sm" style="--kw-tilt: -2deg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Verified · 3/3</span></span> with the checks that passed. If it has been flagged since, for example May be invalid, it shows a plain Verified label instead. A check can be:</p>
+<ul>
+  <li>a command that has to succeed, such as running the tests</li>
+  <li>a web address that has to answer, optionally containing some text</li>
+  <li>a file that has to exist or contain some text</li>
+  <li>a review by a teammate who isn't the task's owner, pointing at evidence</li>
+  <li>you, pressing <strong>Verify</strong></li>
+</ul>
+<p>A bot can't verify its own work. A check a bot adds to its own task waits for your OK before it counts, so "the file I just wrote exists" isn't enough.</p>
+<figure>
+  <div class="frame">{{shot:v3-task-receipt|A verified task's panel: the owner, cost, acceptance, and an evidence receipt listing each check with its result and the attached report file.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>Each task has a receipt: every check, its result and the evidence attached. "Not checked" means nothing has run yet.</figcaption>
+</figure>
+<p>Optional checks are shown but never hold a task back. A Verified task with an optional check still waiting says "Check passed" and "1 optional check waiting".</p>
+
+<h2 id="lead-review">Hand-offs: the lead reviews</h2>
+<p>When a bot hands work to a teammate with an @mention, the hand-off gets its own card. When the teammate finishes, the card goes to Review and the bot that handed the work out reviews the result in its next reply:</p>
+<ul>
+  <li><strong>A pass</strong> makes the card Verified.</li>
+  <li><strong>A fail</strong> sends the work back to the teammate with the reason. It stays one card the whole time.</li>
+  <li><strong>No review:</strong> the lead gets one reminder, which lists every card still waiting. After that the card says <strong>Waiting for &lt;lead&gt; to review</strong> and nothing asks again. You can still press <strong>Verify</strong> yourself.</li>
+  <li><strong>One-way notices</strong>, where nobody is asked about the result, never wait in Review. They're shown as <strong>Closed</strong>, "Notice, no review needed", not Verified.</li>
+  <li>A card that was blocked when its hand-off finished, or left waiting by a restart, gets its own review turn.</li>
+</ul>
+<p>Only the lead's review counts: the teammate who did the work still can't approve its own card. Cards made before 0.4.0 have no result attached for the lead to review, so verify them yourself or leave them.</p>
+
+<h2 id="missions">Missions</h2>
+<p>A mission groups tasks toward one goal. A task waits for the tasks it depends on. When a lead bot plans a mission, it waits for your approval before anything runs.</p>
+
+<h2 id="limits">Token limits</h2>
+<p>Since 0.3.0 nothing has a token limit by default: tasks, missions and requests that hand work around run until they're done. A task or mission shows plain usage, such as "64.9k tokens used".</p>
+<ul>
+  <li><strong>Set a limit</strong> next to Cost on a task, or under a mission's cost, offers 50k, 200k, 1M or a custom amount. A task stopped by its limit offers <strong>Remove limit and continue</strong> and <strong>Raise limit</strong>.</li>
+  <li><strong>Settings → All spaces → Usage</strong> sets defaults: <strong>Token limits</strong> for new tasks and missions, and <strong>Hand-offs per request</strong> for the tokens one request may spend on bots handing work to each other. Both start at <strong>No limit</strong>. With a limit set, a request pauses there and offers <strong>Continue</strong>.</li>
+  <li>Updating to 0.4.0 switches off a hand-off limit still at the old 200k default, once. A number you set yourself stays.</li>
+</ul>
+<h3 id="spend-stop">Daily spending stop</h3>
+<p>Since 0.7.4, <strong>Settings → All spaces → Usage</strong> can also cap what all bots together use in a day, in every space. <strong>Tokens per day</strong> counts fresh tokens: new input, cache writes and output, not cache reads. <strong>Dollars per day</strong> counts only engines that report a cost. Both start empty, which means no stop, until you set them, and today's use sits right under them, per day and per bot.</p>
+<figure>
+  <div class="frame">{{shot:v074-spend-stop|Settings, Usage. The daily spending stop is set to 2,000,000 tokens and 5 dollars a day. Today's use is 1.43 million tokens and 3.62 dollars, broken down by bot for each day.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>The two limits, next to what today has used so far.</figcaption>
+</figure>
+<p>Past either limit no new turn starts, whether from a message, a hand-off, a routine, a goal, a mission task, AutoFix or a <a href="agents-connect.html">coding agent</a>. Turns already running finish. Then:</p>
+<ul>
+  <li>A chat shows one notice a day with <strong>Continue today</strong> and <strong>Change the limit</strong>. Continue today lifts the stop until midnight.</li>
+  <li>Routines, missions and AutoFix skip the run and say so, without counting it as a failure.</li>
+  <li>Needs you shows one item with the same Continue today, and the first stop each day sends one notification.</li>
+  <li>Goal checks keep running, since they use no tokens.</li>
+</ul>
+<p>The day follows your time zone and survives a restart. A turn that fails part-way counts the tokens its engine reported so far.</p>
+<figure>
+  <div class="frame">{{shot:v074-spend-notice|A chat where the bot has paused: today's spending stop of 2 million tokens is used up. Buttons offer Change the limit or Continue today.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>One notice a day in the chat, with Continue today.</figcaption>
+</figure>
+<figure>
+  <div class="phone">{{shot:phone-v074-spend-stop|On a phone: Settings, All spaces, with the daily spending stop at 2,000,000 tokens and 5 dollars, and today's use under it.|300px}}</div>
+  <figcaption>The same limits on a phone.</figcaption>
+</figure>
+
+<h3 id="bot-budget">Monthly budget per bot</h3>
+<p>Since 0.9.5, each bot can also have its own limit for the month: open the bot's settings, then <strong>Usage › Monthly budget</strong>. <strong>Tokens per month</strong> counts fresh tokens, not cache reads. <strong>Dollars per month</strong> counts only engines that report a cost. Leave both empty for no budget.</p>
+<figure>
+  <div class="frame">{{shot:v095-bot-budget-card|Ben's Monthly budget in his settings: an amber bar at 1.7M of 2M fresh tokens in November, '83% used. At 100% it finishes what it's doing and starts nothing new until December 1.', Tokens per month 2000000 and Dollars per month No limit, with Save budget and Clear limits.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>One bot's budget, at 83% of its token limit.</figcaption>
+</figure>
+<p>At 80% the bot's sidebar row gets a small amber meter, its chat gets a note, and the Inbox gets a Needs you item. At 100% the bot finishes what it's doing and starts nothing new until you raise the limit, continue, or the month ends. Its chat says "Paused: monthly budget reached" with <strong>Raise the limit</strong> and <strong>Continue this month</strong>, and a message you send meanwhile waits until it can start again. <strong>Settings → All spaces → Usage</strong> lists every bot's budget in this space.</p>
+<figure>
+  <div class="phone">{{shot:phone-v095-budget-paused|Ann's chat on a phone: a note that Ann stopped at its monthly budget, Ann's product copy for the Ridgeline 2P tent, a waiting request for a shorter newsletter version, and above the message box 'Paused: monthly budget reached', 2M of 2M fresh tokens in November, with Raise the limit and Continue this month.|300px}}</div>
+  <figcaption>A paused bot on a phone. Your message goes through once it can start again.</figcaption>
+</figure>
+
+<p>What stops runaway loops are guards that never wait for you: the same task sent to the same teammate word for word is skipped, and so is a teammate whose last 3 tasks for this message failed, with the reason in the chat. The one hand-off limit that waits for you is 64 hand-offs for one message. Past that, the chat shows "Paused after 64 hand-offs for one message: … not sent yet." with a <strong>Continue</strong> button, or you can type "continue".</p>
+
+<h2 id="flags">"May be invalid"</h2>
+<p>If the file a verified task points to changes or disappears, or you redo it, that task and the tasks built on it get a <strong>May be invalid</strong> badge and wait under Needs you. They stay Verified until you pick <strong>Still valid</strong>, <strong>Redo</strong> or <strong>Cancel</strong>. Redo makes a copy that runs again, so the verified history stays as it was. <strong>How tasks connect</strong> shows a mission's tasks step by step, with a <strong>Check files now</strong> button.</p>
+
+<h2 id="checkpoints">Checkpoints and restore</h2>
+<p>kwant takes a checkpoint of a task's folder before and after each run, and whenever you ask for one. From the task's panel you can preview a checkpoint and restore it.</p>
+<figure>
+  <div class="frame">{{shot:v3-checkpoints|A task's checkpoints, before and after each run, and the restore preview: back to before a run, two files that change, store/listing.md and store/whats-new.md, each marked Remove, with Restore, Restore and run again, and Never mind.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>The preview shows exactly which files change before you restore.</figcaption>
+</figure>
+<ul>
+  <li>Only the files that task's runs changed are written back. Files another task or you changed are listed, and left alone unless you tick them.</li>
+  <li>kwant takes one more checkpoint just before restoring, so you can undo the restore.</li>
+  <li>What the bot did outside its folder, such as commands, web requests or messages, is listed as not undone.</li>
+  <li>A restored task waits on hold until you press <strong>Run</strong>. Pick <strong>Restore and run again</strong> to start it straight away.</li>
+</ul>
+<p>Checkpoints stay on your server.</p>
+
+<h2 id="autofix">AutoFix</h2>
+<p>When a task fails, its panel says why in plain words and what to fix. AutoFix is on from 0.6.5, under <strong>Settings → All spaces → Mission board → Retry failed tasks with AutoFix</strong>, and it plans a retry that fits the failure:</p>
+<ul>
+  <li><strong>A temporary error</strong>, like a timeout or an overloaded service: it waits 1, then 5, then 25 minutes and tries again.</li>
+  <li><strong>A failed check</strong>: it runs the task again and passes along what the check said.</li>
+  <li><strong>A stalled run</strong>: it starts again from the last good checkpoint.</li>
+</ul>
+<figure>
+  <div class="frame">{{video:clip-autofix|Demo: a load-test report fails its check because it has no p95 latency. The task panel shows why it failed and AutoFix's plan, Retry now is pressed, the bot adds the missing figures and the task ends Verified.}}</div>
+  <figcaption>A check fails, AutoFix retries with what the check said, and the task ends Verified.</figcaption>
+</figure>
+<p>A failed task shows its tries, what retries have cost, and <strong>Retry now</strong> and <strong>Don't retry</strong>. Choose <strong>Ask me first</strong> to approve each retry yourself, or <strong>Retry on its own</strong>. Retries stay within the task's attempts and a retry budget, a quarter of the task's token limit when it has one.</p>
+<div class="note"><strong>Some failures always ask you.</strong> A missing sign-in, a used-up usage limit, a reached token limit or an action you denied is never retried. The task tells you what to do instead.</div>
+
+<h3 id="changes">Proposed changes</h3>
+<p>A bot can propose changing a task's check or acceptance, or a routine, for example when a check can't pass for a reason outside the task. The proposal appears under Needs you with the before and after, and nothing changes until you approve it.</p>
+<figure>
+  <div class="frame">{{shot:v3-change-approval|A proposed change in Needs you: the bot explains why, shows the task's acceptance before and after, with Approve and apply, and Reject.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>Only you can approve a change to how a task is checked.</figcaption>
+</figure>
+
+<h2 id="insights">Insights: verified results and their cost</h2>
+<p>New in 0.6. At the top of the board, under the week's numbers, kwant shows two measures:</p>
+<figure>
+  <div class="frame">{{shot:v6-board|The top of the Mission board: Live now, then the week's numbers (7 verified, 0 false successes, 0 board tasks waiting on you, 1 h blocked, 578 tokens per verified, 0 fixed by AutoFix), verified per active week as a bar chart, and cost per verified result, Not reported because none of the 6 settled tasks reported a cost. Below, Facts and Goals, then the task columns.|(max-width: 860px) 100vw, 760px}}</div>
+  <figcaption>Verified results per week, and what each one cost.</figcaption>
+</figure>
+<ul>
+  <li><strong>Verified per active week</strong>: how many tasks were verified each week over the last 8 weeks, and the average over the weeks that had any.</li>
+  <li><strong>Cost per verified result</strong>: what this week's settled tasks cost, failed runs included, divided by the verified results that reported a cost.</li>
+  <li><strong>Never a fake $0.</strong> When some runs didn't report a cost, it says so ("Based on 6 verified results that reported a cost; 2 runs reported none"). When none did, it says <strong>Not reported</strong>.</li>
+</ul>
+<p>The same "Needs you" area holds <a href="truth-ledger.html#disputes">fact conflicts</a> to settle (with the Truth Ledger on) and <a href="flight-school.html#requests">Flight School requests</a> from bots asking for a higher tier.</p>
+
+<h2 id="performance">Performance</h2>
+<p>Under the board, on <strong>All work</strong>, a <strong>Performance</strong> section shows how each bot's finished work goes, per kind of work and per bot, or <strong>By model</strong>:</p>
+<ul>
+  <li>how many tasks finished, and the verified rate with its likely range, such as "56% (27–81%)";</li>
+  <li>median time and median tokens, cost per task, and how often you stepped in.</li>
+</ul>
+<p>Filter by kind of work, bot and period (30 days, 90 days or all time). A group with fewer than 5 tasks says "few tasks", so a lucky streak doesn't look like a trend. It's report-only: the numbers never change which bot gets work, and only you can see them. Tasks finished before the update are counted too.</p>
+
+<h2 id="auditor">Swarm Auditor and open risks</h2>
+<p>The Auditor is on from 0.6.5, under <strong>Settings → All spaces → Mission board → Challenge important work with an audit</strong>. A task gets one challenge when it reaches Review if it's high or urgent priority, or if no outside check will judge it:</p>
+<ol>
+  <li>A teammate from outside the owner's lead loop lists concrete risks, each with evidence.</li>
+  <li>The owner answers once.</li>
+  <li>What stays unresolved is listed on the task as <strong>open risks</strong> until you <strong>Resolve</strong> or <strong>Dismiss</strong> each one. Board cards show how many are still open.</li>
+</ol>
+<p>An audit never verifies, fails or moves a task, and "no risks raised" isn't a pass. Both turns ask before changing anything; while one waits on your approval card, the task says "Audit waiting for your answer" with a link to it. By default there are at most 5 audits a day, and they run on the engine's fast, cheap model. Change both under the switch: <strong>Audit model</strong> offers Fast, Balanced, Deep or the bot's own model.</p>
+
+<h2 id="phone">On a phone</h2>
+<p>The board works on a phone: it shows one column at a time, picked from tabs that show how many tasks each holds.</p>

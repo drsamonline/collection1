@@ -1,0 +1,9 @@
+{
+  "project": "cowork-forge",
+  "repo_path": ".",
+  "synced_at": "2026-07-17T08:47:15.071298+00:00",
+  "collectors": [
+    "git",
+    "repomix"
+  ]
+}

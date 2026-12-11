@@ -1,0 +1,366 @@
+/* Conversation stream (reply header, working strip, decision cards, action row, results).
+   Everything here moves with transform and opacity only, lasts 120-200 ms, and is off under
+   prefers-reduced-motion. The --kws-* variables alias Pixel's --kw-* tokens (modern.css). */
+:root {
+  --kws-accent: theme('colors.sky.400');
+  --kws-accent-soft: rgb(122 98 240 / 0.16);
+  --kws-ok: var(--kw-ok);
+  --kws-warn: var(--kw-warn);
+  --kws-hairline: var(--kw-hairline-strong);
+  --kws-raised: var(--kw-surface-raised);
+  --kws-shadow: theme('boxShadow.raised');
+}
+
+/* New replies fade and slide in. */
+@keyframes kws-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kws-in { animation: kws-in 180ms ease-out both; }
+
+/* The working strip rises into place above the composer. */
+@keyframes kws-strip-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kws-strip { animation: kws-strip-in 160ms ease-out both; }
+
+/* Skeleton lines while a reply has no words yet (opacity only). */
+@keyframes kws-skel {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.75; }
+}
+.kws-skel {
+  height: 0.7rem;
+  border-radius: 9999px;
+  background: theme('colors.zinc.700');
+  animation: kws-skel 1.3s ease-in-out infinite;
+}
+
+/* A small burst on "Mark verified": a ring and six dots, 200 ms. */
+.kws-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.kws-burst-ring {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid var(--kw-ok);
+  animation: kws-burst-ring 200ms ease-out both;
+}
+.kws-burst-dot {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--kw-ok);
+  animation: kws-burst-dot 200ms ease-out both;
+}
+@keyframes kws-burst-ring {
+  from { opacity: 0.9; transform: scale(0.3); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+@keyframes kws-burst-dot {
+  from { opacity: 1; transform: rotate(var(--kws-a)) translateY(-6px) scale(1); }
+  to { opacity: 0; transform: rotate(var(--kws-a)) translateY(-17px) scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kws-in,
+  .kws-strip,
+  .kws-skel,
+  .kws-burst-ring,
+  .kws-burst-dot {
+    animation: none;
+  }
+  .kws-skel { opacity: 0.55; }
+  .kws-burst { display: none; }
+}
+
+/* ---- Earned moments (the sticker itself is Pixel's .kw-sticker). ---- */
+/* Presses in once when it appears: transform and opacity, 160 ms. */
+.kws-stamp {
+  animation: kws-stamp 160ms ease-out both;
+}
+@keyframes kws-stamp {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+/* Laya hand-off: the answering bot's avatar rises into the reply header. */
+.kws-handoff {
+  animation: kws-handoff 200ms ease-out both;
+}
+@keyframes kws-handoff {
+  from { opacity: 0; transform: translateY(28px) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kws-stamp,
+  .kws-handoff {
+    animation: none;
+  }
+}
+
+/* ---- Chips (spec §4): 20 px tall, 0 8 px, full radius, 500 12/16, 12 px icon, gap 4 px. Information, never holo. ---- */
+.kws-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  font-size: var(--kw-fs-meta);
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kws-chip:focus-visible { outline: 2px solid rgb(var(--kw-accent-ink-rgb)); outline-offset: 2px; }
+.kws-chip-engine { background: rgb(var(--kw-overlay-rgb)); box-shadow: inset 0 0 0 1px var(--kw-hairline); color: rgb(var(--kw-ink2-rgb)); }
+.kws-chip-failover { background: rgb(var(--kw-accent-soft-rgb)); box-shadow: inset 0 0 0 1px rgb(var(--kw-sky-800)); color: rgb(var(--kw-sky-100)); }
+.kws-chip-learned { background: rgb(var(--kw-overlay-rgb)); color: rgb(var(--kw-sky-200)); }
+
+/* A styled tooltip from data-tip, on hover and keyboard focus (spec §4). The aria-label carries the same words. */
+.kws-tip { position: relative; }
+.kws-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  width: max-content;
+  max-width: min(280px, 80vw);
+  padding: 4px 8px;
+  border: 1px solid var(--kw-hairline-strong);
+  border-radius: 8px;
+  background: rgb(var(--kw-zinc-800));
+  color: rgb(var(--kw-sky-100));
+  font-size: var(--kw-fs-meta);
+  line-height: 16px;
+  font-weight: 400;
+  white-space: normal;
+  pointer-events: none;
+  /* Out of layout until shown, so a hidden tip never widens the page at 390 px. */
+  display: none;
+  transition: opacity 120ms var(--kw-ease), transform 120ms var(--kw-ease);
+}
+.kws-tip:hover::after,
+.kws-tip:focus-visible::after { display: block; opacity: 1; transform: translateY(0); }
+@starting-style {
+  .kws-tip:hover::after,
+  .kws-tip:focus-visible::after { opacity: 0; transform: translateY(-2px); }
+}
+
+/* ---- Goal heartbeat (spec §3) ---- */
+.kws-heartbeat { container-type: inline-size; display: block; min-width: 0; }
+/* Where nothing gives the heartbeat a width (the goal detail header), it sizes to its squares, count and word:
+   an inline-size container alone measures 0 px and spills over its neighbours. */
+/* Inline-flex, centred: a block around the inline-flex squares would add its line box and sit them ~3 px low. */
+.kws-heartbeat.kws-heartbeat-fit { container-type: normal; flex: none; display: inline-flex; align-items: center; }
+.kws-heartbeat-full,
+.kws-heartbeat-tight { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.kws-heartbeat-tight { display: none; }
+.kws-beats { display: inline-flex; align-items: center; gap: 3px; }
+.kws-beat { width: 6px; height: 6px; border-radius: 1px; flex: none; }
+.kws-beat-ok { background: rgb(var(--kw-ok-rgb)); }
+.kws-beat-fixing { background: rgb(var(--kw-warn-rgb)); }
+.kws-beat-failing { background: rgb(var(--kw-bad-rgb)); }
+.kws-beat-unknown { box-shadow: inset 0 0 0 1.5px rgb(var(--kw-zinc-500)); }
+.kws-beat-newest { outline: 1px solid rgb(var(--kw-ink-rgb) / 0.55); outline-offset: 1px; }
+.kws-beat-count { font-size: var(--kw-fs-meta); line-height: 16px; color: rgb(var(--kw-ink2-rgb)); font-variant-numeric: tabular-nums; }
+.kws-beat-word { font-size: var(--kw-fs-meta); line-height: 16px; font-weight: 600; }
+/* Phones: the last 5 squares and the word. */
+@media (max-width: 639px) {
+  .kws-beat-desk,
+  .kws-beat-count-desk { display: none; }
+}
+/* Under 64 px free, or under 360 px wide: only the newest square and "1/5 ok". */
+@container (max-width: 63px) {
+  .kws-heartbeat-full { display: none; }
+  .kws-heartbeat-tight { display: inline-flex; }
+}
+@media (max-width: 359px) {
+  .kws-heartbeat-full { display: none; }
+  .kws-heartbeat-tight { display: inline-flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kws-tip::after { transition: none; transform: none; }
+}
+
+/* Recipe card (0.7.6): a step's badge pops once when it becomes done. Applied with motion-safe only. */
+@keyframes kw-step-done { from { transform: scale(.7); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+
+/* P4 image viewer: a 150 ms fade from 98% scale (Mira); nothing moves under reduced motion. */
+@keyframes kw-viewer-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.kw-viewer-in { animation: kw-viewer-in 150ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .kw-viewer-in { animation: none; }
+}
+
+/* The bot at work (Mira, autonomy/working-avatar/design.md). Transform and opacity only; one inline SVG; no JS
+   timers. The resting state of every element IS the reduced-motion still frame: lines full, paw down, spark hidden. */
+:root {
+  --kw-wa-ground: rgb(var(--kw-overlay-rgb));
+  --kw-wa-lid: rgb(var(--kw-sky-800));
+  --kw-wa-rim: rgb(var(--kw-border-control-rgb));
+  --kw-wa-screen: rgb(var(--kw-canvas-rgb));
+  --kw-wa-type: rgb(var(--kw-accent-ink-rgb));
+  --kw-wa-deck: rgb(var(--kw-zinc-600));
+  --kw-wa-key: rgb(var(--kw-zinc-500));
+  --kw-wa-edge: rgb(var(--kw-zinc-700));
+  --kw-wa-spark: rgb(var(--kw-ink2-rgb));
+  --kw-wa-spark-core: rgb(var(--kw-zinc-50));
+  --kw-wa-text: rgb(var(--kw-zinc-500));
+  --kw-wa-name: rgb(var(--kw-sky-100));
+}
+/* Light (new-look-foundation): Lantern light from look.css. The scene's screen stays a dark screen in both themes. */
+[data-theme="light"] {
+  --kw-wa-ground: var(--kw-sunken);
+  --kw-wa-rim: var(--kw-accent);
+  --kw-wa-screen: rgb(var(--kw-zinc-50));
+  --kw-wa-deck: rgb(var(--kw-zinc-700));
+  --kw-wa-key: var(--kw-border-control);
+  --kw-wa-edge: rgb(var(--kw-zinc-700));
+  --kw-wa-spark: var(--kw-accent);
+  --kw-wa-spark-core: var(--kw-accent-hover);
+  --kw-wa-text: var(--kw-muted);
+  --kw-wa-name: var(--kw-ink);
+}
+
+/* 36d (working-scene/design.md §2): the scene is the one working status. The bubble is the card; the bot sits
+   on a dark stage tile, like every other kwant pixel creature, with line 1 (what it does) and line 2 (clock, Steps)
+   beside it. On a phone the stage is smaller and line 2 runs under both. Nothing here moves. */
+.kw-wa {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 12px 14px;
+}
+.kw-wa-stage {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 64px;
+  border-radius: 10px;
+  background: var(--kw-surface-main);
+  box-shadow: inset 0 0 0 1px var(--kw-hairline);
+}
+.kw-wa-scene { flex: none; display: block; width: 108px; height: 54px; shape-rendering: crispEdges; image-rendering: pixelated; }
+.kw-wa-now { margin: 0; align-self: end; }
+.kw-wa-meta { align-self: start; font-size: var(--kw-fs-meta); line-height: 16px; }
+.kw-wa-card[data-phone] .kw-wa { padding: 12px 12px 4px; column-gap: 12px; row-gap: 4px; }
+.kw-wa-card[data-phone] .kw-wa-stage { grid-row: 1; width: 84px; height: 46px; border-radius: 8px; }
+.kw-wa-card[data-phone] .kw-wa-scene { width: 72px; height: 36px; }
+.kw-wa-card[data-phone] .kw-wa-now { align-self: center; }
+.kw-wa-card[data-phone] .kw-wa-meta { grid-column: 1 / -1; font-size: var(--kw-fs-ui); line-height: 18px; }
+/* Mira 36d fix 2: the row is the 44 px Steps target's height before the first step too, so the card never grows. */
+.kw-wa-card[data-phone] .kw-wa-meta { min-height: 44px; }
+/* Mira 36d fix 4: the phone meta row is 13 px throughout (Watch only inside the scene). */
+.kw-wa-card[data-phone] .kw-wa-open,
+.kw-wa-card[data-phone] .kw-wa-meta [data-watch-button] { font-size: var(--kw-fs-ui); line-height: 18px; }
+.kw-wa-lead { padding: 0 14px 10px; }
+/* B · writing: the words stream under the scene, behind the hairline; the scene never swaps out (no kw-wa-hold). */
+.kw-wa-words { padding: 12px 14px; }
+@media (min-width: 640px) { .kw-wa-words { padding: 16px 20px; } }
+.kw-wa-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--kw-fs-meta);
+  font-weight: 500;
+  color: var(--kw-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.kw-wa-open:hover { color: var(--kw-accent-hover); }
+.kw-wa-open:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 2px; }
+
+/* 32e: the live bubble fades in as one piece with what is inside it, so its frame never shows empty. */
+@keyframes kw-wa-in { from { opacity: 0; } to { opacity: 1; } }
+.kw-live-in { animation: kw-wa-in 150ms var(--kw-ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both; }
+/* Inside a bubble already on screen, the first words (over the place the scene held) and the scene (back after
+   Allow once or a handoff) come up from half, never from nothing: no frame of an empty bubble at the swap. */
+@keyframes kw-wa-swap { from { opacity: 0.5; } to { opacity: 1; } }
+.kw-wa-in { animation: kw-wa-swap 150ms var(--kw-ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both; }
+
+/* 1. The bot bobs 1 px (a third of a cell) twice per 2.4 s loop. */
+@keyframes kw-wa-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.3333px); } }
+.kw-wa-bob { animation: kw-wa-bob 1.2s ease-in-out infinite; }
+
+/* 2. The screen types three lines left to right, one cell per step, holds, then clears. */
+.kw-wa-l { transform-box: fill-box; transform-origin: left center; }
+@keyframes kw-wa-l1 {
+  0% { transform: scaleX(0); opacity: 1; }
+  6% { transform: scaleX(0); animation-timing-function: steps(11, end); }
+  28% { transform: scaleX(1); }
+  88% { transform: scaleX(1); opacity: 1; animation-timing-function: step-end; }
+  89%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes kw-wa-l2 {
+  0% { transform: scaleX(0); opacity: 1; }
+  33% { transform: scaleX(0); animation-timing-function: steps(9, end); }
+  49% { transform: scaleX(1); }
+  88% { transform: scaleX(1); opacity: 1; animation-timing-function: step-end; }
+  89%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes kw-wa-l3 {
+  0% { transform: scaleX(0); opacity: 1; }
+  54% { transform: scaleX(0); animation-timing-function: steps(6, end); }
+  64% { transform: scaleX(1); }
+  88% { transform: scaleX(1); opacity: 1; animation-timing-function: step-end; }
+  89%, 100% { transform: scaleX(1); opacity: 0; }
+}
+.kw-wa-l1 { animation: kw-wa-l1 2.4s linear infinite; }
+.kw-wa-l2 { animation: kw-wa-l2 2.4s linear infinite; }
+.kw-wa-l3 { animation: kw-wa-l3 2.4s linear infinite; }
+
+/* 3. The paw taps a key (up one cell) while a line types, and rests while the screen holds. */
+@keyframes kw-wa-paw {
+  0% { transform: translateY(0); }
+  8% { transform: translateY(-1px); } 11% { transform: translateY(0); }
+  14% { transform: translateY(-1px); } 17% { transform: translateY(0); }
+  20% { transform: translateY(-1px); } 23% { transform: translateY(0); }
+  25% { transform: translateY(-1px); } 28% { transform: translateY(0); }
+  35% { transform: translateY(-1px); } 38% { transform: translateY(0); }
+  42% { transform: translateY(-1px); } 45% { transform: translateY(0); }
+  56% { transform: translateY(-1px); } 59% { transform: translateY(0); }
+  61% { transform: translateY(-1px); } 63%, 100% { transform: translateY(0); }
+}
+.kw-wa-paw { animation: kw-wa-paw 2.4s step-end infinite; }
+
+/* 4. A spark pops above its head when line 3 is done, every third loop (7.2 s): centre, then the plus
+      at +60 ms, the tips at +120 ms, held, then a 160 ms fade. Hidden at rest. */
+.kw-wa-spark rect { opacity: 0; }
+@keyframes kw-wa-s1 { 0%, 21.4% { opacity: 0; } 21.41%, 29.6% { opacity: 1; } 31.8%, 100% { opacity: 0; } }
+@keyframes kw-wa-s2 { 0%, 22.23% { opacity: 0; } 22.24%, 29.6% { opacity: 1; } 31.8%, 100% { opacity: 0; } }
+@keyframes kw-wa-s3 { 0%, 23.06% { opacity: 0; } 23.07%, 29.6% { opacity: 1; } 31.8%, 100% { opacity: 0; } }
+.kw-wa-s1 { animation: kw-wa-s1 7.2s linear infinite; }
+.kw-wa-s2 { animation: kw-wa-s2 7.2s linear infinite; }
+.kw-wa-s3 { animation: kw-wa-s3 7.2s linear infinite; }
+
+/* Reduced motion: the resting frame. Lines full, paw down, no spark, no bob, no fade-in. */
+@media (prefers-reduced-motion: reduce) {
+  .kw-wa-in, .kw-live-in, .kw-wa-scene * { animation: none !important; }
+}
