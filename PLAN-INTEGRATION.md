@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 15 of 64 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 16 of 64 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,12 +284,12 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 15 of 64 complete · 0 in progress · 49 open**
+**Progress: 16 of 64 complete · 0 in progress · 48 open**
 
 | Phase | Done | Open |
 |---|---|---|
 | P0 — easy wins | 11 | 1 |
-| P1 — fill gaps | 3 | 33 |
+| P1 — fill gaps | 4 | 32 |
 | P2 — kits & suites | 1 | 12 |
 | P3 — big bets | 0 | 4 |
 
@@ -331,7 +331,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P1-19** pure-Rust codec ports for ziptastic; crabz as the benchmark reference
 - [ ] **P1-20** parallel pipeline scheduler for heavenzip profiles
 - [x] **P1-21** feather PDF text layer — done 2026-12-11, feather `a223da9`: **already implemented** since v0.3 (`feather-pdf` builds a `TextLayer` from hayro glyph runs; app search, copy and CLI `text`/`find` all use it). The README said otherwise; corrected, and ROADMAP now carries a note about the drift
-- [ ] **P1-22** ai-bridge: context reduction via graphicle + webclaw
+- [x] **P1-22** ai-bridge context — done 2026-12-11, ai-bridge `1f15a6d`: the gap was **not** graphicle (a daemon in an offline extension). It was two token counters — the bundle budget used `chars/4`, the UI and benchmark used `max(chars/4, words×1.35)`. Collapsed into one, 3 regression checks, all suites green
 - [ ] **P1-23** NEO: golden diagnostics + parser round-trips
 - [ ] **P1-24** base-bench: hyperfine as the measurement engine
 - [x] **P1-25** profile-kit languages from real LOC — done 2026-12-11, profile-kit `fe46d44`: `tools/loc-card.py` renders the panel from loc.json, no token, deterministic. Replaces the metrics plugin that reported bytes and failed silently

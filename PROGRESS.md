@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**15 of 64 complete.** Last updated 2026-12-11.
+**16 of 64 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -24,6 +24,7 @@ file is the history behind it.
 | P0-03 tokei LOC metrics | 0 | done | dashboard `e7efbd9`, card `f4f663e`, fix `a30161a` |
 | P1-25 profile-kit LOC panel | 1 | done | profile-kit `fe46d44` |
 | P1-21 feather PDF text layer | 1 | done | feather `a223da9` |
+| P1-22 ai-bridge token counter | 1 | done | ai-bridge `1f15a6d` |
 
 ---
 
@@ -683,6 +684,53 @@ makes **REPO-SWEEP.md's gap column suspect by construction** — it quotes READM
 README is the least current file in a repository. The sweep now opens with that warning and
 the four rows, and **P1-35** is the task to verify the 77 quoted limits against ROADMAP,
 CHANGELOG and the code before anyone builds for them.
+
+---
+
+## 2026-12-11 — P1-22 · ai-bridge's real gap was two token counters, not a code graph
+
+**What I planned.** "Context reduction via graphicle + webclaw" — replace file bundles with a
+code graph and clean page text.
+
+**Why that was wrong.** ai-bridge is far more mature than my sweep row implied: three-tier
+compression with a fidelity check, a measured benchmark (`docs/compression-bench.md`), and a
+relevance gate that decides whether a bundle is worth its tokens at all
+(`shared/src/repo/relevance.ts`). And graphicle would put a daemon in an extension whose
+promise is that it works offline with no service — the wrong shape of dependency.
+
+**The real defect, found by reading `reader.ts` against `extension/src/text/tokens.ts`.**
+
+| Where | Counter |
+|---|---|
+| `shared/src/repo/reader.ts` | `Math.ceil(text.length / 4)` |
+| `extension/src/text/tokens.ts` (UI, compressor) | `max(chars/4, words×1.35)` |
+| `docs/compression-bench.md` | says it used the conservative one |
+
+So the bundle budget — the largest token consumer in the product — was enforced with a
+*different* number than every published figure was measured with, including "repo bundle
+588 → 370".
+
+**Measured before fixing** (with the real compiled code):
+
+| Input | chars/4 | conservative | gap |
+|---|---|---|---|
+| prose paragraph | 48 | 48 | same |
+| TS function | 24 | 24 | same |
+| `one two three … a b c d e` | 15 | 21 | **+40%** |
+| 199 files of this repo | — | — | 3 diverge, up to **+13%** |
+
+The divergence is nil on prose and largest exactly where bundles are densest: JSON keys, YAML,
+identifier lists.
+
+**The fix** (ai-bridge `1f15a6d`): one definition in `shared/src/text/tokens.ts`;
+`extension/src/text/tokens.ts` re-exports it through the `@ai-bridge/shared` package name (a
+relative `../../../shared/src` path does not survive compilation — dist/ is two levels
+shallower than src/, and I found that by running it); the reader's `estimateTokens` is now an
+alias of the same function.
+
+**Verified end to end** — this is the first task where a full build and test run was possible:
+`npm install`, `npm run build`, `npm run lint`, and all four suites — repo **55/55** (3 new
+regression checks), adapter **21/21**, state **42/42**, handshake **18/18**.
 
 ---
 
