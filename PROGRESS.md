@@ -5,13 +5,14 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**3 of 40 complete.** Last updated 2026-12-11.
+**4 of 40 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
 | P0-01 secret scan (ripsecrets) | 0 | done | forge `fc70fef` |
 | P0-02 ruff lint ratchet | 0 | done | forge `fc70fef` |
 | P0-09 typst probe | 0 | done | evidence below |
+| P0-10 typos spell gate | 0 | done | forge `0528f1a` |
 
 ---
 
@@ -103,11 +104,45 @@ document. That is the real cost of P2-01, not the engine.
 
 ---
 
+## 2026-12-11 — P0-10 · typos spell gate in forge CI
+
+**What changed.** `forge/_typos.toml` (new), `forge/.github/workflows/typos.yml` (new),
+`forge/tools/report.py` (one word fixed). typos 1.53.0, pinned, zero baseline.
+
+**The first run found 64 findings. 63 were false positives.**
+
+| Finding | Count | Verdict |
+|---|---|---|
+| `IST` | 19 | Indian Standard Time. Real vocabulary |
+| `unparseable` | 9 | valid variant of "unparsable" |
+| `ratatui` | 7 | the TUI crate |
+| `ba` | 11 | a git short hash (`ba77895`) |
+| `puls` | 2 | **Pulsatilla** — the homeopathic remedy abbreviation `puls.` |
+| `mis` | 2 | the hyphenated `mis-` prefix |
+| `repositorys` | 1 | **the only real typo** — now `repositories` in `tools/report.py` |
+| others | 13 | truncated table cells, generated JSON, append-only logs |
+
+**Why the vocabulary is declared instead of argued with weekly.** A gate with 64 standing
+complaints is a gate everybody learns to ignore. Each allowlist entry carries the reason it
+is a real word *here* — including `puls.`, which no general dictionary will ever accept and
+which this estate writes constantly.
+
+**Verified before push**
+
+| Check | Result |
+|---|---|
+| Self-test: three planted misspellings in RUNNER_TEMP | reported, exit non-zero |
+| Tree scan with the declared vocabulary | clean, exit 0 |
+| Generated state excluded | `STATE.json`, `RUNS.jsonl`, `registry/*.json`, `PROGRESS.log` |
+
+**Not verified:** the Actions run (same 403 on the runs API as P0-01).
+
+---
+
 ## Next up (Phase 0 remainder)
 
 | Task | Why it is next |
 |---|---|
-| P0-10 typos gate | Same shape as P0-02: one binary, a ratchet, a self-test |
 | P0-03 tokei metrics | Needs `dashboard`/`registry` build wiring, not a new tool |
 | P0-04 monolith in All4ONE | Vendored binary + one tool entry, no architecture |
 | P0-05 webclaw as the URL→markdown path | markdown-kit and `knowledge` both already have the seam |

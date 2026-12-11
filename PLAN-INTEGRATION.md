@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 3 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 4 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,11 +284,11 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 3 of 40 complete · 0 in progress · 37 open**
+**Progress: 4 of 40 complete · 0 in progress · 36 open**
 
 | Phase | Done | Open |
 |---|---|---|
-| P0 — easy wins | 3 | 9 |
+| P0 — easy wins | 4 | 8 |
 | P1 — fill gaps | 0 | 14 |
 | P2 — kits & suites | 0 | 10 |
 | P3 — big bets | 0 | 4 |
@@ -304,7 +304,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P0-07** graphicle MCP wired into Samhati for repo map and impact
 - [ ] **P0-08** four All4ONE tools ported: find, size tree, replace, ports
 - [x] **P0-09** typst probe — done 2026-12-11: 164 ms, 2 pages, Hindi + Gujarati render correctly (see PROGRESS.md)
-- [ ] **P0-10** typos spell gate in CI
+- [x] **P0-10** typos spell gate — done 2026-12-11, forge `0528f1a` (`_typos.toml` with declared vocabulary, zero baseline)
 - [ ] **P0-11** hyperfine as the benchmark harness for CHCE claims
 - [ ] **P0-12** minisign release signing
 
