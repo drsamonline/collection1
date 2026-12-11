@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 17 of 64 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 18 of 64 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,12 +284,12 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 17 of 64 complete · 0 in progress · 47 open**
+**Progress: 18 of 64 complete · 0 in progress · 46 open**
 
 | Phase | Done | Open |
 |---|---|---|
 | P0 — easy wins | 11 | 1 |
-| P1 — fill gaps | 5 | 31 |
+| P1 — fill gaps | 6 | 30 |
 | P2 — kits & suites | 1 | 12 |
 | P3 — big bets | 0 | 4 |
 
@@ -326,7 +326,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P1-14** roll the ruff ratchet out from forge to every Python repo
 - [ ] **P1-15** volumen dump vs webclaw on 20 real pages, adopt the better extractor
 - [ ] **P1-16** save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z
-- [ ] **P1-17** property-based round-trip tests + snapshot vectors for lexora
+- [ ] **P1-17** lexora — **narrowed**: invariant tests and 9 golden vectors already exist; the gap is *generative* property testing (Hypothesis strategies with shrinking) and hyperfine parity in the baselines
 - [ ] **P1-18** stringzilla for lexora boilerplate matching
 - [ ] **P1-19** pure-Rust codec ports for ziptastic; crabz as the benchmark reference
 - [ ] **P1-20** parallel pipeline scheduler for heavenzip profiles

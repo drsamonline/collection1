@@ -443,3 +443,49 @@ A dash here is now a stated reason.
 | **dumps-6** | Backup data |
 | **tessera-app** | Unfinished; async-graphql is the only plausible source and it is already noted on tessera |
 | **collection1** | This collection — the sources themselves |
+
+---
+
+## P1-35 — verifying the claims against the code (2026-12-11)
+
+The table above quotes READMEs. Four spot-checks in a row found those quotes stale, so this
+pass checked the claims I had written into the plan against each repo's **ROADMAP.md,
+CHANGELOG.md and file tree** — the files that record what actually shipped.
+
+**28 claims checked · 7 stale · 4 repos have no ROADMAP or CHANGELOG to check against.**
+
+### Stale — the work was already done
+
+| Repo | What the plan assumed missing | What the repo has | Plan change |
+|---|---|---|---|
+| **pico** | "no scheduler for timed or chained runs" | `packs/schedule.py` — persistent daily jobs (`daily HH:MM CMD`), `jobs` / `unjob`, inverse handlers for undo, a heartbeat `doctor` reads, tests T91–T94 | P1-09 narrows to **chained** steps: a job is one command, not a pipeline with dependencies |
+| **lexora** | "no property tests" | `tests/test_canonicalize_invariants.py` — five named invariants (idempotence, untouched alphabet, ASCII passthrough, script-safety fuzz, output shape) plus 9 byte-exact golden vectors | P1-17 narrows to **generative** property testing: it uses `random` with fixed seeds and hand-written cases, not Hypothesis strategies with shrinking |
+| **HMS** | "no analytics or reporting layer named" | `backend/app/api/v1/endpoints/` — `reporting.py`, `reports_clinical.py`, `reports_financial.py`, `report_pdf.py`, `dashboard.py` | P1-07 shrinks: reporting exists; polars would change how it is computed, not whether it exists |
+| **feather** | "PDF cannot yet [copy]" | full `TextLayer` from hayro glyph runs; app search, copy and CLI `text`/`find` use it | closed (P1-21) |
+| **TaskMeet** | "Pages has to be switched on" | Pages `status: built` | closed (P1-27) |
+| **app-doc-diff** | "not live yet" | Pages built; relative asset paths | closed (P1-27) |
+| **GENTOOL** | "CLI cannot start off Windows" | starts; five commands now exit 3 cleanly | closed (P2-13) |
+
+### Accurate — checked, and the limitation is real
+
+| Repo | Claim | Evidence |
+|---|---|---|
+| **NEO** | no GC, file I/O, threading, async | CHANGELOG: "Core modules complete, **I/O and threading pending**" |
+| **TTB** | 29 tools removed for unbundled libraries | its own CHANGELOG lists all 29 with reasons |
+| **remedy-finder** | Boericke extraction covers 379 of ~700 | its CHANGELOG states it as an explicit limit |
+| **ziptastic** | 0.3–0.6 MB/s at `-9` | its 1.0.0 changelog and `FINDINGS.md` say the same, with the rows where it is level with `xz` |
+
+### Cannot be checked — no ROADMAP or CHANGELOG
+
+**profile-kit, registry, audit, UniRep** publish neither file, so a claim about them can only
+be tested against code, and two of those (profile-kit, UniRep) are the ones whose claims I
+have already had to soften.
+
+### What this pass changes
+
+1. **Three plan items shrink** (P1-09, P1-17, P1-07) — each was written as "build X" where the
+   repo already has X and needs a narrower version of it.
+2. **The gap column's job is now stated**: it records *what a repo claims*, and this section is
+   the check. Anyone acting on a row should read this section first.
+3. **A repo with no ROADMAP or CHANGELOG cannot be verified from documentation** — for those,
+   only reading the code answers the question, and that is the remaining work.
