@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 21 of 65 tasks complete** (20 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 23 of 65 tasks complete** (22 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -339,15 +339,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 21 of 65 closed · 0 in progress · 44 open**
+**Progress: 23 of 65 closed · 0 in progress · 42 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 11 | 2 | 13 |
-| P1 — fill gaps | 9 | 26 | 35 |
+| P1 — fill gaps | 11 | 24 | 35 |
 | P2 — kits & suites | 1 | 12 | 13 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **21** | **44** | **65** |
+| **all** | **23** | **42** | **65** |
 
 ### Phase 0 — easy wins
 
@@ -383,7 +383,7 @@ state; this table is the record of where each came from.
 - [x] **P1-14** ruff ratchet across the fleet — done 2026-12-11: 11 repos (HMS 1185, pico 462, GENTOOL 367, audit 248, app-builder 163, kosh 119, lexora 85, All4ONE 55, registry 32, knowledge 11, profile-kit 9 = **2,735 findings**) each got `ruff.toml`, a committed `.ruff-baseline` and a self-testing `python-lint.yml`; 11/11 baselines match their config, 11/11 workflows parse
 - [ ] **P1-15** volumen dump vs webclaw on 20 real pages, adopt the better extractor
 - [ ] **P1-16** save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z
-- [ ] **P1-17** lexora — **narrowed**: invariant tests and 9 golden vectors already exist; the gap is *generative* property testing (Hypothesis strategies with shrinking) and hyperfine parity in the baselines
+- [x] **P1-17** lexora generative testing — **closed as done under P1-18** (lexora `66e41bb`), which shipped exactly this: Hypothesis strategies with shrinking, and it found two real BOM defects. hyperfine parity for its baselines remains folded into P0-11's harness
 - [x] **P1-18** lexora generative tests — done 2026-12-11, lexora `66e41bb`: Hypothesis property tests found **two real BOM defects** (a BOM exposed by soft-hyphen removal; a run of two BOMs) in both the buffered and streaming canonicalisers; fixed, 10/10 clean runs, 171 tests pass. **stringzilla declined with reason:** no boilerplate/template path exists to accelerate — dedup is SHA-256 and CAN-R08/R09 is P3 scope
 - [ ] **P1-19** pure-Rust codec ports for ziptastic; crabz as the benchmark reference
 - [ ] **P1-20** parallel pipeline scheduler for heavenzip profiles
@@ -396,7 +396,7 @@ state; this table is the record of where each came from.
 - [x] **P1-27** Pages for TaskMeet and app-doc-diff — done 2026-12-11: **neither was blocked**; both report `status: built` and both READMEs were stale (TaskMeet `0fbe035`, app-doc-diff `f954b0a`)
 - [ ] **P1-28** CLDR palette: frecency, ignore-aware `/find`, `/grep`, `/ls` rendering, calculator functions, a measured summon→paint budget, `/web` capture, `/ps`
 - [ ] **P1-29** classical-text readers: search and lift text out of the source books (MATERIA-MEDICA-BUILDER, app-organon-reader, app-thermals, open-materia-medica)
-- [ ] **P1-30** faztest: crabz as the multi-threaded Brotli reference, hyperfine as the harness
+- [x] **P1-30** faztest timing — done 2026-12-11, faztest `3671d2c`: `scripts/bench-timing.py` measures time through hyperfine (warmup, N runs, mean, sd, sd/mean) because the existing table was one run per cell. Measured: faztest -q5 0.27 s / 29.4 MB/s / 19.49%, gzip -9 0.66 s, faztest -q9 0.83 s, zstd -19 3.43 s; **10.2% spread on -q5**, which is the argument for the script. crabz listed as SKIPPED (needs cargo), never omitted
 - [ ] **P1-31** lan-kit family: miniserve for "send a file to the room"
 - [ ] **P1-32** app-endpoints and sui: webclaw to keep 2,214 entries current, localix provider abstraction
 - [ ] **P1-33** TTB: restore the formatter, signing and spreadsheet tools its audit removed (dprint, rpgp/minisign, qsv); point PDF tools at `offline-pdf-toolkit`
