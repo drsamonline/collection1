@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**16 of 64 complete.** Last updated 2026-12-11.
+**17 of 64 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -25,6 +25,7 @@ file is the history behind it.
 | P1-25 profile-kit LOC panel | 1 | done | profile-kit `fe46d44` |
 | P1-21 feather PDF text layer | 1 | done | feather `a223da9` |
 | P1-22 ai-bridge token counter | 1 | done | ai-bridge `1f15a6d` |
+| P1-23 NEO golden-case coverage | 1 | done | NEO `05ed72e` |
 
 ---
 
@@ -731,6 +732,46 @@ alias of the same function.
 **Verified end to end** — this is the first task where a full build and test run was possible:
 `npm install`, `npm run build`, `npm run lint`, and all four suites — repo **55/55** (3 new
 regression checks), adapter **21/21**, state **42/42**, handshake **18/18**.
+
+---
+
+## 2026-12-11 — P1-23 · NEO already had the diagnostics discipline; I closed its last hole
+
+**What the plan said.** "Golden diagnostics + parser round-trips."
+
+**What NEO already had**, found by reading rather than assuming:
+
+| Thing | State |
+|---|---|
+| `tests/diagnostics/*.nova` + `.stderr` pairs | 9 cases |
+| `//~ ERROR Exxxx` annotations in each fixture | present, rustc-style |
+| `tools/diagnostic-check.py` | compares stderr + exit code, cross-checks annotations, has `--bless` |
+| `tools/error-code-check.py` | compares codes across `.with_code`, `ERROR_CODES`, `docs/errors.md`, `COMPATIBILITY.md`, `FAQ.md` |
+| `.github/workflows/diagnostics.yml` | runs both |
+| `architecture-check`, `backend-limits-check`, `count-check`, `docs-check` | **all five green** when I ran them |
+
+So "no golden diagnostics" was wrong. The stated language gaps — no GC, no file I/O, no
+threading, no async — are real, but they are a deliberate stage of a young language, not a
+missing test discipline.
+
+**The hole I found.** The code-set check covered five places; the sixth was the fixtures
+themselves. A code the compiler can emit with **no** golden case is a code whose message,
+span and `help:` line are pinned by nothing — and every other check stays green, because
+`diagnostic-check.py` only runs the cases that exist. It cannot notice a case that should
+exist and does not.
+
+`tools/error-code-check.py` now reads the `//~` annotations in every fixture and requires at
+least one per emitted code, plus reports an annotation for a code the compiler never emits (a
+stale case that would otherwise "pass" by matching nothing).
+
+**Verified by making it fail:** removing `tests/diagnostics/E0061_wrong_arity.nova` produced
+`FAIL E0061: emitted by the compiler but no tests/diagnostics case provokes it` and exit 1;
+restoring it returned *"all four agree, and every code has a golden case"*. Already wired into
+`diagnostics.yml`, so no workflow change was needed. NEO `05ed72e`.
+
+**What remains open and honest:** there is no property-based testing anywhere in NEO — no
+proptest, no quickcheck. That is the "parser round-trips" half of the original task, and it
+needs a Rust toolchain this sandbox does not have, so I have not claimed it.
 
 ---
 
