@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**8 of 40 complete.** Last updated 2026-12-11.
+**9 of 40 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -17,6 +17,7 @@ file is the history behind it.
 | P0-11 hyperfine harness | 0 | done | kosh `7a77ea5` |
 | P0-04 page capture in All4ONE | 0 | done | All4ONE `7c798f3` |
 | P0-12 minisign release signing | 0 | done | app-builder `26c22f5` |
+| P0-06 gettext flow for web-kit i18n | 0 | done | web-kit `7a74ca2` |
 
 ---
 
@@ -278,12 +279,56 @@ trusting the script's own printout.
 
 ---
 
+## 2026-12-11 — P0-06 · gettext flow beside web-kit's i18n
+
+**What changed.** `web-kit/tools/i18n.mjs` (new, no dependencies), `web-kit/test-i18n.mjs`
+(new, 8 tests), `web-kit/i18n/` (generated `messages.pot` + `en.po`, `hi.po`, `gu.po`),
+CI gains the tool tests and the coverage gate, README gains a Translating an app section.
+
+**The gap.** The runtime shipped three languages and `t(key)` — the right runtime. What was
+missing is the other half of a translation workflow: getting strings out for a translator,
+and proving a language is complete. `t()` falls back to English, so an app with forty new
+keys and three stale Hindi strings **looks finished**.
+
+**Three commands, gettext's model**
+
+| Command | Output |
+|---|---|
+| `extract` | `i18n/messages.pot` — every key from `t()` calls, `data-i18n` attributes and the kit dictionary, with call sites |
+| `merge` | `i18n/<lang>.po` — keeps a translator's msgstr, seeds from the kit's existing hi/gu |
+| `check` | coverage per language, **exit 1 on a gap** |
+
+**Verified**
+
+| Check | Result |
+|---|---|
+| Keys found in the kit | 8, all translated in en/hi/gu |
+| Coverage after merge | 100% / 100% / 100% |
+| New tests | 8 passed |
+| Existing suite | 37 passed, 0 failed |
+
+**Two decisions that make it a gate rather than a report**
+
+1. **A msgstr equal to the English text counts as untranslated.** That is the failure worth
+   catching, and it is why nothing machine-translates: a filled-in English msgstr would read
+   100% while the Hindi was English.
+2. **`merge` cannot lose work.** It keeps a translator's msgstr and seeds from the
+   translations already inside `web-kit.js`, so the kit's own Hindi and Gujarati survive a
+   re-extract. My first version threw them away and reported 0% — the coverage table is what
+   exposed it.
+
+**One defect shipped and then fixed** (`ef9e3f8` → `7a74ca2`): `extract()` returns
+`{file,line}` objects and the writer interpolated them into the `#:` comment, so every entry
+read `#: [object Object]`. A translator's editor reads those comments for context, so a
+broken comment is a broken handoff. Kit-dictionary keys now name the file only.
+
+---
+
 ## Next up (Phase 0 remainder)
 
 | Task | Why it is next |
 |---|---|
 | P0-03 tokei metrics | Needs `dashboard`/`registry` build wiring, not a new tool |
 | P0-05 webclaw as the URL→markdown path | markdown-kit and `knowledge` both already have the seam |
-| P0-06 gettext beside web-kit i18n | Extends i18n from runtime to translator handoff |
 | P0-08 four All4ONE tool ports | Each is a day; they can run in parallel |
 | P0-08 four All4ONE tool ports | Each is a day; they can run in parallel |
