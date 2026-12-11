@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**10 of 56 complete.** Last updated 2026-12-11.
+**12 of 56 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -19,6 +19,8 @@ file is the history behind it.
 | P0-12 minisign release signing | 0 | done | app-builder `26c22f5` |
 | P0-06 gettext flow for web-kit i18n | 0 | done | web-kit `7a74ca2` |
 | P0-05 webclaw ingest path | 0 | done | knowledge `f545731` |
+| P1-27 Pages claims corrected | 1 | done | TaskMeet `0fbe035`, app-doc-diff `f954b0a` |
+| P2-13 GENTOOL off-Windows | 2 | done | GENTOOL `844e5cc` |
 
 ---
 
@@ -431,6 +433,49 @@ I read "nova" as NEO. A separate repo by that name is not in the 213.
 in their own words; for the other 136 the extraction found nothing, which means either the
 repo states no limit or the README states it in a shape my parser missed. A human read of
 those 136 is the honest next step, and I have not done it.
+
+---
+
+## 2026-12-11 — Three corrections from you, and what each turned out to be
+
+### 1. TaskMeet and app-doc-diff were never blocked — the READMEs were stale
+
+You said Pages were already on. The Pages API agrees: both repos report
+`status: built` with a live `html_url`. So my "blockers" table was wrong about both, and the
+cause was that I trusted each repo's README instead of the platform.
+
+| Repo | What the README said | What is true |
+|---|---|---|
+| TaskMeet | "Pages has to be switched on once, by hand" | On since the manual step was done. What remains true, now stated precisely: the workflow token cannot **create** a site, only deploy to one that exists |
+| app-doc-diff | "not live yet. The build credential cannot create a GitHub Pages site" | Built. And the app does work under `/app-doc-diff/play/` — every asset it loads is a relative reference (`web-kit.js`, `diff-core.js`, `app.js`), which is the one thing that would have broken it on Pages |
+
+Fixed in both READMEs: TaskMeet `0fbe035`, app-doc-diff `f954b0a`. P1-27 closed as
+"was not a blocker".
+
+### 2. GENTOOL now genuinely runs on Linux — P2-13 done
+
+The CLI **already started** on Linux once `pefile` was installed, so the README's "CLI cannot
+start on any non-Windows platform" was too strong. What was actually broken was narrower and
+worse:
+
+| Before | After |
+|---|---|
+| `verify-ui`, `trace-ui` escaped as Python tracebacks | exit **3** with one sentence and the list of portable commands |
+| `trace-ui` reported *Permission denied* | says it needs Windows — the old message sent you after a file-permission problem that did not exist |
+| `inspect-pe /etc/hostname`, `is6-list <not-a-disk1>` raised out of `main()` | one sentence, exit **2** — there is now a top-level error boundary (`cli()`, the new entry point) |
+
+Measured on Linux against a real 5.5 MB Windows PE: `inspect-pe` reports arch/ASLR/NX/imports,
+`find-caves` found 64 caves, and **`build-shim` built a working 32-bit DLL on Linux** —
+`inspect-pe` on the result says `"arch": "x86", "is_dll": true`. That last one is worth
+knowing: a Linux CI runner can produce the shim a Windows machine deploys.
+
+`tests/test_platform.py` (7 tests) builds the PE it analyses with `build-shim` instead of
+checking a fixture in. Suite: **205 passed, 18 skipped** (Windows-only), 226 subtests.
+
+### 3. "nova" is NEO
+
+Confirmed — there is no repo named `nova`; NEO's README calls the language NOVA. My P1-23
+row stands as written.
 
 ---
 

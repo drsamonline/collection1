@@ -25,7 +25,7 @@
 | **DayDoc** | — | — | [typst](https://github.com/typst/typst) | P2-01 |
 | **GAMEASSETS** | GAME ASSESTS COLLECTION | — | — | — |
 | **GAMEASSETS2** | GAME ASSESTS COLLECTION 2 | — | — | — |
-| **GENTOOL** | Diagnose, shim, patch and repackage legacy Win32 software — without a debugger, a VM, or a suppo | "CLI cannot start on any non-Windows platform" | [rustregistry](https://github.com/ersinkoc/rustregistry) for the registry path | P2-13 |
+| **GENTOOL** | Diagnose, shim, patch and repackage legacy Win32 software — without a debugger, a VM, or a suppo | "CLI cannot start on any non-Windows platform" | [rustregistry](https://github.com/ersinkoc/rustregistry) for the registry path | P2-13 ✓ — starts on Linux, exits 3 cleanly, `build-shim` builds a working DLL on Linux |
 | **HCS** | CHCE — Holistic Compression Sources: the reference compressor sources the CHCE engines are built | so a bump that changes the licence cannot pass silently. | [proptest](https://crates.io/crates/proptest) + [insta](https://github.com/mitsuhiko/insta) for decoder fuzz/snapshot gates | P1-17 |
 | **HMS** | HHMS — a LAN-based hospital management system purpose-built for homeopathic hospitals and clinic | — | [polars](https://github.com/pola-rs/polars), [flowgger](https://github.com/awslabs/flowgger), [qsv](https://github.com/dathere/qsv), [dbx](https://github.com/t8y2/dbx) | P1-07/P1-11 |
 | **Hellgate** | Description A Doom-style 2.5D arena FPS in the browser — procedural sector maps, three weapons,  | — | — | — |
@@ -240,9 +240,9 @@ any of the 56 sources — they need one afternoon and the credentials/CI you alr
 
 | Repo | The blocker, in its own words | What closes it |
 |---|---|---|
-| **TaskMeet** | "Pages has to be switched on once, by hand" | Enable Pages on the repo, or publish from the existing workflow with `actions/deploy-pages`. One setting, then the loop is automatic |
-| **app-doc-diff** | "not live yet. The build credential cannot create a GitHub Pages site" | The workflow token lacks `pages: write`. Either add the permission and use the Pages API, or publish into `drsamonline.github.io` as a path — the fleet already has that site |
-| **GENTOOL** | "CLI cannot start on any non-Windows platform" | Degrade instead of refusing: detect the platform, print what would run, and keep the analysis subcommands available. A tool that explains itself off-Windows is usable in CI and docs |
+| **TaskMeet** | ~~"Pages has to be switched on once, by hand"~~ | **Not a blocker — corrected 2026-12-11.** The Pages API reports `status: built`. The README was stale and is fixed (TaskMeet `0fbe035`) |
+| **app-doc-diff** | ~~"not live yet. The build credential cannot create a GitHub Pages site"~~ | **Not a blocker — corrected 2026-12-11.** Pages reports `status: built`, and every asset the app loads is a relative reference, so it works under `/app-doc-diff/play/`. README fixed (app-doc-diff `f954b0a`) |
+| **GENTOOL** | "CLI cannot start on any non-Windows platform" | **Done 2026-12-11** (GENTOOL `844e5cc`). It already had a platform guard that two commands bypassed; now all five Windows-only commands exit 3 with one sentence, bad input exits 2, and `build-shim` builds a working 32-bit DLL **on Linux** |
 | **All4ONE** | "PyInstaller cannot cross-compile a Windows binary" | Already solved in practice (the Windows runner builds it) — worth stating in BUILDING.md so it stops reading like a defect |
 | **profile-kit** | languages panel shows byte counts, not LOC | tokei (P1-25) |
 | **app-ledger**, **app-pantry** | "no OCR exists in this estate"; "needs an on-device vision model" | Not closable with these sources. anymd is the closest thing and is not OCR — this stays open and honest |
