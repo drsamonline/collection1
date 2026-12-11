@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 13 of 63 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 14 of 63 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,12 +284,12 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 13 of 63 complete · 0 in progress · 50 open**
+**Progress: 14 of 63 complete · 0 in progress · 49 open**
 
 | Phase | Done | Open |
 |---|---|---|
 | P0 — easy wins | 11 | 1 |
-| P1 — fill gaps | 1 | 33 |
+| P1 — fill gaps | 2 | 32 |
 | P2 — kits & suites | 1 | 12 |
 | P3 — big bets | 0 | 4 |
 
@@ -298,7 +298,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [x] **P0-01** ripsecrets secret scan in forge CI — done 2026-12-11, forge `fc70fef` (`.github/workflows/secret-scan.yml`, `.secretsignore`)
 - [x] **P0-02** ruff lint ratchet in forge CI — done 2026-12-11, forge `fc70fef` (`ruff.toml`, `tools/ruff-baseline.txt` = 329). Fleet-wide rollout still open as P1-14
 - [ ] **P0-03** tokei LOC/language metrics feeding `dashboard` and `registry`
-- [x] **P0-04** page capture in All4ONE — done 2026-12-11, All4ONE `7c798f3`: `page-save` tool (the 410th), monolith-driven, local-file path works offline. `a2z` capture still open
+- [x] **P0-04** page capture in All4ONE — done 2026-12-11, All4ONE `7c798f3`: `page-save` tool (the 410th), monolith-driven, local-file path works offline. `a2z`/`kosh` capture **closed as not-a-fit**: a2z is a browser app (CORS makes page capture a JS reimplementation of monolith) and kosh is deliberately offline — a capture command would bring the network into the one tool built to avoid it
 - [x] **P0-05** webclaw as the ingest path — done 2026-12-11, `knowledge` `f545731`: `scripts/ingest_url.py` → `notes/` with provenance, index extended, 7 tests. markdown-kit ingest still open
 - [x] **P0-06** gettext flow beside web-kit i18n — done 2026-12-11, web-kit `7a74ca2`: `tools/i18n.mjs` (extract/merge/check), 8 tests, CI gate. Kit's own hi/gu seeded, not lost
 - [x] **P0-07** graphicle into Samhati — done 2026-12-11, Samhati `2c61b3e`: `code_graph` tool (read tier, 5 tests, 438 suite green). Wired as a tool, not an MCP client — Samhati exposes MCP, it does not consume it yet
@@ -334,7 +334,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P1-22** ai-bridge: context reduction via graphicle + webclaw
 - [ ] **P1-23** NEO: golden diagnostics + parser round-trips
 - [ ] **P1-24** base-bench: hyperfine as the measurement engine
-- [ ] **P1-25** profile-kit: real LOC per language via tokei
+- [x] **P1-25** profile-kit languages from real LOC — done 2026-12-11, profile-kit `fe46d44`: `tools/loc-card.py` renders the panel from loc.json, no token, deterministic. Replaces the metrics plugin that reported bytes and failed silently
 - [ ] **P1-26** NIDHI / corpus-extendum / app-memory: document ingest and search
 
 ### Phase 2 — new kits and suites

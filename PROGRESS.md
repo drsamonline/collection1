@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**13 of 63 complete.** Last updated 2026-12-11.
+**14 of 63 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -21,7 +21,8 @@ file is the history behind it.
 | P0-05 webclaw ingest path | 0 | done | knowledge `f545731` |
 | P1-27 Pages claims corrected | 1 | done | TaskMeet `0fbe035`, app-doc-diff `f954b0a` |
 | P2-13 GENTOOL off-Windows | 2 | done | GENTOOL `844e5cc` |
-| P0-03 tokei LOC metrics | 0 | done | dashboard `e7efbd9` |
+| P0-03 tokei LOC metrics | 0 | done | dashboard `e7efbd9`, card `f4f663e`, fix `a30161a` |
+| P1-25 profile-kit LOC panel | 1 | done | profile-kit `fe46d44` |
 
 ---
 
@@ -598,6 +599,51 @@ counted**. A total including those would describe vendored code, not the estate.
 
 **Still open from P0-03:** the UI card. `loc.json` is published and weekly; the page does not
 read it yet, and I would rather wire that against the real file than guess at `index.html`.
+
+---
+
+## 2026-12-11 — P0-03 finished (the card) and P1-25 done, from the same artifact
+
+### The card, and the two defects building it exposed
+
+`docs/play/index.html` now appends a **Lines of code** card from `loc.json`, client-side, with
+the workflow writing both copies (the page fetches from `docs/play/`, beside `data.json`).
+The card is **absent** when the file is missing or empty — a metric that cannot be produced
+must not look like a metric that is zero.
+
+Building the profile-kit card on top of the same file found a real bug in `loc-metrics.py`:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The card said 1,71,359 lines; the artifact said 1,72,066 | `languages` was truncated to the top 6 per repo — a display decision leaked into the data, so every consumer that sums the file disagrees with it | keep every language (`dashboard` `a30161a`) |
+| Percentages renormalised to 100% of the bars shown | the denominator was the sum of the visible bars, not the estate total | use `totals.code` |
+
+After the fix: sum of languages **=** `totals.code` exactly, 172,921 = 172,921.
+
+### P1-25 — the languages panel without the token and without bytes
+
+profile-kit's `plugin_languages` reads the GitHub languages API: **bytes**, not lines, and
+under a repository-scoped token it renders "0 Languages" while the action still reports
+success. `tools/loc-card.py` renders the same panel from `loc.json` instead:
+
+- no token, no third-party action, no network beyond one fetch;
+- deterministic — same input, byte-identical SVG, so a weekly commit appears only when the
+  numbers moved;
+- tokei's figure and the generation time in the subtitle, so a stale card is visibly stale;
+- refuses to write a card from an empty input, because "0 languages" is the failure mode it
+  replaces.
+
+Verified: both themes rendered and parsed as SVG, two runs diffed identical, empty input exits
+2 and writes nothing, and the rendered card checked by eye (1,72,921 in the subtitle, JSON
+41.6% / Python 39.8% — the estate is data-heavy, which the byte-based panel could not show).
+
+### P0-04's other half, closed as not-a-fit
+
+`a2z` capture and `kosh` capture were on the plan as the second consumer of monolith. On
+reading them: a2z is a browser app, where page capture means a JS reimplementation of monolith
+fighting CORS; kosh is **deliberately offline**, and a capture command would bring the network
+into the one tool built to avoid it. All4ONE keeps the feature; the plan says so now instead of
+carrying an item that would damage what it touches.
 
 ---
 
