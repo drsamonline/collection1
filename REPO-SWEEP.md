@@ -6,6 +6,21 @@
 
 ## How to read this
 
+> **Read the gap column with suspicion — 4 of 4 spot-checked claims were stale.**
+> Every "gap" below is quoted from a repo's README. Four times I then read the code:
+>
+> | Repo | README said | Truth |
+> |---|---|---|
+> | TaskMeet | "Pages has to be switched on once, by hand" | Pages has been built all along |
+> | app-doc-diff | "not live yet" | Pages built; the app works under its subpath |
+> | GENTOOL | "CLI cannot start on any non-Windows platform" | it starts; two commands crashed and two raised out of `main()` |
+> | feather | "PDF cannot yet [copy], because hayro hands back a page image" | `ROADMAP.md` says "v0.3 — selectable PDFs — done"; the code has the text layer and the app and CLI both use it |
+>
+> The README is the least reliable file in a repository: the ROADMAP, the CHANGELOG and
+> the code are each more current. Treat this column as "what the repo claims", not as "what
+> is missing" — P1-35 is the task that verifies them.
+
+
 - **Gap / blocker** — the repo's own admission, quoted or trimmed from its README.
 
 - **Source** — a project from the collection or the round-2 lists. A link means I read its README and can point at the feature that matches.
@@ -148,7 +163,7 @@
 | **eon-commando** | EON COMMANDO — a retro run-and-gun platformer in one self-contained HTML file: three eras, five  | Broad-phase bullets** skip enemies they cannot reach before doing box maths. | — | — |
 | **export-kit** | Save text, JSON, CSV and binary to the user's device, and bundle files into a store-only ZIP. | — | [typst](https://github.com/typst/typst) | P2-01 |
 | **faztest-fast-file-forge** | A Brotli front end for files you would rather not upload: compress and decompress in the browse | — | [crabz](https://github.com/sstadick/crabz) as the multi-threaded Brotli reference, [hyperfine](https://github.com/sharkdp/hyperfine) as the harness | P1-30 |
-| **feather** | A read-only document viewer that opens before you blink — small, portable, cross-platform, summo | "EPUB can [copy]; PDF cannot yet, because hayro hands back a page image" — no text layer, so no copy and no search | [ripgrep-all](https://github.com/phiresky/ripgrep-all) + [anymd](https://github.com/SylphxAI/anymd) — a PDF text layer, which hayro does not give you | P1-21 |
+| **feather** | A read-only document viewer that opens before you blink — small, portable, cross-platform, summo | ~~"EPUB can [copy]; PDF cannot yet"~~ — **false since v0.3**; `feather-pdf` emits a full `TextLayer` from hayro's glyph runs and the app and CLI both use it | [ripgrep-all](https://github.com/phiresky/ripgrep-all) for searching *other* documents beside the open one | P1-21 ✓ — README corrected, feather `a223da9` |
 | **forge** | Forge - the drsamonline system kit: control plane, templates, prompts, workflows, and the live d | — | [ripsecrets](https://github.com/sirwart/ripsecrets) ✓, [ruff](https://github.com/astral-sh/ruff) ✓, [typos](https://github.com/crate-ci/typos) ✓, [tasklet](https://github.com/stav121/tasklet), [cowork-forge](https://github.com/sopaco/cowork-forge) | P0-01/02/10 ✓ / P1-09 |
 | **form-kit** | 24 form controls for offline apps — inputs, OTP, select, autocomplete, calendar, upload, checkbo | — | — | — |
 | **frame-kit** | The shared transfer-frame core: a self-describing frame, a rateless collector and byte/checksum  | — | — | — |

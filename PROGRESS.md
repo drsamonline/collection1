@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**14 of 63 complete.** Last updated 2026-12-11.
+**15 of 64 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -23,6 +23,7 @@ file is the history behind it.
 | P2-13 GENTOOL off-Windows | 2 | done | GENTOOL `844e5cc` |
 | P0-03 tokei LOC metrics | 0 | done | dashboard `e7efbd9`, card `f4f663e`, fix `a30161a` |
 | P1-25 profile-kit LOC panel | 1 | done | profile-kit `fe46d44` |
+| P1-21 feather PDF text layer | 1 | done | feather `a223da9` |
 
 ---
 
@@ -644,6 +645,44 @@ reading them: a2z is a browser app, where page capture means a JS reimplementati
 fighting CORS; kosh is **deliberately offline**, and a capture command would bring the network
 into the one tool built to avoid it. All4ONE keeps the feature; the plan says so now instead of
 carrying an item that would damage what it touches.
+
+---
+
+## 2026-12-11 — P1-21 · feather's PDF text layer already existed
+
+**What I expected to build.** A PDF text layer, so copy and search work in PDFs — feather's
+README says "EPUB can; PDF cannot yet, because hayro hands back a page image and extracting
+positioned words from it is the next piece of work."
+
+**What I found by reading the code.**
+
+| Evidence | What it shows |
+|---|---|
+| `crates/feather-pdf/src/lib.rs` | a `TextExtractor` device that walks hayro's glyph runs, maps each through its font encoding (`Glyph::as_unicode`) and emits `TextLayer { words }` |
+| `crates/feather-core/src/text_layer.rs` | 226 lines of `find`, `find_ranges`, `find_phrase`, `word_at`, `text_between` |
+| `crates/feather-app/src/main.rs:181,219` | the search bar and the copy path both call `document.text_layer(page)` |
+| `crates/feather-cli/src/main.rs:157,196` | `feather text` prints the page text; `feather find` searches it |
+| `ROADMAP.md` | **"## v0.3 — selectable PDFs — done"** — with the mechanism, and a verified fixture |
+
+The repository contradicted itself: ROADMAP said done since v0.3, README said it could not
+be done. Nothing in the code needed changing.
+
+**What I changed.** `README.md` now describes what exists and says plainly that the paragraph
+was wrong; `ROADMAP.md` carries a note recording the drift, so a later cycle does not trust
+the README's limits either. feather `a223da9`.
+
+**What I could not do:** compile or run the test. There is no Rust toolchain in this sandbox,
+so the claim rests on the code paths above, the fixture (`tests/fixtures/minimal.pdf`) and
+the ROADMAP's record — not on a build I ran. CI runs `cargo test`, so the next push verifies
+it continuously.
+
+### The finding behind the finding
+
+Four claims checked against code, four stale: TaskMeet, app-doc-diff, GENTOOL, feather. That
+makes **REPO-SWEEP.md's gap column suspect by construction** — it quotes READMEs, and the
+README is the least current file in a repository. The sweep now opens with that warning and
+the four rows, and **P1-35** is the task to verify the 77 quoted limits against ROADMAP,
+CHANGELOG and the code before anyone builds for them.
 
 ---
 
