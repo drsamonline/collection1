@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 7 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 8 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,11 +284,11 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 7 of 40 complete · 0 in progress · 33 open**
+**Progress: 8 of 40 complete · 0 in progress · 32 open**
 
 | Phase | Done | Open |
 |---|---|---|
-| P0 — easy wins | 7 | 5 |
+| P0 — easy wins | 8 | 4 |
 | P1 — fill gaps | 0 | 14 |
 | P2 — kits & suites | 0 | 10 |
 | P3 — big bets | 0 | 4 |
@@ -306,7 +306,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [x] **P0-09** typst probe — done 2026-12-11: 164 ms, 2 pages, Hindi + Gujarati render correctly (see PROGRESS.md)
 - [x] **P0-10** typos spell gate — done 2026-12-11, forge `0528f1a` (`_typos.toml` with declared vocabulary, zero baseline)
 - [x] **P0-11** hyperfine harness — done 2026-12-11, kosh `7a77ea5` (`bench/bench.py` + README); first run reproduces the FINDINGS order of magnitude
-- [ ] **P0-12** minisign release signing
+- [x] **P0-12** minisign release signing — done 2026-12-11, app-builder `26c22f5`: `tools/sign_release.py`, 6 tests, verified end to end with minisign 2.0.1. Not Authenticode — the manifest says so
 
 ### Phase 1 — fill the gaps
 

@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**7 of 40 complete.** Last updated 2026-12-11.
+**8 of 40 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -16,6 +16,7 @@ file is the history behind it.
 | P0-07 graphicle into Samhati | 0 | done | Samhati `2c61b3e` |
 | P0-11 hyperfine harness | 0 | done | kosh `7a77ea5` |
 | P0-04 page capture in All4ONE | 0 | done | All4ONE `7c798f3` |
+| P0-12 minisign release signing | 0 | done | app-builder `26c22f5` |
 
 ---
 
@@ -241,6 +242,42 @@ has the working tool to copy.
 
 ---
 
+## 2026-12-11 — P0-12 · minisign release signing in app-builder
+
+**What changed.** `app-builder/tools/sign_release.py` (new), `tests/test_sign_release.py`
+(new, 6 tests), README gains a **Verifying a download** section, CHANGELOG entry.
+
+**The distinction this task had to get right.** app-builder's own caveats said the EXE is
+unsigned and SmartScreen may warn. That is still true — Authenticode needs a paid
+certificate. What was missing is the smaller question a user asks before running a
+stranger's binary: *did this file arrive intact, and did it come from the holder of the
+published key?* minisign answers that, and only that. The manifest carries a note saying so,
+because a signature that pretends to be Authenticode teaches a user to click through
+warnings.
+
+**Verified**
+
+| Check | Result |
+|---|---|
+| Sign + verify + manifest, real minisign 2.0.1 | both artefacts signed, verified, `SHA256SUMS` and `RELEASE-MANIFEST.json` written |
+| Independent verify by hand afterwards | `Signature and comment signature verified` |
+| New tests | 6 passed |
+| Secret handling | path logged, contents never printed — asserted in a test |
+
+**Behaviours the tests pin, in order of how much they matter**
+
+1. A signature that does not verify **stops the build** — a broken `.minisig` can never be
+   published, which is the only moment anybody can fix it.
+2. No secret key → exit 2 with the `minisign -G` instruction, not a silent unsigned release.
+3. No public key → exit 2, because it could not verify, and an unverified signature is a
+   claim with no check behind it.
+
+**A bug I made and caught:** my first README patch computed the new text and never wrote it
+— `git status` showed only the changelog modified. Caught by checking the diff instead of
+trusting the script's own printout.
+
+---
+
 ## Next up (Phase 0 remainder)
 
 | Task | Why it is next |
@@ -249,5 +286,4 @@ has the working tool to copy.
 | P0-05 webclaw as the URL→markdown path | markdown-kit and `knowledge` both already have the seam |
 | P0-06 gettext beside web-kit i18n | Extends i18n from runtime to translator handoff |
 | P0-08 four All4ONE tool ports | Each is a day; they can run in parallel |
-| P0-12 minisign | app-builder already has a signing key path |
 | P0-08 four All4ONE tool ports | Each is a day; they can run in parallel |
