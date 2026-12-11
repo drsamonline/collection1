@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**12 of 61 complete.** Last updated 2026-12-11.
+**12 of 63 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -517,6 +517,45 @@ of them now has a **stated reason** in a new "Second pass" table, and 12 gained 
 | control-panel | tasklet — "what runs, when" is a schedule |
 
 5 new tasks (P1-28…P1-32). 12 of 61 done.
+
+---
+
+## 2026-12-11 — The two deep reads I offered: TTB and UniRep
+
+### TTB — its own audit names 22 tools it gave up on
+
+TTB's README carries an audit table, and the last line is the useful one: **"Removed this
+release: 29 tools that could never produce a result — 22 needing an unbundled library (all
+PDF tools, OCR, Excel, Prettier, OpenPGP, axe-core)"**. That is not "an index of tools"; that
+is a list of features the extension lost, and four of them have a candidate in the collection:
+
+| TTB lost | What restores it |
+|---|---|
+| Prettier (formatting) | **dprint** — a Rust formatter platform with WASM plugins |
+| OpenPGP | **rpgp** (Rust OpenPGP) or **minisign** for the signing half |
+| Excel | **qsv** — `qsv excel` converts xlsx, and it is already going into All4ONE |
+| all PDF tools | **not** re-bundling: `offline-pdf-toolkit` already does 27 PDF operations in a browser. TTB should link to it |
+
+→ **P1-33.** `kitbox` and `TOOLWORKS` keep their dash: kitbox's search ranking (exact →
+prefix → word-start → substring → ordered-letters) is already deliberate and better suited to
+493 tool names than tf-idf; TOOLWORKS is the same index in a different packaging.
+
+### UniRep — search without an index
+
+UniRep says it plainly: **"no FTS5 table (so the file opens in the WASM SQLite the offline
+build uses)"**. That constraint is right — WASM SQLite has no FTS5 — and the consequence is
+that every query scans. No external source fixes it; **search-kit already builds the inverted
+index** this needs, at build time, and can be serialised next to the database.
+
+→ **P1-34.**
+
+### remedy-finder — a number that sharpens an existing task
+
+**"The Boericke extraction covers 379 of roughly 700 entries, so 46 remedies have no Boericke
+quote."** That is a concrete extraction backlog, and it is the same work as P1-29 (anymd +
+ripgrep-all over the source pages), now with a count attached instead of a guess.
+
+2 new tasks (P1-33, P1-34). 12 of 63 done.
 
 ---
 

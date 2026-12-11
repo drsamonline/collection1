@@ -45,11 +45,11 @@
 | **SmartNotes** | Notes that schedule themselves — write in plain English and the note is classified, prioritised, | — | — | — |
 | **Sorta** | Ultra-light, offline-first semantic document sorter. One binary, no service, no telemetry, no cl | path; a missing model drops a tier and continues. | [dust](https://github.com/bootandy/dust) for the size view | — |
 | **TOOLWORKS** | 969 tools from TTB and All4ONE in one searchable index. Both stay their own projects. | — | — | — |
-| **TTB** | TinyToolBox — 591 tiny utilities bundled into one lightweight, offline-first browser extension f | — | — | — |
+| **TTB** | TinyToolBox — 591 tiny utilities bundled into one lightweight, offline-first browser extension f | Its own audit **removed 29 tools**: 22 for an unbundled library (all PDF tools, OCR, Excel, Prettier, OpenPGP) | [dprint](https://github.com/dprint/dprint) restores the formatter · [rpgp](https://github.com/rpgp/rpgp) or [minisign](https://github.com/jedisct1/minisign) the signing tool · [qsv](https://github.com/dathere/qsv) the spreadsheet path · PDF tools: link to `offline-pdf-toolkit` rather than re-bundle | P1-33 |
 | **TaskMeet** | Notes in. Decisions out. A private workspace where a meeting note becomes a numbered decision, a | "Pages has to be switched on once, by hand" — the site is not live until that is done | — blocker is GitHub Pages, not a tool | P1-27 |
 | **The_Browser** | Aetheris — an experimental C++ browser engine on a Ladybird/SerenityOS-derived codebase, built t | — | [servo](https://github.com/servo/servo) as the yardstick, [boa](https://github.com/boa-dev/boa) | P2-12 |
 | **ULTIMATE-WINDOWS-OPTIMIZER** | A PowerShell and batch toolkit for documented, reversible Windows 10/11 debloat and performance  | done even though you cannot put it back. | [VoidTweaker](./VoidTweaker/), [rustregistry](https://github.com/ersinkoc/rustregistry), [itsukiManager](https://github.com/AlejandroBast/itsukiManager) | P2-07 |
-| **UniRep** | Universal index over the classical homoeopathic repertories — one search surface across several  | — | — | — |
+| **UniRep** | Universal index over the classical homoeopathic repertories — one search surface across several  | "no FTS5 table (so the file opens in the WASM SQLite the offline build uses)" — every query is a scan | No external source fits: [search-kit](https://github.com/drsamonline/search-kit) already builds the inverted index this needs, at build time | P1-34 |
 | **Veldra** | A town that builds itself. One hero who has to hold it. | — | — | — |
 | **a2z** | The CHCE browser front end. Convert, compress, minify, unpack and inspect files on your own devi | — | [monolith](https://github.com/Y2Z/monolith) for whole-page capture | P1-16 |
 | **abhilekh** | Offline, print-ready accreditation documents for Indian hospitals — NABH 6th Edition, SHCO, AYUS | 2. **Library** — templates with their real structure, working table columns and exemplar text marked so it cannot be shipped by accident. | [typst](https://github.com/typst/typst) ✓ probed (P0-09) | P2-01 |
@@ -196,7 +196,7 @@
 | **raylib-starter** | One C file on raylib: fixed timestep, scenes, CRC-checked save and an ECS — the C answer to game | cannot reuse the machinery, the machinery is wrong. | — | — |
 | **read-live-transform-app** | A companion PWA to Read. Live. Transform.: A Practical Reading of the Qur'an — read the verse, l | — | — | — |
 | **registry** | Central database for Forge: repo list, kit dependency graph, build status, audit history, quota, | — | [tokei](https://github.com/XAMPPRocky/tokei) | P0-03 |
-| **remedy-finder** | An offline homeopathic repertory workbench — 178 remedies, 634 symptoms, 30,412 graded links fro | — | — | — |
+| **remedy-finder** | An offline homeopathic repertory workbench — 178 remedies, 634 symptoms, 30,412 graded links fro | "The Boericke extraction covers 379 of roughly 700 entries, so 46 remedies have no Boericke quote" | [anymd](https://github.com/SylphxAI/anymd) + [ripgrep-all](https://github.com/phiresky/ripgrep-all) — lift text from the remaining source pages | P1-29 |
 | **remedy-relationship-explorer** | An offline single-file explorer for homeopathic remedy relationships, built from public-domain m | — | — | — |
 | **repertory-kit** | The homeopathic repertorisation core: rubric grading and grade-weighted remedy scoring. | — | — | — |
 | **repertory-reader** | A quiet reading room for seventeen classical homoeopathic repertories — 271,421 rubrics and 744, | — | [ripgrep-all](https://github.com/phiresky/ripgrep-all) | — |
@@ -305,9 +305,6 @@ A dash here is now a stated reason.
 |---|---|
 | **BLINKTRANSFER** | Optical transport; no fit |
 | **Matneo** | A products platform; no source maps to it |
-| **TOOLWORKS** | Same: an index of 969 tools |
-| **TTB** | An index of 591 tools, not a tool — the sources that help its tools help All4ONE instead |
-| **UniRep** | Cross-repertory search is search-kit's job, and its index is already the right shape |
 | **Veldra** | A game |
 | **ambient-sound-studio** | An audio app; nothing fits |
 | **app-argue** | Single-file app; kit features only |
@@ -355,7 +352,6 @@ A dash here is now a stated reason.
 | **frame-kit** | Transfer frame + rateless collector; no source touches it |
 | **gentle-pediatrics-companion** | Triage content |
 | **helioprism** | Optical transport; no fit |
-| **kitbox** | Same: 493 tools in one file |
 | **lm-kit** | Language-model plumbing; nothing fits |
 | **lockhtml** | Crypto page locking; nothing in either list improves it |
 | **lofi-studio-pro** | An audio app; nothing fits |
@@ -370,7 +366,6 @@ A dash here is now a stated reason.
 | **optical-kit** | LT fountain codes; no source touches it |
 | **planner-pro** | A planner; no source is a planner |
 | **read-live-transform-app** | A book companion; content |
-| **remedy-finder** | A repertory workbench; repertory-kit covers the scoring |
 | **remedy-relationship-explorer** | A view over existing data |
 | **repertory-kit** | Domain scoring, already built |
 | **seance** | One-time sealed notes; ditto |
