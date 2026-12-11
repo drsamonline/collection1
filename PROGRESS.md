@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**12 of 63 complete.** Last updated 2026-12-11.
+**13 of 63 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -21,6 +21,7 @@ file is the history behind it.
 | P0-05 webclaw ingest path | 0 | done | knowledge `f545731` |
 | P1-27 Pages claims corrected | 1 | done | TaskMeet `0fbe035`, app-doc-diff `f954b0a` |
 | P2-13 GENTOOL off-Windows | 2 | done | GENTOOL `844e5cc` |
+| P0-03 tokei LOC metrics | 0 | done | dashboard `e7efbd9` |
 
 ---
 
@@ -556,6 +557,47 @@ quote."** That is a concrete extraction backlog, and it is the same work as P1-2
 ripgrep-all over the source pages), now with a count attached instead of a guess.
 
 2 new tasks (P1-33, P1-34). 12 of 63 done.
+
+---
+
+## 2026-12-11 — P0-03 · Real lines per repo, from tokei
+
+**What changed.** `dashboard/tools/loc-metrics.py` (new, no dependencies),
+`dashboard/.github/workflows/loc.yml` (new, weekly), `dashboard/tools/README-loc.md`.
+
+**Why the old number was wrong.** Every language figure the estate published came from the
+GitHub languages API, which returns **bytes per language**. A repo that is 90% JSON fixtures
+reads as a JSON project; 200 dense Rust lines beside 2 MB of docs reads as a docs project.
+tokei counts files, lines, code, comments and blanks — what a reader assumes a language
+figure means.
+
+**Why it is a separate workflow.** `refresh.yml` is API-only and takes ~80 s. A slow clone
+failing inside it would leave the dashboard showing yesterday's estate with today's
+timestamp. Separate job, separate file, and a failure leaves the last good `loc.json`.
+
+**What it counts.** The repo list comes from app-builder's `drsoam.py` `META` set — the one
+exclusion list in the estate — plus a local exclusion for `collection1` (27,543 files of
+upstream source), `dumps-*` and `GAMEASSETS*`. 213 repos − 11 meta − 8 payloads = **202
+counted**. A total including those would describe vendored code, not the estate.
+
+**Verified**
+
+| Check | Result |
+|---|---|
+| 13 local clones | 172,066 code lines, 663 files, 57,733 comment, 26,285 blank |
+| Fresh shallow clones (lexora, CLDR, kosh, web-kit) | lexora 67,570 code / 150 files; CLDR 4,132 / 27 |
+| The list builder, simulated | 213 → 202 after exclusions |
+| Failed repos | recorded in `loc.json`, never silently dropped |
+
+**Two defects the first run exposed, both fixed**
+
+1. tokei 12.x emits **no `files` and no `lines` field** — files is `len(reports)`, lines is
+   code+comments+blanks. The first table said "0 files" for every repo, which is exactly the
+   kind of quiet zero this tool exists to remove.
+2. `tokei --version` prints a compile-features tail that was being stored as the tool version.
+
+**Still open from P0-03:** the UI card. `loc.json` is published and weekly; the page does not
+read it yet, and I would rather wire that against the real file than guess at `index.html`.
 
 ---
 
