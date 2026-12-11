@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 10 of 48 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 10 of 56 tasks complete.** The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,13 +284,13 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 10 of 48 complete · 0 in progress · 38 open**
+**Progress: 10 of 56 complete · 0 in progress · 46 open**
 
 | Phase | Done | Open |
 |---|---|---|
 | P0 — easy wins | 10 | 2 |
-| P1 — fill gaps | 0 | 20 |
-| P2 — kits & suites | 0 | 12 |
+| P1 — fill gaps | 0 | 27 |
+| P2 — kits & suites | 0 | 13 |
 | P3 — big bets | 0 | 4 |
 
 ### Phase 0 — easy wins
@@ -330,6 +330,13 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P1-18** stringzilla for lexora boilerplate matching
 - [ ] **P1-19** pure-Rust codec ports for ziptastic; crabz as the benchmark reference
 - [ ] **P1-20** parallel pipeline scheduler for heavenzip profiles
+- [ ] **P1-21** feather: PDF text layer for copy and search
+- [ ] **P1-22** ai-bridge: context reduction via graphicle + webclaw
+- [ ] **P1-23** NEO: golden diagnostics + parser round-trips
+- [ ] **P1-24** base-bench: hyperfine as the measurement engine
+- [ ] **P1-25** profile-kit: real LOC per language via tokei
+- [ ] **P1-26** NIDHI / corpus-extendum / app-memory: document ingest and search
+- [ ] **P1-27** unblock Pages for TaskMeet and app-doc-diff
 
 ### Phase 2 — new kits and suites
 
@@ -345,6 +352,7 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P2-10** microsoft/mxc evaluated for Samhati's Windows `exec` sandbox
 - [ ] **P2-11** print path: volumen markdown → typst → PDF
 - [ ] **P2-12** JS/legacy decision: boa vs andromeda for nodus; Ruffle for sorex
+- [ ] **P2-13** GENTOOL starts off-Windows and explains what it would do
 
 ### Phase 3 — big bets
 

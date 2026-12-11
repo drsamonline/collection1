@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**10 of 48 complete.** Last updated 2026-12-11.
+**10 of 56 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -396,6 +396,41 @@ solving it.
 
 **Not yet re-audited:** HMS, tessera, the homeopathy apps and the Forge apps were still mapped
 from READMEs only.
+
+---
+
+## 2026-12-11 — Full sweep: all 213 repositories, not just the families I picked
+
+**What was wrong.** Twice now the plan was built by picking families. Part 2 was
+application-shaped; Part 8 fixed three families after you named them. Neither was a sweep.
+This is: every one of the 213 repos, read from its own README, with its own stated limit
+quoted in the row.
+
+**Result: `REPO-SWEEP.md`** — 213 rows. 71 repos have a source that helps; 142 do not, and
+the no-fit families are named once so the silence is deliberate rather than lazy.
+
+**The five findings that came out of doing it properly**
+
+| Repo | What its own README admits | What closes it |
+|---|---|---|
+| **feather** | "EPUB can [copy]; PDF cannot yet, because hayro hands back a page image" — no text layer, so no copy *and no search* | ripgrep-all + anymd (P1-21) |
+| **ai-bridge** | Context must fit a web chat's window; rotation is manual | graphicle (a graph instead of the files) + webclaw (markdown instead of page text) (P1-22) |
+| **NEO** | "No GC, file I/O, threading, async helpers"; WASM struct fields cannot hold floats | insta + proptest for golden diagnostics and parser round-trips; ruff's annotate-snippets as the diagnostic renderer (P1-23) |
+| **base-bench** | A benchmarking app whose numbers are its product, with no harness named | hyperfine as the engine (P1-24) |
+| **profile-kit** | Languages panel uses the API's byte counts, not LOC | tokei (P1-25) |
+
+**Three blockers that need no source at all** — they are stuck on a setting, not on code:
+TaskMeet ("Pages has to be switched on once, by hand"), app-doc-diff ("the build credential
+cannot create a GitHub Pages site"), GENTOOL ("CLI cannot start on any non-Windows
+platform"). Each has a named fix in REPO-SWEEP.md (P1-27, P2-13).
+
+**Naming note:** there is no repo called `nova`. NEO's README calls the language **NOVA**, so
+I read "nova" as NEO. A separate repo by that name is not in the 213.
+
+**What is still not done, stated plainly:** 77 of 213 READMEs contain a limit I could quote
+in their own words; for the other 136 the extraction found nothing, which means either the
+repo states no limit or the README states it in a shape my parser missed. A human read of
+those 136 is the honest next step, and I have not done it.
 
 ---
 
