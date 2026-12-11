@@ -380,7 +380,7 @@ state; this table is the record of where each came from.
 - [ ] **P1-11** qsv as the CSV engine for All4ONE and HMS import
 - [ ] **P1-12** document search (PDF/DOCX/EPUB) for feather, knowledge, HMS
 - [ ] **P1-13** any-file → markdown ingest for markdown-kit and knowledge
-- [ ] **P1-14** roll the ruff ratchet out from forge to every Python repo
+- [x] **P1-14** ruff ratchet across the fleet — done 2026-12-11: 11 repos (HMS 1185, pico 462, GENTOOL 367, audit 248, app-builder 163, kosh 119, lexora 85, All4ONE 55, registry 32, knowledge 11, profile-kit 9 = **2,735 findings**) each got `ruff.toml`, a committed `.ruff-baseline` and a self-testing `python-lint.yml`; 11/11 baselines match their config, 11/11 workflows parse
 - [ ] **P1-15** volumen dump vs webclaw on 20 real pages, adopt the better extractor
 - [ ] **P1-16** save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z
 - [ ] **P1-17** lexora — **narrowed**: invariant tests and 9 golden vectors already exist; the gap is *generative* property testing (Hypothesis strategies with shrinking) and hyperfine parity in the baselines
@@ -390,7 +390,7 @@ state; this table is the record of where each came from.
 - [x] **P1-21** feather PDF text layer — done 2026-12-11, feather `a223da9`: **already implemented** since v0.3 (`feather-pdf` builds a `TextLayer` from hayro glyph runs; app search, copy and CLI `text`/`find` all use it). The README said otherwise; corrected, and ROADMAP now carries a note about the drift
 - [x] **P1-22** ai-bridge context — done 2026-12-11, ai-bridge `1f15a6d`: the gap was **not** graphicle (a daemon in an offline extension). It was two token counters — the bundle budget used `chars/4`, the UI and benchmark used `max(chars/4, words×1.35)`. Collapsed into one, 3 regression checks, all suites green
 - [x] **P1-23** NEO diagnostics — done 2026-12-11, NEO `05ed72e`: goldens, `//~` annotations, a four-way code check and five integrity checkers **already existed and all pass**. Closed the one hole: every emitted code must have a golden fixture. Property tests (proptest/quickcheck) remain absent — the real remaining gap
-- [ ] **P1-24** base-bench: hyperfine as the measurement engine
+- [x] **P1-24** ~~base-bench measurement engine~~ — **cancelled 2026-12-11: false premise.** base-bench is a number-**base** converter, not a benchmarking app; nothing to time. The name-based error found a real defect instead: the i18n extractor skipped `docs/play/` (web-kit `2aed868`), base-bench 0 → 27 keys
 - [x] **P1-25** profile-kit languages from real LOC — done 2026-12-11, profile-kit `fe46d44`: `tools/loc-card.py` renders the panel from loc.json, no token, deterministic. Replaces the metrics plugin that reported bytes and failed silently
 - [ ] **P1-26** NIDHI / corpus-extendum / app-memory: document ingest and search
 - [x] **P1-27** Pages for TaskMeet and app-doc-diff — done 2026-12-11: **neither was blocked**; both report `status: built` and both READMEs were stale (TaskMeet `0fbe035`, app-doc-diff `f954b0a`)
