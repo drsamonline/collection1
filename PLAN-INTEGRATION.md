@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 4 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 6 of 40 tasks complete.** The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -284,11 +284,11 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 4 of 40 complete · 0 in progress · 36 open**
+**Progress: 6 of 40 complete · 0 in progress · 34 open**
 
 | Phase | Done | Open |
 |---|---|---|
-| P0 — easy wins | 4 | 8 |
+| P0 — easy wins | 6 | 6 |
 | P1 — fill gaps | 0 | 14 |
 | P2 — kits & suites | 0 | 10 |
 | P3 — big bets | 0 | 4 |
@@ -301,11 +301,11 @@ Rule for the whole plan: **nothing in Phase 0 creates a repo, a kit, or an archi
 - [ ] **P0-04** monolith vendored into All4ONE; page capture in `a2z`
 - [ ] **P0-05** webclaw CLI as URL→markdown path in markdown-kit and `knowledge`
 - [ ] **P0-06** gettext flow + coverage report beside web-kit i18n
-- [ ] **P0-07** graphicle MCP wired into Samhati for repo map and impact
+- [x] **P0-07** graphicle into Samhati — done 2026-12-11, Samhati `2c61b3e`: `code_graph` tool (read tier, 5 tests, 438 suite green). Wired as a tool, not an MCP client — Samhati exposes MCP, it does not consume it yet
 - [ ] **P0-08** four All4ONE tools ported: find, size tree, replace, ports
 - [x] **P0-09** typst probe — done 2026-12-11: 164 ms, 2 pages, Hindi + Gujarati render correctly (see PROGRESS.md)
 - [x] **P0-10** typos spell gate — done 2026-12-11, forge `0528f1a` (`_typos.toml` with declared vocabulary, zero baseline)
-- [ ] **P0-11** hyperfine as the benchmark harness for CHCE claims
+- [x] **P0-11** hyperfine harness — done 2026-12-11, kosh `7a77ea5` (`bench/bench.py` + README); first run reproduces the FINDINGS order of magnitude
 - [ ] **P0-12** minisign release signing
 
 ### Phase 1 — fill the gaps

@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**4 of 40 complete.** Last updated 2026-12-11.
+**6 of 40 complete.** Last updated 2026-12-11.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -13,6 +13,8 @@ file is the history behind it.
 | P0-02 ruff lint ratchet | 0 | done | forge `fc70fef` |
 | P0-09 typst probe | 0 | done | evidence below |
 | P0-10 typos spell gate | 0 | done | forge `0528f1a` |
+| P0-07 graphicle into Samhati | 0 | done | Samhati `2c61b3e` |
+| P0-11 hyperfine harness | 0 | done | kosh `7a77ea5` |
 
 ---
 
@@ -139,6 +141,69 @@ which this estate writes constantly.
 
 ---
 
+## 2026-12-11 — P0-07 · graphicle into Samhati
+
+**What changed.** `samhati/tools.py` (new tool `code_graph`), `tests/test_code_graph.py`
+(new, 5 tests), `README.md` (limits section + tier table), `CHANGELOG.md` (Unreleased).
+
+**The design question, and why it was not "wire up the MCP server".** Samhati *is* an MCP
+server — it exposes its tools to hosts. It does not consume external MCP servers. Building
+an MCP client to reach graphicle would have been a new transport, a new lifecycle, and a new
+failure mode, to reach a binary that already has a JSON CLI. So `code_graph` calls the CLI.
+
+**Two decisions worth keeping**
+
+| Decision | Reason |
+|---|---|
+| Tier is `read` | The binary is asked questions and answers are printed. It is never handed a write path, so there is nothing for the gate to escalate |
+| A missing binary is a sentence, not an empty string | An empty result reads to a model as "no callers", and a model that believes a function has no callers will change its signature anyway |
+
+**Verified**
+
+| Check | Result |
+|---|---|
+| `tests/test_code_graph.py` | 5 passed — tier/enum, missing binary, bad mode, pass-through with `--json`, empty stdout |
+| Full suite | **438 passed, 1 skipped** in 44 s (was 433) |
+| README test count updated | 433 → 438 |
+
+**Not verified:** the happy path against a real graphicle install. There is no graphicle
+binary for this container (its install path is Homebrew), so the pass-through is covered by
+a mock with the exact argv asserted, not by a live graph. The first real run happens on a
+machine that has it.
+
+---
+
+## 2026-12-11 — P0-11 · hyperfine harness in kosh
+
+**What changed.** `kosh/bench/bench.py` (new), `kosh/bench/README.md` (new).
+
+**The gap it closes.** `tools/check-claims.py` proves a quoted number *exists* in
+`docs/FINDINGS.md`. Nothing proved it was still true — the throughput table had been
+measured once, by hand.
+
+**First measured run** — 197,094 bytes of kosh's own Python sources, 5 runs after 1 warmup:
+
+| codec | MB/s | packed | ratio |
+|---|---|---|---|
+| kosh native zstd | 0.87 | 49,869 B | 3.95x |
+| kosh native lzma | 0.67 | 46,206 B | 4.27x |
+| gzip -9 | 9.28 | 52,709 B | 3.74x |
+| zstd -19 | 3.43 | 46,485 B | 4.24x |
+| zip -9 | 9.16 | 52,858 B | 3.73x |
+
+This reproduces the published order of magnitude (kosh zstd 19 near 1 MB/s, gzip an order
+faster), which is the harness's job: check the table, not replace it.
+
+**Two bugs the harness caught in itself, both worth recording.** `-q true` was passed to a
+typer boolean flag, so "true" became a positional path and every kosh run failed with
+`no such file or directory: true`. And a directory corpus made gzip/xz/zstd fail silently —
+the harness now refuses a directory rather than measuring tar by accident.
+
+**Rule kept:** the harness never edits `FINDINGS.md`. A harness that writes into the
+authority document can change a published claim with nobody seeing the diff.
+
+---
+
 ## Next up (Phase 0 remainder)
 
 | Task | Why it is next |
@@ -147,7 +212,6 @@ which this estate writes constantly.
 | P0-04 monolith in All4ONE | Vendored binary + one tool entry, no architecture |
 | P0-05 webclaw as the URL→markdown path | markdown-kit and `knowledge` both already have the seam |
 | P0-06 gettext beside web-kit i18n | Extends i18n from runtime to translator handoff |
-| P0-07 graphicle into Samhati | Highest value in the whole plan, but needs a Samhati session |
 | P0-08 four All4ONE tool ports | Each is a day; they can run in parallel |
-| P0-11 hyperfine | Re-measures the CHCE claims that already exist |
 | P0-12 minisign | app-builder already has a signing key path |
+| P0-08 four All4ONE tool ports | Each is a day; they can run in parallel |
