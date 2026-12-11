@@ -26,6 +26,7 @@ file is the history behind it.
 | P1-21 feather PDF text layer | 1 | done | feather `a223da9` |
 | P1-22 ai-bridge token counter | 1 | done | ai-bridge `1f15a6d` |
 | P1-23 NEO golden-case coverage | 1 | done | NEO `05ed72e` |
+| P1-18 lexora generative tests | 1 | done | lexora `66e41bb` |
 
 ---
 
@@ -832,6 +833,42 @@ web-kit's own extraction unchanged at 8 keys and its coverage gate still passes;
 
 **Lesson recorded in the plan:** do not infer a repo's purpose from its name. `base-bench`,
 `kitbox` and `feather` all had me guessing wrong before I read them.
+
+---
+
+## 2026-12-11 — P1-18 · Hypothesis found two real BOM defects in lexora
+
+**What shipped.** `tests/test_canonicalize_properties.py` — six properties taken from the
+contract's own words (idempotence REQ-CAN-001, output shape REQ-CAN-002, totality, printable
+ASCII fixed point REQ-CAN-003, script safety REQ-CAN-005, no material growth), generating
+Devanagari and Gujarati combining marks, ZWJ/ZWNJ, CR/LF mixtures, BOMs and NULs. Plus
+`hypothesis` in the dev extra, and the fixes below.
+
+**Two real defects, both shrunk to two or three characters**
+
+| Counter-example | What happened | Why the hand-written suite missed it |
+|---|---|---|
+| `\xad\ufeff` | `_strip_bom` ran at decode, where the BOM was not leading; CAN-R05 then deleted the soft hyphen and the BOM became the output's first character. Violated REQ-CAN-002 ("no BOM") **and** idempotence — the second pass stripped it, so canonicalising twice gave two answers | the invariant suite tests BOMs at the start, and soft hyphens separately, never the composition |
+| `\xad\ufeff\ufeff` | even after the first fix, `_strip_bom` removed only **one** BOM, leaving one at the start | nobody writes two BOMs by hand; concatenating two files produces them |
+
+**Fixes:** the leading BOM is stripped again *after* the removal rules, in both the buffered and
+streaming paths (the streaming one had the same ordering bug and must stay byte-identical), and
+`_strip_bom` now removes the whole run of leading U+FEFF.
+
+**Verified:** both counter-examples now canonicalise to `b""` and are idempotent; the property
+suite is **10/10 clean** with a fresh Hypothesis database each run (it was 4/10 failing before
+the second fix); **171 tests** pass across `test_canonicalize`, the invariants, the golden
+vectors, stream parity and the new properties.
+
+**stringzilla: declined, with the reason recorded.** There is no boilerplate or template
+matching path in lexora to accelerate — dedup is SHA-256 content addressing, and CAN-R08/R09
+dedup is P3 scope. Adding a dependency to a project with a 4 GiB budget, on a path that does not
+exist yet, would be a guess dressed as an optimisation. When CAN-R08 lands, the measurement
+that would justify it is a before/after on a real corpus, not a library swap.
+
+**A process note.** The first property run passed 6/6 and I nearly took that as done. Mutating
+the canonicaliser three ways showed the properties bite — and then the flakiness appeared, which
+is what led to the real bugs. A property suite that has only ever passed has not been tested.
 
 ---
 

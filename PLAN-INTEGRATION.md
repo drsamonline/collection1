@@ -4,7 +4,7 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 19 of 65 tasks complete** (18 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Progress: 20 of 65 tasks complete** (19 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
 
 ---
 
@@ -101,6 +101,22 @@ a checkbox, every completed item cites its commit, and the phase counts above su
 | 56 | [zoxide](https://github.com/ajeetdsouza/zoxide) | Smarter `cd` with frecency (2.8k) | Borrow: frecency ranking → CLDR jump-to, All4ONE |
 
 ---
+
+## Naming rules for anything new — owner's instruction, 2026-12-11
+
+These apply to every new kit and every new app this plan produces. They are constraints, not
+preferences, and they go in before the first name is chosen.
+
+| Kind | Rule | Why it is stated this way |
+|---|---|---|
+| **Apps** (and new repos, suites, tools) | **One word. Rare. No prefix.** | A prefix groups by owner; these are meant to be found and used on their own merit. Rare words stay unique in search and do not collide with an existing tool |
+| **Kits** | **Prefixed** — `something-kit`, as the existing 32 do | A kit is a shared layer, and the suffix says so at a glance in an import, a dependency list and a directory listing |
+
+So `app-*` and `all4one`-style compound names are the old convention and are not to be extended.
+When P2-01, P2-02, P2-03 and P2-04 land, they are kits and keep the suffix (`print-kit`,
+`i18n-kit`, `diagram-kit`, `sandbox-kit`); P2-05, P2-06 and P2-07 are apps and need a single
+rare word with no prefix. Candidates are proposed at that point, not now, and never named after
+the source they came from.
 
 ## Part 2 — The five decision tables
 
@@ -323,15 +339,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 19 of 65 closed · 0 in progress · 46 open**
+**Progress: 20 of 65 closed · 0 in progress · 45 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 11 | 2 | 13 |
-| P1 — fill gaps | 7 | 28 | 35 |
+| P1 — fill gaps | 8 | 27 | 35 |
 | P2 — kits & suites | 1 | 12 | 13 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **19** | **46** | **65** |
+| **all** | **20** | **45** | **65** |
 
 ### Phase 0 — easy wins
 
@@ -368,7 +384,7 @@ state; this table is the record of where each came from.
 - [ ] **P1-15** volumen dump vs webclaw on 20 real pages, adopt the better extractor
 - [ ] **P1-16** save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z
 - [ ] **P1-17** lexora — **narrowed**: invariant tests and 9 golden vectors already exist; the gap is *generative* property testing (Hypothesis strategies with shrinking) and hyperfine parity in the baselines
-- [ ] **P1-18** stringzilla for lexora boilerplate matching
+- [x] **P1-18** lexora generative tests — done 2026-12-11, lexora `66e41bb`: Hypothesis property tests found **two real BOM defects** (a BOM exposed by soft-hyphen removal; a run of two BOMs) in both the buffered and streaming canonicalisers; fixed, 10/10 clean runs, 171 tests pass. **stringzilla declined with reason:** no boilerplate/template path exists to accelerate — dedup is SHA-256 and CAN-R08/R09 is P3 scope
 - [ ] **P1-19** pure-Rust codec ports for ziptastic; crabz as the benchmark reference
 - [ ] **P1-20** parallel pipeline scheduler for heavenzip profiles
 - [x] **P1-21** feather PDF text layer — done 2026-12-11, feather `a223da9`: **already implemented** since v0.3 (`feather-pdf` builds a `TextLayer` from hayro glyph runs; app search, copy and CLI `text`/`find` all use it). The README said otherwise; corrected, and ROADMAP now carries a note about the drift
