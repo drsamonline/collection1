@@ -27,6 +27,7 @@ file is the history behind it.
 | P1-22 ai-bridge token counter | 1 | done | ai-bridge `1f15a6d` |
 | P1-23 NEO golden-case coverage | 1 | done | NEO `05ed72e` |
 | P1-18 lexora generative tests | 1 | done | lexora `66e41bb` |
+| P1-14 ruff fleet-wide | 1 | done | 11 repos, `f7225c7`…`fbe24a5` |
 
 ---
 
@@ -869,6 +870,49 @@ that would justify it is a before/after on a real corpus, not a library swap.
 **A process note.** The first property run passed 6/6 and I nearly took that as done. Mutating
 the canonicaliser three ways showed the properties bite — and then the flakiness appeared, which
 is what led to the real bugs. A property suite that has only ever passed has not been tested.
+
+---
+
+## 2026-12-11 — P1-14 · The fleet's Python had never been linted: 2,735 findings
+
+**Measured first, then gated.** `ruff check` with the defect-finding rule set (E4/E7/E9 import
+and runtime errors, F pyflakes, I import order, UP dead syntax, B bugbear) across every Python
+repo I had cloned:
+
+| Repo | Python files | Findings |
+|---|---:|---:|
+| HMS | 627 | 1,185 |
+| pico | 38 | 462 |
+| GENTOOL | 45 | 367 |
+| audit | 21 | 248 |
+| app-builder | 22 | 163 |
+| kosh | 28 | 119 |
+| lexora | 95 | 85 |
+| All4ONE | 54 | 55 |
+| registry | 4 | 32 |
+| knowledge | 4 | 11 |
+| profile-kit | 2 | 9 |
+| **total** | **940** | **2,735** |
+
+**What went into all 11 repos:** `ruff.toml` (with the reasoning, and why formatting is *not*
+enforced — a 50-file reformat buried in a lint commit is unreviewable), a committed
+`.ruff-baseline` holding that repo's count, and `.github/workflows/python-lint.yml` that
+self-tests before it measures.
+
+**Verified per repo, not assumed:** every baseline equals what its own config actually reports
+(11/11 match), and every workflow parses as YAML (11/11 ok). Two pushes were rejected as
+non-fast-forward — All4ONE and audit had moved under me, including an automated
+`fix(coercion): a typo in a number box is a message, not a traceback` — so those were rebased
+and re-pushed rather than forced.
+
+**Two generator bugs, caught by verifying instead of trusting the script:** the first run wrote
+the literal `__COUNT__` into every `.ruff-baseline`, and the shell-brace escaping produced
+invalid YAML at line 24. Both were found by the verification pass, not by the script reporting
+success.
+
+**What this does not do:** fix any of the 2,735. That is deliberate — the ratchet exists so the
+count can only fall. `HMS` at 1,185 is the first real target, and `pico` at 462 across 38 files
+is the worst density.
 
 ---
 
