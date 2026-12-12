@@ -12,13 +12,13 @@ cannot do.
 
 | | |
 |---|---|
-| Tasks closed | **28 of 65** (27 shipped + 1 cancelled) |
-| Open | 37 |
-| Repos with shipped work | 21 |
+| Tasks closed | **32 of 65** (31 shipped + 1 cancelled) |
+| Open | 33 |
+| Repos with shipped work | 24 |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
 
-Phase split: P0 12/13 · P1 15/35 · P2 1/13 · P3 0/4.
+Phase split: **P0 13/13 · P1 18/35 · P2 1/13 · P3 0/4** — Phase 0 is closed.
 
 ---
 
@@ -51,6 +51,11 @@ Phase split: P0 12/13 · P1 15/35 · P2 1/13 · P3 0/4.
 | **markdown-kit** | `Md.fromHtml` — the way into markdown | `b4a38a0` |
 | **knowledge** | `scripts/ingest_file.py` — local files into notes with provenance | `7aec73e` |
 | **NIDHI** | `src/ingest.js` + "Read a document" panel, 45 checks, claims rows | `d702ffe` |
+| **All4ONE** | qsv as an optional CSV engine (5.58 s/1,269 MB → 1.62 s/30 MB) | `946c869` |
+| **All4ONE** | Listening Ports — the fourth of P0-08's four | `7755927` |
+| **forge** | `tools/scheduler.py` — chained typed steps, retries, parallel | `237a685` |
+| **lan-kit** | `sendFile` — a file to the room, bounded, PIN-gated | `9cb003d` |
+| **print-kit** | built + 32 assertions, **not pushed: this token cannot create repos** | local bundle |
 
 ---
 
@@ -62,6 +67,7 @@ Phase split: P0 12/13 · P1 15/35 · P2 1/13 · P3 0/4.
 | **P1-17** | Closed as delivered by P1-18 | — |
 | **P1-24** | Cancelled: base-bench is a base converter, not a benchmarking app | — |
 | **P1-26** | Closed: search already existed in all three; ingest delivered in NIDHI. corpus-extendum and app-memory need no reader of your files | — |
+| **P2-01 print-kit** | **Built, tested, blocked on publishing.** `gh repo create` and `POST /user/repos` both return 403 "Resource not accessible by integration" — the token writes to repos it is installed on and cannot create one. Bundle delivered; publish with `gh repo create drsamonline/print-kit --public --source=. --remote=origin --push`, then adopt in abhilekh/HMS/book-kit (one call each) | — |
 
 Nothing else is in flight. Every other open task is untouched.
 
@@ -115,23 +121,30 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 | **A rename is a bug.** Twice this session the defect was a symbol renamed into a collision: TTB's `formatCode` wired where the old regex sat, and NIDHI's `fromHtml` wrapper renamed onto the function it wrapped, which recursed until V8 ran out of memory. Read the diff for name collisions before reading the logic | P1-26 |
 | **A leading-wildcard `LIKE` is not a search.** UniRep returned **0 rows** for every two-word query and nobody had noticed, because the single-word case looked fine | P1-34 |
 | **Measure the cost of the fix, not only the win.** The first UniRep index was +18.5 MB; `WITHOUT ROWID` and dropping an unused index made it +5.4 MB | P1-34 |
+| **This token cannot create a repository.** `createRepository` is refused (403) on both the GraphQL and REST paths, so a new repo must be created by the owner — plan for it before building one | P2-01 |
+| **Check the tool's own flags before believing the plan.** qsv sorts lexically and writes LF; a swap that ignores that answers a different question | P1-11 |
+| **A row that says "port four tools" may mean "port one".** Three of P0-08's four existed under other names; the grep that said otherwise was matching *report* | P0-08 |
 
 ---
 
-## 6. The next ten, in order — **start at P1-11**
+## 6. The next ten, in order — **start at P2-01's publish, then P2-02**
 
 | # | ID | Task | Needs |
 |---|---|---|---|
-| 1 | P1-11 | qsv as the CSV engine for All4ONE and HMS | Python |
-| 2 | P1-09 | Forge scheduler: chained steps (pico already has daily jobs) | Python |
-| 3 | P1-31 | lan-kit family: miniserve "send a file to the room" | JS |
-| 4 | P0-08 | four All4ONE ports: find, size tree, replace, ports | Python |
-| 5 | P2-01 | **print-kit** (typst engine) — first new kit | new repo |
-| 6 | P2-02 | **i18n-kit** — second new kit | new repo |
-| 7 | P1-12 | document search (PDF/DOCX/EPUB) for feather, knowledge, HMS — **half done**: `ingest_file.py` reads .docx, so the search half is what is left | Python |
-| 8 | P1-15 | volumen dump vs webclaw on 20 real pages | C compiler (absent) |
-| 9 | P1-08 | side-by-side diff view for code-kit consumers | JS |
-| 10 | P1-10 | markdown-kit diagram blocks via lini — markdown-kit now has the parser, so the block renderer is the work | JS |
+| 1 | P2-01 | **print-kit** — built and tested; **publish it** (owner must create the repo, 403 here), then adopt in abhilekh/HMS/book-kit | owner creates repo |
+| 2 | P2-02 | **i18n-kit** — second new kit (same publishing block) | owner creates repo |
+| 3 | P1-12 | document search (PDF/DOCX/EPUB) for feather, knowledge, HMS — `ingest_file.py` covers the .docx half | Python |
+| 4 | P1-08 | side-by-side diff view for code-kit consumers | JS |
+| 5 | P1-10 | markdown-kit diagram blocks via lini | JS |
+| 6 | P1-07 | HMS polars reporting + flowgger audit sink | Python |
+| 7 | P1-01 | isolated `exec` tier spec for Samhati | — |
+| 8 | P1-02 | ACP editor bridge for Samhati | — |
+| 9 | P2-03 | diagram-kit | new repo (same block) |
+| 10 | P2-04 | sandbox-kit | new repo (same block) |
+
+Done and off the list: P1-33 (`71ff025`), P1-34 (`7833155`), P1-13 (`b4a38a0`/`7aec73e`),
+P1-26 (`d702ffe`), P1-11 (`946c869`), P0-08 (`7755927`), P1-09 (`237a685`),
+P1-31 (`9cb003d`). **Phase 0 is closed.**
 
 Done and off the list: P1-33 (`71ff025`), P1-34 (`7833155`), P1-13 (`b4a38a0`/`7aec73e`),
 P1-26 (`d702ffe`).

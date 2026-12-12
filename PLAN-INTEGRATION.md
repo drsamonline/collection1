@@ -341,15 +341,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 28 of 65 closed · 0 in progress · 37 open**
+**Progress: 32 of 65 closed · 0 in progress · 33 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
-| P0 — easy wins | 12 | 1 | 13 |
-| P1 — fill gaps | 15 | 20 | 35 |
+| P0 — easy wins | 13 | 0 | 13 |
+| P1 — fill gaps | 18 | 17 | 35 |
 | P2 — kits & suites | 1 | 12 | 13 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **28** | **37** | **65** |
+| **all** | **32** | **33** | **65** |
 
 ### Phase 0 — easy wins
 
@@ -360,7 +360,7 @@ state; this table is the record of where each came from.
 - [x] **P0-05** webclaw as the ingest path — done 2026-12-11, `knowledge` `f545731`: `scripts/ingest_url.py` → `notes/` with provenance, index extended, 7 tests. markdown-kit ingest still open
 - [x] **P0-06** gettext flow beside web-kit i18n — done 2026-12-11, web-kit `7a74ca2`: `tools/i18n.mjs` (extract/merge/check), 8 tests, CI gate. Kit's own hi/gu seeded, not lost
 - [x] **P0-07** graphicle into Samhati — done 2026-12-11, Samhati `2c61b3e`: `code_graph` tool (read tier, 5 tests, 438 suite green). Wired as a tool, not an MCP client — Samhati exposes MCP, it does not consume it yet
-- [ ] **P0-08** four All4ONE tools ported: find, size tree, replace, ports
+- [x] **P0-08** four All4ONE tools ported — done 2026-12-12, All4ONE `7755927`: **three of the four were already there** under other names (find → `file-search` "Find Files", size tree → `folder-size-tree`, replace → `find-replace-text`/`batch-replace`/`docx-find-replace`); only **ports** was missing, and a "port" grep had matched only *report* tools. Added **Listening Ports** (411 tools): psutil, else `/proc/net/tcp` + a socket-inode walk, else `netstat -ano`/`lsof`, with the owning process and the source named. Its 6 tests open a real TCP listener and UDP socket; they caught two defects — `report_table` takes column names, not (key,label) pairs, so every cell rendered blank, and the `/proc` branch used an `IS_WINDOWS` this module does not define
 - [x] **P0-13** licence scan — done 2026-12-11, `audit` `15fa5e4`: `tools/licence-scan.py` + `docs/LICENCE-FLEET.md`. 214 repos read twice (GitHub detection vs README claim). PolyForm is invisible to licensee (146 repos look unlicensed); defects: GAMEASSETS/GAMEASSETS2 claim with no file, Matneo/nodus claim MIT undetected, volumen GPL-2.0 undetected, 11 with no file. Endpoint proven non-deterministic: 8/214 flip between runs
 - [x] **P0-09** typst probe — done 2026-12-11: 164 ms for 2 pages, Hindi and Gujarati render correctly with no tofu (evidence in PROGRESS.md; no repo changed)
 - [x] **P0-10** typos spell gate — done 2026-12-11, forge `0528f1a` (`_typos.toml` with declared vocabulary, zero baseline)
@@ -377,9 +377,9 @@ state; this table is the record of where each came from.
 - [ ] **P1-06** `sift` / `scout` sharpened against fd, ripgrep, dust
 - [ ] **P1-07** HMS polars reporting + flowgger audit sink
 - [ ] **P1-08** side-by-side diff view for code-kit consumers
-- [ ] **P1-09** Forge scheduler (cron, typed steps, retries, parallel)
+- [x] **P1-09** Forge scheduler — done 2026-12-12, forge `237a685`: `tools/scheduler.py`, a JSON job of **typed steps** (cmd/python/echo) validated before anything runs (cycle, duplicate id, unknown dependency, unknown type, negative retry, or a `cmd` given a string instead of an argv list → exit 2, nothing executed). Dependency waves, independent steps in parallel bounded by `--jobs`, retries with exponential backoff, timeouts that kill the process group, `on_error continue`, dependents skipped with the reason, and a JSON run log written even when the run fails. 19 tests (parallelism measured, retries counted, timeout bitten). `templates/jobs/nightly.json` runs end to end: one step failed and the run continued, which is the semantics under test
 - [ ] **P1-10** markdown-kit diagram blocks via lini
-- [ ] **P1-11** qsv as the CSV engine for All4ONE and HMS import
+- [x] **P1-11** qsv as the CSV engine for All4ONE and HMS import — done 2026-12-12, All4ONE `946c869`: **HMS has no CSV import at all** (its only CSV use is audit-log export), so the work was All4ONE's. "Filter & Sort CSV" read the whole file into a list of dicts: on a 76 MB, 2,000,000-row file that was **5.58 s and 1,269 MB RSS**; through qsv (search → sort → select → slice) the same request is **1.62 s and 30 MB**, byte-identical. qsv is optional and every failure falls back with a logged reason; two semantic differences had to be fixed to reach parity — qsv sorts lexically (`60` before `460`) so a sampled numeric column gets `--numeric`, and qsv writes LF where the `csv` module writes CRLF. 11 parity tests compare the two engines' files byte for byte
 - [ ] **P1-12** document search (PDF/DOCX/EPUB) for feather, knowledge, HMS
 - [x] **P1-13** any-file → markdown ingest for markdown-kit and knowledge — done 2026-12-12, markdown-kit `b4a38a0`, knowledge `7aec73e`: `Md.fromHtml` (headings, lists, tables, links, fences, entities; script/style/nav/forms dropped; unsafe href stays text) with 31 new assertions (123 total) and a round-trip that is stable when run twice; `scripts/ingest_file.py` converts .md/.txt/.html/.docx/.csv/.tsv/.json with the same front matter `ingest_url.py` writes (sha256 of the source file), 9 new tests, suite 16 green, ruff back to the committed baseline of 11 rather than raised
 - [x] **P1-14** ruff ratchet across the fleet — done 2026-12-11: 11 repos (HMS 1185, pico 462, GENTOOL 367, audit 248, app-builder 163, kosh 119, lexora 85, All4ONE 55, registry 32, knowledge 11, profile-kit 9 = **2,735 findings**) each got `ruff.toml`, a committed `.ruff-baseline` and a self-testing `python-lint.yml`; 11/11 baselines match their config, 11/11 workflows parse
@@ -399,7 +399,7 @@ state; this table is the record of where each came from.
 - [ ] **P1-28** CLDR palette: frecency, ignore-aware `/find`, `/grep`, `/ls` rendering, calculator functions, a measured summon→paint budget, `/web` capture, `/ps`
 - [ ] **P1-29** classical-text readers: search and lift text out of the source books (MATERIA-MEDICA-BUILDER, app-organon-reader, app-thermals, open-materia-medica)
 - [x] **P1-30** faztest timing — done 2026-12-11, faztest `3671d2c`: `scripts/bench-timing.py` measures time through hyperfine (warmup, N runs, mean, sd, sd/mean) because the existing table was one run per cell. Measured: faztest -q5 0.27 s / 29.4 MB/s / 19.49%, gzip -9 0.66 s, faztest -q9 0.83 s, zstd -19 3.43 s; **10.2% spread on -q5**, which is the argument for the script. crabz listed as SKIPPED (needs cargo), never omitted
-- [ ] **P1-31** lan-kit family: miniserve for "send a file to the room"
+- [x] **P1-31** lan-kit: send a file to the room — done 2026-12-12, lan-kit `9cb003d`: `POST /file` once, the room gets `{type:"file", id, name, mime, size, url}`, `GET /file/<id>` serves it, `c.sendFile()`/`c.fileUrl()` on the client. **miniserve was the wrong tool and is not used** — it is a Rust binary that serves a directory, which breaks the kit's no-dependency rule and cannot put a file in front of one room's clients with that room's PIN. Bounded (8 MB/file, 32 MB store, oldest evicted, 413/400, PIN required). 12 new assertions (54 total); they found a real defect — a 413 destroyed the request mid-response, so the next upload on a kept-alive connection failed with no status
 - [ ] **P1-32** app-endpoints and sui: webclaw to keep 2,214 entries current, localix provider abstraction
 - [x] **P1-33** TTB: restore the formatter, signing and spreadsheet tools its audit removed — done 2026-12-12, TTB `71ff025`: the audit's "22 need an unbundled library" was a judgement, not a measurement, for three of them. `JS/CSS/HTML beautify` rewritten as a tokenizer (the old three regexes turned `const s = "}{";` into four lines that do not parse; 28/28 repo JS files now format to output that passes `node --check`, idempotent, every literal preserved); **Minisign signature verify** (Ed25519 from WebCrypto, BLAKE2b-512 written here, both `Ed` and `ED` formats, global signature over signature‖trusted comment, SLH-DSA refused by name); **XLSX viewer** (ZIP + `DecompressionStream` + sheet XML, shared strings, formulas). PDF stays out with the reason, and README/AUDIT now point at `offline-pdf-toolkit`. 570 tools, three mutations each turn the suite red
 - [x] **P1-34** UniRep: prebuilt inverted index instead of scanning a WASM SQLite with no FTS5 — done 2026-12-12, UniRep `7833155`: `build_core_db.py` writes `terms(token)` + `postings(term_id, rubric_id, tf)` (`WITHOUT ROWID`, which is the difference between +5.4 MB and +18.5 MB on the shipped build), `app/lib/rubricSearch.ts` does the query side with search-kit's tokeniser, tf-idf weights and 0.6 prefix discount. Measured on the shipped 74,480-rubric build: `anxiety` 8.39 ms → 0.21 ms, `thirst` 8.20 → 0.07 ms, and **two-word queries returned 0 rows before** (`LIKE '%burning pain%'` needs adjacency) where they now return 5,704 ranked candidates

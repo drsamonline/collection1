@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**25 of 65 complete.** Last updated 2026-12-12.
+**29 of 65 complete.** Last updated 2026-12-12.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -34,6 +34,160 @@ file is the history behind it.
 | P1-34 UniRep inverted index | 1 | done | UniRep `7833155` |
 | P1-13 any-file to markdown | 1 | done | markdown-kit `b4a38a0`, knowledge `7aec73e` |
 | P1-26 document ingest and search | 1 | done | NIDHI `d702ffe` |
+| P1-11 qsv as the CSV engine | 1 | done | All4ONE `946c869` |
+| P0-08 the four ports | 0 | done | All4ONE `7755927` |
+| P1-09 Forge scheduler | 1 | done | forge `237a685` |
+| P1-31 file to the room | 1 | done | lan-kit `9cb003d` |
+
+## 2026-12-12 — P1-11 · qsv, and the measurement that justifies it
+
+**The premise, checked first.** "qsv as the CSV engine for All4ONE and HMS import." HMS has
+**no CSV import at all** — a `grep -r csv HMS/backend/app` returns one file, `audit_log.py`,
+which exports. So the task was All4ONE's, and its CSV tools read the whole file into a list
+of dicts before doing anything.
+
+**Measured through the tool itself** (76 MB, 2,000,000 rows, filter `city contains city1`,
+sort by `amount` descending, keep three columns, limit 1000):
+
+| | Time | Peak RSS |
+|---|---|---|
+| Python path (`csv.DictReader` into a list) | **5.58 s** | **1,269 MB** |
+| qsv (`search → sort → select → slice`) | **1.62 s** | **30 MB** |
+
+Byte-identical output, verified with `cmp` on the 1000-row result.
+
+**Two semantic differences had to be fixed to get there**, and each is a test now:
+
+1. qsv sorts **lexically**, so `60` came before `460` where the Python path sorts a
+   numeric column numerically. A sampled numeric column now gets `--numeric`.
+2. qsv writes **LF** where the `csv` module writes **CRLF**, so the outputs differed in a
+   diff for no reason. The qsv output is normalised to CRLF in a streaming pass.
+3. A third, found while testing: `qsv search` exits 1 on "no match", so a broken binary
+   looked like an empty result. `--not-one` makes exit 1 mean failure again.
+
+qsv stays optional: no binary, a file under 5 MB, a comparison operator its prebuilt
+binaries cannot express, or a qsv that fails all fall back to Python, and a swap is logged
+rather than hidden. `ALL4ONE_QSV` and `ALL4ONE_QSV_MIN_BYTES` override the binary and the
+threshold. 11 parity tests (`tests/test_qsv_engine.py`) run the same request through both
+engines and compare the files.
+
+---
+
+## 2026-12-12 — P0-08 · Three of the four were already there
+
+The row said "four All4ONE tools ported: find, size tree, replace, ports". Read against the
+411-tool registry, three of them exist under other names:
+
+| Wanted | Already there |
+|---|---|
+| find | `file-search` — "Find Files", name pattern **and** content search |
+| size tree | `folder-size-tree` — "Folder Size Tree", plus "Folder Size" |
+| replace | `find-replace-text`, `batch-replace`, `docx-find-replace` |
+| ports | **nothing** — a `port` grep matched only *report* tools |
+
+So the task was one tool. **Listening Ports** (Network, 411 tools): every socket with its
+port, protocol, address and **the process that holds it** — psutil when installed, else
+`/proc/net/tcp` + a socket-inode walk on Linux, `netstat -ano` on Windows, `lsof -nP -i` on
+macOS — and the report says which source answered, because the three are not equivalent.
+
+`tests/test_listening_ports.py` opens a real TCP listener and a real UDP socket on
+ephemeral ports and asserts both come back with the process named, through psutil **and**
+through the `/proc` fallback separately. It caught two defects while being written:
+`report_table` takes column names, not `(key, label)` pairs, so every cell rendered blank;
+and the `/proc` branch used `IS_WINDOWS`, which `network.py` does not define.
+
+---
+
+## 2026-12-12 — P1-09 · A job is a chain, not a command
+
+Forge schedules 60-odd workflows and each is one command. Three things in order — fetch,
+check, publish — is three workflows calling each other by `workflow_run`, or a shell script
+with `&&`. Neither can say *retry the fetch twice*, *run the two checks in parallel*, *stop
+here but keep going with the rest*, or *give this step ninety seconds*.
+
+`tools/scheduler.py` — a JSON job of **typed** steps (`cmd`/`python`/`echo`), validated
+before anything runs: a cycle, a duplicate id, an unknown dependency, an unknown type, a
+negative retry, or a `cmd` given a string instead of an argv list all exit 2 with **nothing
+executed**. A `cmd` step is never handed to a shell.
+
+| Guarantee | How it is proven |
+|---|---|
+| dependency order | a step writes a file, its dependent exits 3 if the file is missing |
+| parallelism | three 0.6 s steps finish in under 1.5 s at `--jobs 3`; `--jobs 1` takes over 0.6 s |
+| retries | a step that fails twice and succeeds on the third reports `attempts: 3` |
+| exhaustion | `retry: 2` means **three** attempts, not two |
+| timeout | a 30 s sleep with `timeout: 1` fails in under 15 s, "timed out" in the log |
+| skip | a dependent of a failure is `skipped` with the reason, never run |
+| on_error | `continue` stops only that step's dependents |
+| dry run | prints the plan in waves and runs nothing |
+
+`templates/jobs/nightly.json` runs end to end here: backlog ok, queue ok (6.87 s), pages ok,
+manifest failed (it needs the sibling checkouts) **and report still ran**, because it does
+not depend on manifest. One defect the example found: the default working directory was the
+job file's folder, so `tools/audit.py` resolved inside `templates/jobs/`; steps now run
+where the command was run.
+
+---
+
+## 2026-12-12 — P1-31 · A file is a message with weight
+
+lan-kit carried text. A photo, a PDF or a spreadsheet is bytes, and base64 inside the
+history the host replays to every joiner is the wrong shape. So `POST /file` takes the
+bytes once, the room gets `{type:"file", id, name, mime, size, url}`, and `GET /file/<id>`
+serves them; `c.sendFile()` and `c.fileUrl(id)` are the client side.
+
+**miniserve is the wrong tool and is not used.** The row suggested it. miniserve is a Rust
+binary that serves a directory — it would break the kit's no-dependency rule, and it cannot
+put a file in front of one room's clients carrying that room's PIN. The protocol is about
+sixty lines here.
+
+Bounded, because this runs in memory on somebody's laptop: 8 MB per file, 32 MB for the
+store, oldest evicted first, `413` over the cap, `400` for an empty body, and the room's PIN
+required on the upload exactly as on `/send`. 12 new assertions (54 total). They found a
+real defect: a `413` destroyed the request while the response was still being written, so
+the next upload on a kept-alive connection failed with **no status at all** — the body is
+drained now.
+
+---
+
+## 2026-12-12 — P2-01 · print-kit is built and tested, and cannot be published from here
+
+The first new kit: markdown to a print-ready PDF through typst. It is written, it passes,
+and it is **not on GitHub**, because this token is refused repository creation:
+
+```
+gh repo create drsamonline/print-kit      → Resource not accessible by integration
+POST /user/repos                          → 403, Resource not accessible by integration
+```
+
+That is the same class of refusal P0-13 recorded for the Actions API: the credential can
+write to repositories it was installed on and cannot create new ones. The kit is complete
+in the bundle delivered with this session (`print-kit.zip`), and one command publishes it:
+
+```sh
+cd print-kit && gh repo create drsamonline/print-kit --public --source=. --remote=origin --push
+```
+
+**What it does.** `Print.render(markdown, opts)` writes the `.typ`, calls the binary and
+returns the PDF bytes; `document()` gives the source; `pageCount()` counts the PNGs typst
+renders, so it cannot disagree with the document; `check()` names the binary it found.
+Headings (numbered), paragraphs, bold, italic, code spans and fences, nested lists,
+blockquotes, tables with a header row, rules and links. Everything else is printed as text,
+escaped — a document containing `#set page(...)` prints those characters rather than
+running them. Page setup: A4/A5/A6/B5/Letter/Legal, margins, body size, title, running head,
+page numbers, heading numbering, language for hyphenation.
+
+**Verified:** 32 assertions, 24 with no binary at all and 8 rendering real PDFs, including
+Devanagari and Gujarati (the P0-09 claim, kept). Without typst the rendering cases are
+skipped and **reported**, never counted as passed. Two defects the suite caught:
+`**bold**` reached the page as literal `__bold__` because the line was escaped *before* the
+emphasis was parsed; and a nested list item printed at the top level because typst nests by
+indentation and the source had none.
+
+**Not done:** adoption by `abhilekh`, `HMS` and `book-kit` — that needs the repo to exist
+first. The integration is one call per consumer.
+
+---
 
 ## 2026-12-12 — P1-33 · TTB gets back what its audit gave up on
 
