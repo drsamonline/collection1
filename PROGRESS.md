@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**29 of 65 complete.** Last updated 2026-12-12.
+**32 of 65 complete.** Last updated 2026-12-12.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -38,6 +38,105 @@ file is the history behind it.
 | P0-08 the four ports | 0 | done | All4ONE `7755927` |
 | P1-09 Forge scheduler | 1 | done | forge `237a685` |
 | P1-31 file to the room | 1 | done | lan-kit `9cb003d` |
+| P1-12 document search | 1 | done | knowledge `c963892` (feather already had it) |
+| P1-08 side-by-side diff | 1 | done | code-kit `ae68fca` |
+| P1-10 diagram blocks | 1 | done | markdown-kit `1302c23` |
+| P2-01 print-kit built and published | 2 | built | `drsamonline/Print-kit` `3ce2083` — adoption open |
+
+## 2026-12-12 — P1-12 · Search the documents grep cannot read
+
+**The premise, checked first.** "Document search for feather, knowledge, HMS." feather
+already had it — `feather find paper.pdf word` and `/` in the app, both on the TextLayer
+that P1-21 found. That is the third stale premise in this batch, and the reason the resume
+prompt says to check before building.
+
+knowledge's `build_index.py` answers "which note is about X" only when the title says so.
+The question actually asked is "where does this repository say X", and the answer was
+`grep -r`, which reads a `.docx` or a `.html` as bytes and finds nothing in either.
+
+`scripts/search_docs.py`:
+
+| Format | How |
+|---|---|
+| .md .txt | verbatim |
+| **.docx** | `ingest_file.py`'s XML reader — searched by its text, not its zip |
+| **.html** | the converter, so a page is searched without its scripts or nav |
+| .csv .tsv | a table, then text |
+| **.pdf** | **refused with the reason** — a text layer needs a font/CMap engine, which is feather's job |
+
+Every query term must appear (an OR over a small corpus is noise); ranking is term
+frequency over document length with an idf weight, so a note *about* a word beats one that
+mentions it. The cache is `.search-index.json`, invalidated by size and mtime.
+
+**9 tests, and one caught a real defect while being written:** `.docx` was in neither the
+readable set nor the refusal table, so `walk()` stepped past every Word document and the
+index looked complete without them — exactly the silent miss the suite exists for.
+
+**HMS is the half left open.** `MedicalDocument` stores a title and a file path; there is
+no extracted text, so content search there needs a column, a migration and an endpoint.
+Recorded, not faked.
+
+---
+
+## 2026-12-12 — P1-08 · A diff for the consumers that show code
+
+code-kit could highlight a file and copy a snippet; it could not show what changed between
+two of them. `Code.diff`:
+
+| Call | What it gives |
+|---|---|
+| `lines(a, b)` | aligned rows — a changed line puts its old and new halves on the same row — plus `{same, added, removed}` |
+| `text(a, b)` | `- old` / `+ new`, unchanged lines as they are |
+| `unified(a, b, {context})` | `@@` hunks, the shape a patch reader expects |
+| `html(a, b)` | the side-by-side table, every line escaped |
+
+The alignment is an LCS over lines — the same edit script `git diff` computes for one file
+— capped at 2,000 lines because the table is O(n·m). Past the cap the two sides are trimmed
+to their common head and tail and the middle is reported as replaced: honest about what it
+did instead of taking a minute quietly.
+
+22 new assertions (119 total): pairing, 1-based numbers, a row with a missing half for an
+addition or a deletion, CRLF treated as LF, a trailing newline not counted as a line, hunk
+headers, `context: 0`, escaping in the table *and* in the labels, and the coarse path.
+
+---
+
+## 2026-12-12 — P1-10 · The hook, not the renderer — and a stream defect it exposed
+
+markdown-kit owns the parser, so it should own the hook that turns a fenced ```lini block
+into a figure. It does not draw: lini's compiler is Rust/WASM (vendored in `collection1`,
+needs cargo, absent here), so `Md.diagram(language, renderer)` lets whoever has it register
+it. The block becomes the renderer's output inside `<figure data-source="…">`, the source
+is kept, and a renderer that throws or returns nothing falls back to the code block — a
+broken diagram must never cost the document.
+
+**Writing the tests found a defect that had nothing to do with diagrams.** A document whose
+*last* block is a closed fence came out of `Md.stream()` as
+
+```
+<p>``<code>js
+let a = 1;
+</code>``</p>
+```
+
+because `safeSplit` treated any tail after the last blank line as still being written. A
+closed fence is a finished block, with or without a blank line after it, and so is a
+document that is nothing but one fence. Both fixed, both pinned.
+
+14 new assertions (137 total).
+
+---
+
+## 2026-12-12 — P2-01 · print-kit is published
+
+`drsamonline/Print-kit`, `3ce2083`. The owner created the repository; the kit was pushed to
+it, not handed over as an archive — the rule for new kits and apps from here on.
+
+Still open on this row: **adoption** by `abhilekh`, `HMS` and `book-kit`. That is one call
+per consumer — `Print.render(markdown, opts)` in place of its own HTML-print path — and it
+needs those repos read first.
+
+---
 
 ## 2026-12-12 — P1-11 · qsv, and the measurement that justifies it
 

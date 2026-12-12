@@ -341,15 +341,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 32 of 65 closed · 0 in progress · 33 open**
+**Progress: 35 of 65 closed · 0 in progress · 30 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
-| P1 — fill gaps | 18 | 17 | 35 |
+| P1 — fill gaps | 21 | 14 | 35 |
 | P2 — kits & suites | 1 | 12 | 13 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **32** | **33** | **65** |
+| **all** | **35** | **30** | **65** |
 
 ### Phase 0 — easy wins
 
@@ -376,11 +376,11 @@ state; this table is the record of where each came from.
 - [ ] **P1-05** `savehorse pulse` trim + policy engine with dry-run
 - [ ] **P1-06** `sift` / `scout` sharpened against fd, ripgrep, dust
 - [ ] **P1-07** HMS polars reporting + flowgger audit sink
-- [ ] **P1-08** side-by-side diff view for code-kit consumers
+- [x] **P1-08** side-by-side diff view for code-kit consumers — done 2026-12-12, code-kit `ae68fca`: `Code.diff` — `lines()` (aligned rows, a changed line puts both halves on one row, plus `{same, added, removed}`), `text()`, `unified()` with `@@` hunks and configurable context, `html()` with every line escaped so diffing an HTML file does not render it. LCS over lines, capped at 2,000 because the table is O(n·m); past the cap the sides are trimmed to their common head and tail and the middle is reported as replaced. 22 new assertions (119 total)
 - [x] **P1-09** Forge scheduler — done 2026-12-12, forge `237a685`: `tools/scheduler.py`, a JSON job of **typed steps** (cmd/python/echo) validated before anything runs (cycle, duplicate id, unknown dependency, unknown type, negative retry, or a `cmd` given a string instead of an argv list → exit 2, nothing executed). Dependency waves, independent steps in parallel bounded by `--jobs`, retries with exponential backoff, timeouts that kill the process group, `on_error continue`, dependents skipped with the reason, and a JSON run log written even when the run fails. 19 tests (parallelism measured, retries counted, timeout bitten). `templates/jobs/nightly.json` runs end to end: one step failed and the run continued, which is the semantics under test
-- [ ] **P1-10** markdown-kit diagram blocks via lini
+- [x] **P1-10** markdown-kit diagram blocks via lini — done 2026-12-12, markdown-kit `1302c23`: `Md.diagram(language, renderer)` turns a fenced block into the renderer's output inside `<figure data-source="…">`, with the source kept and a throwing or empty renderer falling back to the code block. **The kit owns the hook, not the renderer**: lini's compiler is Rust/WASM (vendored in collection1, needs cargo, absent here), so whoever has it registers it. Writing the tests found a real defect that had nothing to do with diagrams: a document whose last block is a **closed fence** came out of `Md.stream()` as `<p>``<code>js…`, because any tail after the last blank line was treated as still being written — fixed for both the tail case and a document that is nothing but one fence
 - [x] **P1-11** qsv as the CSV engine for All4ONE and HMS import — done 2026-12-12, All4ONE `946c869`: **HMS has no CSV import at all** (its only CSV use is audit-log export), so the work was All4ONE's. "Filter & Sort CSV" read the whole file into a list of dicts: on a 76 MB, 2,000,000-row file that was **5.58 s and 1,269 MB RSS**; through qsv (search → sort → select → slice) the same request is **1.62 s and 30 MB**, byte-identical. qsv is optional and every failure falls back with a logged reason; two semantic differences had to be fixed to reach parity — qsv sorts lexically (`60` before `460`) so a sampled numeric column gets `--numeric`, and qsv writes LF where the `csv` module writes CRLF. 11 parity tests compare the two engines' files byte for byte
-- [ ] **P1-12** document search (PDF/DOCX/EPUB) for feather, knowledge, HMS
+- [x] **P1-12** document search (PDF/DOCX/EPUB) for feather, knowledge, HMS — done 2026-12-12, knowledge `c963892`: **feather already had it** (`feather find paper.pdf word`, and `/` in the app, both on the TextLayer — the premise was stale, as with P1-21), so the work was `scripts/search_docs.py`: markdown and text as they are, **.docx/.html/.csv through `ingest_file.py`'s converters** so a Word document is searched by its text rather than its bytes (what `grep -r` cannot do), a PDF skipped **with a reason**, all terms required, tf-idf ranking, cache invalidated by size and mtime. 9 tests — one caught `.docx` missing from both the readable set and the refusal table, so it was walked past and never indexed. **HMS is the half left open**: its `MedicalDocument` table stores a title and a file path but no extracted text, so content search there needs a column and a migration
 - [x] **P1-13** any-file → markdown ingest for markdown-kit and knowledge — done 2026-12-12, markdown-kit `b4a38a0`, knowledge `7aec73e`: `Md.fromHtml` (headings, lists, tables, links, fences, entities; script/style/nav/forms dropped; unsafe href stays text) with 31 new assertions (123 total) and a round-trip that is stable when run twice; `scripts/ingest_file.py` converts .md/.txt/.html/.docx/.csv/.tsv/.json with the same front matter `ingest_url.py` writes (sha256 of the source file), 9 new tests, suite 16 green, ruff back to the committed baseline of 11 rather than raised
 - [x] **P1-14** ruff ratchet across the fleet — done 2026-12-11: 11 repos (HMS 1185, pico 462, GENTOOL 367, audit 248, app-builder 163, kosh 119, lexora 85, All4ONE 55, registry 32, knowledge 11, profile-kit 9 = **2,735 findings**) each got `ruff.toml`, a committed `.ruff-baseline` and a self-testing `python-lint.yml`; 11/11 baselines match their config, 11/11 workflows parse
 - [ ] **P1-15** volumen dump vs webclaw on 20 real pages, adopt the better extractor
