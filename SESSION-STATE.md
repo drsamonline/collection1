@@ -1,0 +1,147 @@
+# Session state — resume here
+
+**Last updated:** 2026-12-12 (IST) · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
+
+This file exists so a new session can start without re-reading six documents or re-deriving
+anything. It records what is true *now*, what is half-done, and what the environment can and
+cannot do.
+
+---
+
+## 1. Where the work stands
+
+| | |
+|---|---|
+| Tasks closed | **24 of 65** (23 shipped + 1 cancelled) |
+| Open | 41 |
+| Repos with shipped work | 17 |
+| Documents corrected in place | 7 repos |
+| Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
+
+Phase split: P0 12/13 · P1 11/35 · P2 1/13 · P3 0/4.
+
+---
+
+## 2. What shipped, by repo
+
+| Repo | Work | Commit(s) |
+|---|---|---|
+| **forge** | secret scan, ruff ratchet (329), typos gate | `fc70fef`, `0528f1a` |
+| **Samhati** | `code_graph` tool (graphicle via JSON CLI) | `2c61b3e` |
+| **kosh** | hyperfine bench harness | `7a77ea5` |
+| **All4ONE** | `page-save`, the 410th tool | `7c798f3` |
+| **app-builder** | minisign release signing | `26c22f5` |
+| **web-kit** | gettext extract/merge/check; `docs/play` extraction fix | `7a74ca2`, `2aed868` |
+| **knowledge** | `ingest_url.py` → notes with provenance | `f545731` |
+| **GENTOOL** | off-Windows start, exit codes 0/1/2/3, measured platform page | `844e5cc` |
+| **TaskMeet** | Pages README corrected (was never blocked) | `0fbe035` |
+| **app-doc-diff** | Pages README corrected | `f954b0a` |
+| **feather** | PDF text layer: README corrected, ROADMAP annotated | `a223da9` |
+| **ai-bridge** | two token counters collapsed into one | `1f15a6d` |
+| **NEO** | golden-case coverage check in `error-code-check.py` | `05ed72e` |
+| **dashboard** | tokei LOC metrics + page card + languages fix | `e7efbd9`, `f4f663e`, `a30161a` |
+| **profile-kit** | `loc-card.py` — languages panel from real LOC | `fe46d44` |
+| **pico** | ARCHITECTURE.md: Scheduler is not "(future)" | `b153dcc` |
+| **lexora** | Hypothesis property tests → **two real BOM defects fixed** | `66e41bb` |
+| **faztest** | `bench-timing.py` — runs + stddev, not one run per cell | `3671d2c` |
+| **audit** | `licence-scan.py` + LICENCE-FLEET.md | `15fa5e4` |
+| 11 repos | ruff ratchet: `ruff.toml` + `.ruff-baseline` + `python-lint.yml` | see PROGRESS.md |
+
+---
+
+## 3. Half-done, and exactly how far it got
+
+| Item | State | Next action |
+|---|---|---|
+| **P0-13 licence scan** | **Complete** — report and tool pushed to `audit` `15fa5e4`. Findings: PolyForm invisible to GitHub (146 repos), 2 repos claim a licence with no file (GAMEASSETS, GAMEASSETS2), 2 claim MIT undetected (Matneo, nodus), 1 GPL-2.0 undetected (volumen), 11 repos with no file (collection1 needs a NOTICE, not a LICENSE) | Fix the 4 defect repos, or record them as accepted |
+| **P1-17** | Closed as delivered by P1-18 | — |
+| **P1-24** | Cancelled: base-bench is a base converter, not a benchmarking app | — |
+
+Nothing else is in flight. Every other open task is untouched.
+
+---
+
+## 4. Environment — what this sandbox can and cannot do
+
+**Installed and verified working** (binaries in `/scratch/work/bin`, rebuilt as needed):
+
+| Tool | Version | Used for |
+|---|---|---|
+| ruff | 0.17.7 | P0-02, P1-14 |
+| hyperfine | 1.19.0 | P0-11, P1-30 |
+| tokei | 12.1.2 | P0-03, P1-25 |
+| minisign | 2.0.1 | P0-12 |
+| monolith | 2.12.0 | P0-04 |
+| webclaw | 0.7.7 | P0-05 |
+| typos | 1.53.0 | P0-10 |
+| ripsecrets | 0.1.11 | P0-01 |
+| typst | 0.15.1 | P0-09 |
+| node | 20.20.2 · python 3.12 · gh · git | everywhere |
+
+**Absent, and it blocks work:**
+
+| Missing | Blocks |
+|---|---|
+| **Rust / cargo** | P1-03, 04, 05, 06, 19, 20, 28, P2-08, and any `cargo test` in NEO/feather/Samhati |
+| **C compiler** | P1-15, 16, P2-11 |
+| **bun** | faztest's own test suite (its bench runs fine through node) |
+
+**Sandbox facts that cost time if forgotten:** `pip install` works; `npm install` works;
+`github.com` and `raw.githubusercontent.com` are reachable but **`github.io` is not** (curl
+returns 000) and Reddit's API rate-limits; `gh api` on `actions/runs` returns **403** for this
+token, so **CI runs cannot be observed** — a pushed workflow is unverified until someone looks
+at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scratch/saved` does.
+
+---
+
+## 5. Rules this session established (carry them forward)
+
+| Rule | Source |
+|---|---|
+| **New apps/repos: one word, rare, no prefix. Only kits carry a prefix** (`print-kit`, `i18n-kit`) | owner's instruction, 2026-12-11 |
+| **Verify the premise before building.** 7 of 28 stated limitations were stale; 6 of the first 9 P1 items were already implemented | P1-35 |
+| **Never infer a repo's purpose from its name.** `base-bench` is a base converter, `kitbox` is a tool index, `feather` is a viewer | P1-24 |
+| **A gate must be proven to bite** (mutation test, self-test, or a deleted fixture) before it counts | P0-02, P0-10, P1-18, P1-23 |
+| **A ratchet, not a clean slate.** Baselines committed; never raised to get green | P0-02, P1-14 |
+| **Findings go back into the repo that made the claim**, with the evidence in the diff | 7 repos |
+| **Tables for status**, prose only for reasoning | owner's instruction |
+| Don't put backticks in a double-quoted shell string — it ate a commit message once | — |
+
+---
+
+## 6. The next ten, in order
+
+| # | ID | Task | Needs |
+|---|---|---|---|
+| 1 | P1-33 | TTB: restore formatter/signing/spreadsheet tools its audit removed (dprint, rpgp/minisign, qsv) | JS |
+| 2 | P1-34 | UniRep: prebuilt inverted index from search-kit instead of scanning WASM SQLite | JS |
+| 3 | P1-13 | any-file → markdown ingest for markdown-kit and knowledge | Python |
+| 4 | P1-26 | document ingest + search (NIDHI, corpus-extendum, app-memory) | JS/Py |
+| 5 | P1-11 | qsv as the CSV engine for All4ONE and HMS | Python |
+| 6 | P1-09 | Forge scheduler: chained steps (pico already has daily jobs) | Python |
+| 7 | P1-31 | lan-kit family: miniserve "send a file to the room" | JS |
+| 8 | P0-08 | four All4ONE ports: find, size tree, replace, ports | Python |
+| 9 | P2-01 | **print-kit** (typst engine) — first new kit | new repo |
+| 10 | P2-02 | **i18n-kit** — second new kit | new repo |
+
+When P2-05 and P2-06 arrive they need **rare single-word names with no prefix**; the kits keep
+the `-kit` suffix.
+
+---
+
+## 7. Resume prompt
+
+> Continue the drsamonline integration plan. Read, in this order:
+> `https://github.com/drsamonline/collection1/blob/main/SESSION-STATE.md` (state and rules),
+> then `PLAN-INTEGRATION.md` Part 4 (the checklist, which is the authority for what is open),
+> then `PROGRESS.md` (what was done and the evidence).
+>
+> Work the "next ten" in SESSION-STATE.md in order, starting at P1-33. For each task:
+> verify the premise against the repo's ROADMAP, CHANGELOG and code **before** building —
+> six of the first nine P1 items were already implemented; run the verification command and
+> read its output before claiming anything is done; write the finding back into the repo that
+> made the claim; then tick the checkbox in Part 4, add a PROGRESS.md entry with the commit
+> hash, and push.
+>
+> Report status as tables only. New apps and repos take a rare single word with no prefix;
+> only kits carry a prefix. Push work to the repos, not into the chat.

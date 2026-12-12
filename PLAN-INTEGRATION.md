@@ -4,7 +4,9 @@
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
 **Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
 
-**Progress: 23 of 65 tasks complete** (22 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md). Round-2 sources (awesome-rust + the r/rust thread) are in [Part 7](#part-7--round-2-sources-from-awesome-rust-and-the-rust-thread).
+**Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
+
+**Progress: 24 of 65 tasks complete** (23 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md). The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
@@ -343,11 +345,11 @@ state; this table is the record of where each came from.
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
-| P0 — easy wins | 11 | 2 | 13 |
+| P0 — easy wins | 12 | 1 | 13 |
 | P1 — fill gaps | 11 | 24 | 35 |
 | P2 — kits & suites | 1 | 12 | 13 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **23** | **42** | **65** |
+| **all** | **24** | **41** | **65** |
 
 ### Phase 0 — easy wins
 
@@ -359,7 +361,7 @@ state; this table is the record of where each came from.
 - [x] **P0-06** gettext flow beside web-kit i18n — done 2026-12-11, web-kit `7a74ca2`: `tools/i18n.mjs` (extract/merge/check), 8 tests, CI gate. Kit's own hi/gu seeded, not lost
 - [x] **P0-07** graphicle into Samhati — done 2026-12-11, Samhati `2c61b3e`: `code_graph` tool (read tier, 5 tests, 438 suite green). Wired as a tool, not an MCP client — Samhati exposes MCP, it does not consume it yet
 - [ ] **P0-08** four All4ONE tools ported: find, size tree, replace, ports
-- [ ] **P0-13** provenant licence/copyright scan across the fleet — promoted from "candidate" in Part 7 to a real task
+- [x] **P0-13** licence scan — done 2026-12-11, `audit` `15fa5e4`: `tools/licence-scan.py` + `docs/LICENCE-FLEET.md`. 214 repos read twice (GitHub detection vs README claim). PolyForm is invisible to licensee (146 repos look unlicensed); defects: GAMEASSETS/GAMEASSETS2 claim with no file, Matneo/nodus claim MIT undetected, volumen GPL-2.0 undetected, 11 with no file. Endpoint proven non-deterministic: 8/214 flip between runs
 - [x] **P0-09** typst probe — done 2026-12-11: 164 ms for 2 pages, Hindi and Gujarati render correctly with no tofu (evidence in PROGRESS.md; no repo changed)
 - [x] **P0-10** typos spell gate — done 2026-12-11, forge `0528f1a` (`_typos.toml` with declared vocabulary, zero baseline)
 - [x] **P0-11** hyperfine harness — done 2026-12-11, kosh `7a77ea5` (`bench/bench.py` + README); first run reproduces the FINDINGS order of magnitude

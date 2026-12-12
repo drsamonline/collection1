@@ -28,6 +28,8 @@ file is the history behind it.
 | P1-23 NEO golden-case coverage | 1 | done | NEO `05ed72e` |
 | P1-18 lexora generative tests | 1 | done | lexora `66e41bb` |
 | P1-14 ruff fleet-wide | 1 | done | 11 repos, `f7225c7`…`fbe24a5` |
+| P0-13 licence scan | 0 | done | audit `15fa5e4` |
+| P1-30 faztest timing | 1 | done | faztest `3671d2c` |
 
 ---
 
