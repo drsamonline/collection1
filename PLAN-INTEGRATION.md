@@ -341,15 +341,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 23 of 65 closed · 0 in progress · 42 open**
+**Progress: 28 of 65 closed · 0 in progress · 37 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 12 | 1 | 13 |
-| P1 — fill gaps | 11 | 24 | 35 |
+| P1 — fill gaps | 15 | 20 | 35 |
 | P2 — kits & suites | 1 | 12 | 13 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **24** | **41** | **65** |
+| **all** | **28** | **37** | **65** |
 
 ### Phase 0 — easy wins
 
@@ -381,7 +381,7 @@ state; this table is the record of where each came from.
 - [ ] **P1-10** markdown-kit diagram blocks via lini
 - [ ] **P1-11** qsv as the CSV engine for All4ONE and HMS import
 - [ ] **P1-12** document search (PDF/DOCX/EPUB) for feather, knowledge, HMS
-- [ ] **P1-13** any-file → markdown ingest for markdown-kit and knowledge
+- [x] **P1-13** any-file → markdown ingest for markdown-kit and knowledge — done 2026-12-12, markdown-kit `b4a38a0`, knowledge `7aec73e`: `Md.fromHtml` (headings, lists, tables, links, fences, entities; script/style/nav/forms dropped; unsafe href stays text) with 31 new assertions (123 total) and a round-trip that is stable when run twice; `scripts/ingest_file.py` converts .md/.txt/.html/.docx/.csv/.tsv/.json with the same front matter `ingest_url.py` writes (sha256 of the source file), 9 new tests, suite 16 green, ruff back to the committed baseline of 11 rather than raised
 - [x] **P1-14** ruff ratchet across the fleet — done 2026-12-11: 11 repos (HMS 1185, pico 462, GENTOOL 367, audit 248, app-builder 163, kosh 119, lexora 85, All4ONE 55, registry 32, knowledge 11, profile-kit 9 = **2,735 findings**) each got `ruff.toml`, a committed `.ruff-baseline` and a self-testing `python-lint.yml`; 11/11 baselines match their config, 11/11 workflows parse
 - [ ] **P1-15** volumen dump vs webclaw on 20 real pages, adopt the better extractor
 - [ ] **P1-16** save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z
@@ -394,15 +394,15 @@ state; this table is the record of where each came from.
 - [x] **P1-23** NEO diagnostics — done 2026-12-11, NEO `05ed72e`: goldens, `//~` annotations, a four-way code check and five integrity checkers **already existed and all pass**. Closed the one hole: every emitted code must have a golden fixture. Property tests (proptest/quickcheck) remain absent — the real remaining gap
 - [x] **P1-24** ~~base-bench measurement engine~~ — **cancelled 2026-12-11: false premise.** base-bench is a number-**base** converter, not a benchmarking app; nothing to time. The name-based error found a real defect instead: the i18n extractor skipped `docs/play/` (web-kit `2aed868`), base-bench 0 → 27 keys
 - [x] **P1-25** profile-kit languages from real LOC — done 2026-12-11, profile-kit `fe46d44`: `tools/loc-card.py` renders the panel from loc.json, no token, deterministic. Replaces the metrics plugin that reported bytes and failed silently
-- [ ] **P1-26** NIDHI / corpus-extendum / app-memory: document ingest and search
+- [x] **P1-26** NIDHI / corpus-extendum / app-memory: document ingest and search — done 2026-12-12, NIDHI `d702ffe`: **search already existed in all three** (NIDHI prefers search-kit with a fallback, corpus-extendum has `search-index.json` + in-reader search, app-memory searches in memory), so the gap was ingest. `src/ingest.js` reads .md/.txt/.html/.csv/.tsv/.json into a record (preview, then write), refuses pdf/docx/xlsx/odt/rtf/epub **by name with the reason**, 45 new checks `I01`–`I10`, 7 new CLAIMS rows, `make check` 35/35. A port of markdown-kit's HTML scanner shipped with its wrapper renamed to the name of the function it wrapped and recursed until V8 ran out of memory — found by running it
 - [x] **P1-27** Pages for TaskMeet and app-doc-diff — done 2026-12-11: **neither was blocked**; both report `status: built` and both READMEs were stale (TaskMeet `0fbe035`, app-doc-diff `f954b0a`)
 - [ ] **P1-28** CLDR palette: frecency, ignore-aware `/find`, `/grep`, `/ls` rendering, calculator functions, a measured summon→paint budget, `/web` capture, `/ps`
 - [ ] **P1-29** classical-text readers: search and lift text out of the source books (MATERIA-MEDICA-BUILDER, app-organon-reader, app-thermals, open-materia-medica)
 - [x] **P1-30** faztest timing — done 2026-12-11, faztest `3671d2c`: `scripts/bench-timing.py` measures time through hyperfine (warmup, N runs, mean, sd, sd/mean) because the existing table was one run per cell. Measured: faztest -q5 0.27 s / 29.4 MB/s / 19.49%, gzip -9 0.66 s, faztest -q9 0.83 s, zstd -19 3.43 s; **10.2% spread on -q5**, which is the argument for the script. crabz listed as SKIPPED (needs cargo), never omitted
 - [ ] **P1-31** lan-kit family: miniserve for "send a file to the room"
 - [ ] **P1-32** app-endpoints and sui: webclaw to keep 2,214 entries current, localix provider abstraction
-- [ ] **P1-33** TTB: restore the formatter, signing and spreadsheet tools its audit removed (dprint, rpgp/minisign, qsv); point PDF tools at `offline-pdf-toolkit`
-- [ ] **P1-34** UniRep: prebuilt inverted index from search-kit instead of scanning a WASM SQLite with no FTS5
+- [x] **P1-33** TTB: restore the formatter, signing and spreadsheet tools its audit removed — done 2026-12-12, TTB `71ff025`: the audit's "22 need an unbundled library" was a judgement, not a measurement, for three of them. `JS/CSS/HTML beautify` rewritten as a tokenizer (the old three regexes turned `const s = "}{";` into four lines that do not parse; 28/28 repo JS files now format to output that passes `node --check`, idempotent, every literal preserved); **Minisign signature verify** (Ed25519 from WebCrypto, BLAKE2b-512 written here, both `Ed` and `ED` formats, global signature over signature‖trusted comment, SLH-DSA refused by name); **XLSX viewer** (ZIP + `DecompressionStream` + sheet XML, shared strings, formulas). PDF stays out with the reason, and README/AUDIT now point at `offline-pdf-toolkit`. 570 tools, three mutations each turn the suite red
+- [x] **P1-34** UniRep: prebuilt inverted index instead of scanning a WASM SQLite with no FTS5 — done 2026-12-12, UniRep `7833155`: `build_core_db.py` writes `terms(token)` + `postings(term_id, rubric_id, tf)` (`WITHOUT ROWID`, which is the difference between +5.4 MB and +18.5 MB on the shipped build), `app/lib/rubricSearch.ts` does the query side with search-kit's tokeniser, tf-idf weights and 0.6 prefix discount. Measured on the shipped 74,480-rubric build: `anxiety` 8.39 ms → 0.21 ms, `thirst` 8.20 → 0.07 ms, and **two-word queries returned 0 rows before** (`LIKE '%burning pain%'` needs adjacency) where they now return 5,704 ranked candidates
 - [x] **P1-35** limitations verified against code — done 2026-12-11: 28 claims checked against ROADMAP/CHANGELOG/tree, **7 stale**, and six documents corrected in the repos themselves (pico `b153dcc`, lexora `0c3bfa1`, feather `a223da9`, TaskMeet `0fbe035`, app-doc-diff `f954b0a`, GENTOOL `844e5cc`). See REPO-SWEEP.md → P1-35
 
 ### Phase 2 — new kits and suites

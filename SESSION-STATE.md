@@ -1,6 +1,6 @@
 # Session state — resume here
 
-**Last updated:** 2026-12-12 (IST) · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
+**Last updated:** 2026-12-12 (IST) · after P1-33, P1-34, P1-13, P1-26 · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
 
 This file exists so a new session can start without re-reading six documents or re-deriving
 anything. It records what is true *now*, what is half-done, and what the environment can and
@@ -12,13 +12,13 @@ cannot do.
 
 | | |
 |---|---|
-| Tasks closed | **24 of 65** (23 shipped + 1 cancelled) |
-| Open | 41 |
-| Repos with shipped work | 17 |
-| Documents corrected in place | 7 repos |
+| Tasks closed | **28 of 65** (27 shipped + 1 cancelled) |
+| Open | 37 |
+| Repos with shipped work | 21 |
+| Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
 
-Phase split: P0 12/13 · P1 11/35 · P2 1/13 · P3 0/4.
+Phase split: P0 12/13 · P1 15/35 · P2 1/13 · P3 0/4.
 
 ---
 
@@ -46,6 +46,11 @@ Phase split: P0 12/13 · P1 11/35 · P2 1/13 · P3 0/4.
 | **faztest** | `bench-timing.py` — runs + stddev, not one run per cell | `3671d2c` |
 | **audit** | `licence-scan.py` + LICENCE-FLEET.md | `15fa5e4` |
 | 11 repos | ruff ratchet: `ruff.toml` + `.ruff-baseline` + `python-lint.yml` | see PROGRESS.md |
+| **TTB** | formatter rewritten as a tokenizer; **minisign verify** + **XLSX viewer** added; PDF pointed at offline-pdf-toolkit | `71ff025` |
+| **UniRep** | prebuilt inverted index (`terms` + `postings`), tf-idf ranking, LIKE scan kept only as a fallback | `7833155` |
+| **markdown-kit** | `Md.fromHtml` — the way into markdown | `b4a38a0` |
+| **knowledge** | `scripts/ingest_file.py` — local files into notes with provenance | `7aec73e` |
+| **NIDHI** | `src/ingest.js` + "Read a document" panel, 45 checks, claims rows | `d702ffe` |
 
 ---
 
@@ -56,6 +61,7 @@ Phase split: P0 12/13 · P1 11/35 · P2 1/13 · P3 0/4.
 | **P0-13 licence scan** | **Complete** — report and tool pushed to `audit` `15fa5e4`. Findings: PolyForm invisible to GitHub (146 repos), 2 repos claim a licence with no file (GAMEASSETS, GAMEASSETS2), 2 claim MIT undetected (Matneo, nodus), 1 GPL-2.0 undetected (volumen), 11 repos with no file (collection1 needs a NOTICE, not a LICENSE) | Fix the 4 defect repos, or record them as accepted |
 | **P1-17** | Closed as delivered by P1-18 | — |
 | **P1-24** | Cancelled: base-bench is a base converter, not a benchmarking app | — |
+| **P1-26** | Closed: search already existed in all three; ingest delivered in NIDHI. corpus-extendum and app-memory need no reader of your files | — |
 
 Nothing else is in flight. Every other open task is untouched.
 
@@ -106,23 +112,29 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 | **Findings go back into the repo that made the claim**, with the evidence in the diff | 7 repos |
 | **Tables for status**, prose only for reasoning | owner's instruction |
 | Don't put backticks in a double-quoted shell string — it ate a commit message once | — |
+| **A rename is a bug.** Twice this session the defect was a symbol renamed into a collision: TTB's `formatCode` wired where the old regex sat, and NIDHI's `fromHtml` wrapper renamed onto the function it wrapped, which recursed until V8 ran out of memory. Read the diff for name collisions before reading the logic | P1-26 |
+| **A leading-wildcard `LIKE` is not a search.** UniRep returned **0 rows** for every two-word query and nobody had noticed, because the single-word case looked fine | P1-34 |
+| **Measure the cost of the fix, not only the win.** The first UniRep index was +18.5 MB; `WITHOUT ROWID` and dropping an unused index made it +5.4 MB | P1-34 |
 
 ---
 
-## 6. The next ten, in order
+## 6. The next ten, in order — **start at P1-11**
 
 | # | ID | Task | Needs |
 |---|---|---|---|
-| 1 | P1-33 | TTB: restore formatter/signing/spreadsheet tools its audit removed (dprint, rpgp/minisign, qsv) | JS |
-| 2 | P1-34 | UniRep: prebuilt inverted index from search-kit instead of scanning WASM SQLite | JS |
-| 3 | P1-13 | any-file → markdown ingest for markdown-kit and knowledge | Python |
-| 4 | P1-26 | document ingest + search (NIDHI, corpus-extendum, app-memory) | JS/Py |
-| 5 | P1-11 | qsv as the CSV engine for All4ONE and HMS | Python |
-| 6 | P1-09 | Forge scheduler: chained steps (pico already has daily jobs) | Python |
-| 7 | P1-31 | lan-kit family: miniserve "send a file to the room" | JS |
-| 8 | P0-08 | four All4ONE ports: find, size tree, replace, ports | Python |
-| 9 | P2-01 | **print-kit** (typst engine) — first new kit | new repo |
-| 10 | P2-02 | **i18n-kit** — second new kit | new repo |
+| 1 | P1-11 | qsv as the CSV engine for All4ONE and HMS | Python |
+| 2 | P1-09 | Forge scheduler: chained steps (pico already has daily jobs) | Python |
+| 3 | P1-31 | lan-kit family: miniserve "send a file to the room" | JS |
+| 4 | P0-08 | four All4ONE ports: find, size tree, replace, ports | Python |
+| 5 | P2-01 | **print-kit** (typst engine) — first new kit | new repo |
+| 6 | P2-02 | **i18n-kit** — second new kit | new repo |
+| 7 | P1-12 | document search (PDF/DOCX/EPUB) for feather, knowledge, HMS — **half done**: `ingest_file.py` reads .docx, so the search half is what is left | Python |
+| 8 | P1-15 | volumen dump vs webclaw on 20 real pages | C compiler (absent) |
+| 9 | P1-08 | side-by-side diff view for code-kit consumers | JS |
+| 10 | P1-10 | markdown-kit diagram blocks via lini — markdown-kit now has the parser, so the block renderer is the work | JS |
+
+Done and off the list: P1-33 (`71ff025`), P1-34 (`7833155`), P1-13 (`b4a38a0`/`7aec73e`),
+P1-26 (`d702ffe`).
 
 When P2-05 and P2-06 arrive they need **rare single-word names with no prefix**; the kits keep
 the `-kit` suffix.

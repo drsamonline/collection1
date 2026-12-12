@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**17 of 64 complete.** Last updated 2026-12-11.
+**25 of 65 complete.** Last updated 2026-12-12.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -30,6 +30,149 @@ file is the history behind it.
 | P1-14 ruff fleet-wide | 1 | done | 11 repos, `f7225c7`…`fbe24a5` |
 | P0-13 licence scan | 0 | done | audit `15fa5e4` |
 | P1-30 faztest timing | 1 | done | faztest `3671d2c` |
+| P1-33 TTB formatter, signing, spreadsheets | 1 | done | TTB `71ff025` |
+| P1-34 UniRep inverted index | 1 | done | UniRep `7833155` |
+| P1-13 any-file to markdown | 1 | done | markdown-kit `b4a38a0`, knowledge `7aec73e` |
+| P1-26 document ingest and search | 1 | done | NIDHI `d702ffe` |
+
+## 2026-12-12 — P1-33 · TTB gets back what its audit gave up on
+
+**The premise, checked first.** `AUDIT.md` says 29 entries were deleted, "22 requiring an
+unbundled third-party library: Prettier, OCR, Excel, PDF, OpenPGP, axe-core". Read against the
+current tree, that sentence is a judgement in three places and a measurement in the rest. The
+formatter was never gone — `JS/CSS/HTML beautify` existed — but it was three regexes, and a
+regex cannot tell a brace in a string from a brace in code:
+
+```js
+const s = "}{";        →        const s = "
+                                 }
+                                 {
+                                 ";
+```
+
+Valid-looking output that no longer parses. So "restore the formatter" became "make the
+formatter real", and signing and spreadsheets became two new tools.
+
+| What the audit deleted | What it is now | How, with no library |
+|---|---|---|
+| Prettier | `JS/CSS/HTML beautify`, rewritten | a tokenizer in `tools/t-format.js`; strings, template literals, regex literals and comments are copied through, only whitespace between tokens changes |
+| OpenPGP viewer (the signing half) | **Minisign signature verify** | Ed25519 from WebCrypto; BLAKE2b-512 in 90 lines because WebCrypto has no BLAKE2 |
+| Excel viewer | **XLSX viewer** | ZIP central directory + `DecompressionStream('deflate-raw')` + the sheet XML |
+| 19 PDF/OCR entries | *not restored* | a text layer needs a font/CMap engine; `offline-pdf-toolkit` does 27 PDF operations in a browser, and README + `AUDIT.md` now say so instead of leaving the gap silent |
+
+**Verified, not asserted**
+
+| Check | Result |
+|---|---|
+| Every JavaScript file in the repo, formatted, then `node --check` | **28/28 valid** |
+| The same, formatted twice | **28/28 idempotent** |
+| String / template / regex / comment literals before vs after | identical multiset in all 28 files |
+| BLAKE2b-512 vs Python `hashlib`, 9 lengths incl. empty and an exact 128-byte block | all match |
+| Minisign `Ed` (raw) vector | produced by minisign 2.0.1 itself → **VALID**, comment signature VALID |
+| Minisign `ED` (prehashed) vector | built with hashlib+cryptography, then **accepted by `minisign -V`** → VALID |
+| One byte added to the signed file | **INVALID**, "do not trust this file" |
+| A signature checked against the wrong key | refused, both key ids named |
+| `.xlsx` written by openpyxl and by xlsxwriter | shared strings, quoted commas, booleans, a formula with no cached value, a date as a serial, a second sheet, UTF-8 |
+| Three mutations (prehash branch removed, for-header rule broken, shared-string lookup dropped) | each turns the suite **red** |
+
+**Two things the audit got right and I did not touch.** PDF stays out — a text layer is a
+megabyte of third-party code, not a weekend handler — and OpenPGP stays out; minisign does the
+same job with a 42-byte key, and SLH-DSA keys (minisign 2's default) are refused **by name**
+because that algorithm is not in WebCrypto and a false "invalid" would be worse than an honest
+refusal. TTB is 568 → 570 tools, version 0.17.0, `AUDIT.md` corrected in place with a section
+that says which three were the wrong call.
+
+---
+
+## 2026-12-12 — P1-34 · UniRep: 0 rows for a two-word query
+
+**The premise, checked first.** The README is honest about the constraint: no FTS5 table, "so
+the file opens in the WASM SQLite the offline build uses". What it does not say is what the
+workaround costs. Both platform contexts ran
+
+```sql
+WHERE r.path_text LIKE '%term%' ORDER BY length(r.path_text) LIMIT 25
+```
+
+A leading wildcard cannot use an index, so every keystroke scanned all 74,480 rubric paths and
+sorted the matches. And the multi-word case is worse than slow — it is **wrong**: `LIKE
+'%burning pain%'` needs the two words adjacent, so the query returned **0 rows**.
+
+**What replaced it.** The builder writes a prebuilt inverted index into the same file —
+`terms(token)` and `postings(term_id, rubric_id, tf)`, the schema FTS3/FTS4 use, no virtual
+table — so a prefix is one range scan (`token >= 'anx' and token < 'anx\uffff'`) and the
+ranking is tf-idf with search-kit's tokeniser, weights and 0.6 prefix discount. search-kit's
+index object is in-memory only, so its *rules* travel and its object does not; that is stated in
+the module, and `scripts/test_search_index.py` lifts the app's own `TERM_SQL`/`RUBRIC_SQL` out
+of the TypeScript and runs them against a real database, so the two sides cannot drift.
+
+**Measured on the shipped build** (`--books repertorium-publicum-2008`, 74,480 rubrics, sqlite3
+in Python, median of 7, warm):
+
+| Query | Before (`LIKE`) | After (index) |
+|---|---|---|
+| `anxiety` | 8.39 ms, 25 rows | **0.21 ms**, 381 postings |
+| `thirst` | 8.20 ms, 25 rows | **0.07 ms**, 107 postings |
+| `burning pain` | 6.19 ms, **0 rows** | **3.44 ms**, 5,948 postings → 5,704 candidates |
+| `fear of death` | 6.61 ms, **0 rows** | 2.62 ms, 4,443 postings |
+
+Top hit for `burning pain` is `Abdomen > Abdomen > pain > burning`; for `anxiety night`,
+`Chest > Chest > anxiety > night`.
+
+**The cost, measured rather than waved away.** The first cut was +18.5 MB: a rowid `postings`
+table, its primary-key index, and a `rubric_id` index nothing queries. `WITHOUT ROWID` makes the
+primary key the table and drops the third index — the shipped build is **46.3 MB → 51.7 MB
+(+12%)**, build time 5.3 s. `--skip-index` still produces the old shape, and the app falls back
+to the scan when `terms` is absent, so an old database is not broken by the update.
+
+---
+
+## 2026-12-12 — P1-13 · The way into markdown, in both languages
+
+**The premise.** `markdown-kit` owns markdown → HTML and nothing else; `knowledge`'s
+`ingest_url.py` turns a **URL** into a note via webclaw. Neither reads a file somebody sent.
+
+**Delivered in both places, because they serve different runtimes:**
+
+| Repo | What | Verified |
+|---|---|---|
+| markdown-kit `b4a38a0` | `Md.fromHtml(html)` — headings, paragraphs, bold/italic/strike, links and images (an unsafe href becomes text), nested lists, tables, blockquotes, fences with their language, entities; `script`/`style`/`nav`/`footer`/forms/comments dropped by tag | **123 assertions** (92 before), 31 new, each a shape a half-parser gets wrong; `fromHtml(render(doc))` keeps heading, bold, list, quote and fence and is stable on a second pass |
+| knowledge `7aec73e` | `scripts/ingest_file.py` — .md/.txt verbatim, .html, .docx (headings, bold/italic, lists, tables from the XML), .csv/.tsv, .json; the same front matter `ingest_url.py` writes, including **sha256 of the source file** | 9 new tests, suite **16 green**; a changed source is reported, not silently overwritten; ruff **11 = the committed baseline** (the new file's `datetime.UTC` finding was fixed, not baselined) |
+
+**Refusals are the feature.** A PDF needs a font/CMap engine (`feather` reads those), `.xls`/
+`.xlsx` has many sheets and no single reading order, `.doc`/`.rtf`/`.odt`/`.epub` are containers
+that each need their own parser. Each is refused **by name with the reason**, because half a
+parser writes a note that looks complete and is not.
+
+---
+
+## 2026-12-12 — P1-26 · Three apps, and only one of them was missing the door
+
+**The premise, checked first — and it was mostly stale.** "Document ingest **and search**" for
+NIDHI, corpus-extendum and app-memory. Search was already there in all three:
+
+| Repo | Search, before this session | Ingest, before |
+|---|---|---|
+| NIDHI | `src/nidhi.js` prefers **search-kit** and falls back to its own matcher; ranks a title hit above a body hit | a bank-statement reader (`src/statement.js`) and nothing general |
+| corpus-extendum | `data/search-index.json` plus in-reader search with highlight and jump | its own book pipeline; it is a library, not a reader of your files |
+| app-memory | in-memory search, deliberately no on-disk index | it captures days, not documents |
+
+So the gap was one door, in the one app where a document should become a **record**. NIDHI
+`d702ffe`:
+
+- `src/ingest.js` — .md/.txt verbatim, .html converted, .csv/.tsv a table, .json validated and
+  fenced; unsafe hrefs stay text; `script`/`style`/`nav`/`form` dropped.
+- The same two-step rule the statement reader uses: **preview what was understood, write on the
+  second press**, with undo.
+- Refusals by name: pdf, docx (ROADMAP **R72**), doc, xls/xlsx, odt, rtf, epub, images.
+- 45 new checks `I01`–`I10`, 7 new `CLAIMS.md` rows each naming its check, `make check`
+  **35/35**, `dist/index.html` rebuilt with the module inlined.
+
+**A defect worth recording.** The first port of markdown-kit's HTML scanner arrived with the
+wrapper renamed to the same name as the function it wrapped, so `fromHtml` called itself until
+V8 died with `RegExpCompiler Allocation failed`. Reading the file did not show it; running it
+did, and the suite now covers that path. That is the second time this session a rename — not a
+logic error — was the bug.
 
 ---
 
