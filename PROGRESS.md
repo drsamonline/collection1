@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**34 of 68 complete.** Last updated 2026-12-13.
+**40 of 68 complete.** Last updated 2026-12-13.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -44,6 +44,142 @@ file is the history behind it.
 | P2-01 print-kit built and published | 2 | built | `drsamonline/Print-kit` `3ce2083` — adoption open |
 | P1-01 exec tier spec + probes | 1 | done | Samhati `512f787` |
 | P1-02 ACP editor bridge spec | 1 | done | Samhati `3714f6d` |
+| P2-01 print-kit adopted by three consumers | 2 | done | Print-kit `9a7089e`, abhilekh `cb8c688`, HMS `ebc8732`, book-kit `a30a8e9` |
+| P2-15 dailyforge fleet-side findings | 2 | done | dailyforge `4f17830` |
+| P2-14 HHMSPHARMA sibling + first invoice PDF | 2 | done | HHMSPHARMA `d9a79c6` |
+| P2-16 keygen scan from forge (second half) | 2 | partly | forge `1dd9c1b`, keygen `fb6c196` |
+
+## 2026-12-13 — P2-01 · print-kit adoption, where the premise was wrong three times
+
+The row said each consumer needs `Print.render(markdown, opts)` "in place of its own
+HTML-print path, and nothing else". All three were read before any code was written. **None of
+them needed that**, and the reasons differ:
+
+| Consumer | Its print path | What the adoption had to be |
+|---|---|---|
+| `abhilekh` | `window.print()` over hand-built `.page` divs — letterhead, controlled-copy watermark, seal block, English stacked over Hindi, and `print-css.js` so `print-all.html` keeps its styles on `file://` | **Not a swap.** A markdown dialect carries none of that. A serialiser (`blocks-to-markdown.mjs`) and a CLI (`print-pdf.mjs`) add the second output: the same pack as a PDF, no browser |
+| `HMS` | A server-side, byte-deterministic ReportLab engine over 16 print-envelope types | **Not a swap** — a swap is a regression. The kit's job there is the Indian script that engine drops |
+| `book-kit` | **None.** It is a data library; the companion apps own their printing | `Book.markdown` — the missing step between the model and any PDF |
+
+**The general lesson, since three of three were wrong: a kit that takes markdown is not
+adopted by a caller that holds structured data.** The caller needs a serialiser first, and the
+serialiser is the work — one per consumer, not one call. Print-kit's README said otherwise and
+now says this (`9a7089e`).
+
+**Measured, not asserted:**
+
+| | Evidence |
+|---|---|
+| abhilekh | 246 templates across 6 packs serialise with **0 blocks lost**; `nabh-6 --all` → **50 PDFs**, 1 page each, 22–29 KB, `%PDF-1.7`; the same document rendered twice is byte-identical |
+| HMS | The same Hindi invoice: `report_pdf` extracts `IIIII IIIII`, print-kit extracts `सोहिल मोमिन`. Gujarati `રોગી` likewise |
+| book-kit | A real A5 twice, byte-identical; 32 assertions, the 4 PDF cases skipping with a reason without typst |
+
+**The defect that made HMS's adoption necessary, and was not in the plan.**
+`report_pdf.py` imports `TTFont` at the top and never registers a font, so every string is
+drawn in Helvetica. Devanagari has no glyphs there: a patient's name prints as `IIII III`, with
+no exception and no warning, on a hospital document. It is now stated in that module's own
+docstring with the reproduction, and **pinned by a test that fails if somebody fixes it
+quietly** — because the day it is fixed, the reason to keep two paths has to be argued again.
+The docstring also claimed its contract was "locked by `tests/test_batch115_pdf_generation_qa.py`";
+that file does not exist.
+
+**A defect of mine, found by reading rendered PDFs instead of markdown.** print-kit's emphasis
+is `*…*`; `_…_` is literal. All four serialisers put their meta line in underscores, so
+`_AAC-01 · Policy · Chapter AAC_` printed with the underscores on the page. Caught by
+extracting text with pymupdf. Fixed in abhilekh `2b3d302`, HMS `a25eb51`, book-kit `cc30c45`,
+and never shipped in HHMSPHARMA because the check ran before its first commit.
+
+---
+
+## 2026-12-13 — P2-15 · dailyforge: five of six already done, and the one whose fix was conditional
+
+`AUDIT.MD` ended with "every finding above is either fixed in the current docs or explicitly
+deferred with a documented reason". That is a claim about the **document**. Nobody had checked
+the **repository**, and the four fleet-side items were the ones worth checking.
+
+| Finding | State | Evidence |
+|---|---|---|
+| F-12 PolyForm is not OSI-approved | already closed | `FAQ.md:30` answers "Is DailyForge open source?" with "**No.** It is source-available…"; `README.md:19` repeats it; a grep for "open source" finds only that question |
+| F-13 local DB encryption | already closed | `SECURITY.md:8` threat model, `:160` "not additionally encrypted at rest", `:13` Argon2id + AES-256-GCM exports, `:19` salt in every export, `:167` why not the DB |
+| F-15 CI didn't test offline | already closed | `e2e/offline.spec.ts` drives first action → encrypted export → wipe → restore under `context.setOffline(true)`, failing on any request; `ci.yml:99` runs it |
+| F-17 legal entity | already closed | `CLA.md:6,22` name **DR SOHIL MOMIN**; India in `CLA.md:122`, `COMMERCIAL.md:193`, `TRADEMARK.md:133` |
+| F-18 pricing placeholder | already closed | `COMMERCIAL.md:54` "**Pricing: Contact for pricing.**", no figure in the file |
+| F-19 repo URL placeholder | **was open — fixed** | The repository is public, so its own condition ("add it once the repository is published") had been met and the URL was in no public document. Added at `README.md:20` and in Contact |
+
+**Why it survived:** F-19's fix was conditional on an event, and nothing watched for the event.
+A "deferred until X" item needs a test or a reminder, not a sentence, or it is forgotten the
+moment X happens.
+
+**What is not claimed:** F-15 is verified as *written*, not as *run* — `gh api` on `actions/runs`
+returns 403 for this token, so no CI run can be observed from a sandbox.
+
+---
+
+## 2026-12-13 — P2-14 · HHMSPHARMA: sibling, and the first PDF it has ever had
+
+Two halves, and the first one was a reading job.
+
+**The decision — sibling, not absorbed, not archived** (`docs/DECISION-SIBLING.md`). The repo
+looks like an HMS fork: FastAPI, SQLite, "HMS" 105 times in `TECH_DOCS.md`. Four axes say
+otherwise, and they are exactly the axes a merge would have to rewrite:
+
+| Axis | HHMSPHARMA | HMS |
+|---|---|---|
+| Client | Python + **Tkinter** desktop exe, **no database** (`client/ui_app.py:742` asserts `sqlite3` is never imported) | **Browser**, 43 JS files |
+| Persistence | **raw `sqlite3`**, two DBs in WAL, `BEFORE UPDATE/DELETE` triggers `RAISE(ABORT)` (`server/audit_db.py:36,42`) — append-only in the schema | **SQLAlchemy + Alembic**, 53 revisions |
+| Domain | Pharmacy first-class: `stock`, `balance`, `batchmaster`, `sales`, `salesdt`, `sales_return`, batch/expiry, GST per line | Hospital billing, no batch stock |
+| Release | `.exe` pair + `upgrade_and_rollback.ps1` with a verified backup before every upgrade | Web app, `VERSION` 0.0.3 |
+
+Archiving deletes the fleet's only batch/expiry stock ledger. Absorbing means rewriting one of
+the two clients and reconciling two migration regimes.
+
+**The invoice.** This repository had no PDF at all — `PDF` and `typst` appear zero times in its
+technical docs; every print path is the browser. `server/invoice_md.py` renders `print_payload`
+(the shape `get_sales_invoice` already builds) and `tools/print_invoice.py` lays it out through
+print-kit. **Nothing is recomputed**: every figure is the stored one, including the server's own
+`amount_in_words` — a renderer that recalculates a total is a second implementation of the GST
+rules, and the two disagree in front of a customer. A4 by default, because that is what its own
+HTML print path formats for and it keeps a two-item bill on **one page**; A5 took two. 9 tests,
+and the invoice is **created through the API**, so the renderer is checked against the database
+rather than against a fixture somebody typed.
+
+---
+
+## 2026-12-13 — P2-16 (second half) · scan keygen from forge, never from inside it
+
+keygen holds every private signing key in its working tree on purpose, so **every workflow
+inside it can read them**. Adding a scanner there would put it inside the blast radius it
+watches, with a token that can read the keys. So it runs from forge:
+
+- `tools/keygen-scan.py` classifies a ripsecrets report. The one allowed finding is a PEM
+  private key **under `hhms/keys/` and nothing else** — not a token in `app.js`, not a second
+  key in a convenient folder, not a note beside the key. That last case is not hypothetical: it
+  is how the issued-licence register came to share a tree with a signing key.
+- Every line is reduced to `path:line`, so a CI log never becomes a copy of the secret.
+- `.github/workflows/keygen-secret-scan.yml` checks keygen out read-only into **forge's**
+  runner, scans, classifies, and deletes the checkout in an `always()` step. A missing read
+  token **fails the job** rather than skipping it — a scan that silently does nothing is worse
+  than no scan, because the badge says the estate is watched.
+
+**Verified against the real repository, both ways:** clean → exit 0 with the key reported as
+allowed; a token planted at `hhms/keys/notes.txt` → exit 1 naming that path.
+
+**Two defects found by running it, not reading it:** a `./` prefix from a relative walk made
+the allowed key read as a violation, and a violation piped through `tee` reported success
+(a pipeline returns its last command's status).
+
+**The collaborator half was already correct** — the API returns exactly one account,
+`drsamonline`, admin. **Branch protection is the only thing left**, and it is not an agent's to
+do: `GET` and `PUT` on `repos/drsamonline/keygen/branches/main/protection` both return
+`403 Resource not accessible by integration`. Recorded in keygen's README (`fb6c196`) with the
+command, so the next session does not rediscover it.
+
+**A gate already over its ratchet, found on the way:** forge's `ruff check .` reports **331**
+against a committed baseline of **329**. Neither is in the new file (it is clean). The two
+arrived after 2026-12-11 and nobody saw them, because `actions/runs` is 403 from a sandbox.
+Recorded rather than baselined.
+
+---
 
 ## 2026-12-13 — P2-16 · keygen, read and then fixed where it could be
 

@@ -12,14 +12,14 @@ cannot do.
 
 | | |
 |---|---|
-| Tasks closed | **37 of 68** (36 shipped + 1 cancelled) |
-| Open | 31 — of which **P2-16 is three-quarters done** and its row stays open on purpose |
-| Repos with shipped work | 26 (of **217** in the fleet — four are newer than the sweep) |
+| Tasks closed | **40 of 68** (39 shipped + 1 cancelled) |
+| Open | 28 — of which **P2-16 is four-fifths done** and its row stays open on purpose |
+| Repos with shipped work | 31 (of **217** in the fleet — four are newer than the sweep) |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
 | Blocked on the environment | P1-07, P1-12's HMS half, P1-29, P1-32 — each needs a test run, and this pod cannot fork (4,097 zombies under an unresponsive PID 1) |
 
-Phase split: **P0 13/13 · P1 23/35 · P2 1/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
+Phase split: **P0 13/13 · P1 23/35 · P2 4/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
 
 ---
 
@@ -61,6 +61,14 @@ Phase split: **P0 13/13 · P1 23/35 · P2 1/16 · P3 0/4** — Phase 0 is closed
 | **knowledge** | `search_docs.py` — full text over .docx/.html/.csv too | `c963892` |
 | **Print-kit** | published (owner created the repo); adoption still open | `3ce2083` |
 | **Samhati** | `docs/EXEC-TIER.md` + 9 probes; `docs/ACP-BRIDGE.md` | `512f787`, `3714f6d` |
+| **Print-kit** | the "Consumers" claim corrected: wrong for all three consumers | `9a7089e` |
+| **abhilekh** | `blocks-to-markdown.mjs` + `print-pdf.mjs`: 246 templates, 0 blocks lost, 50 PDFs from one command | `cb8c688`, `2b3d302` |
+| **HMS** | `report_md.py` + `print_envelope.py`: the Hindi invoice ReportLab prints as `IIII III`; the Helvetica defect stated and pinned | `ebc8732`, `a25eb51` |
+| **book-kit** | `Book.markdown` + `print-book.mjs` | `a30a8e9`, `cc30c45` |
+| **HHMSPHARMA** | `docs/DECISION-SIBLING.md`; the repo's first PDF (`invoice_md.py`, `print_invoice.py`) | `d9a79c6` |
+| **dailyforge** | F-12/13/15/17/18 verified done, F-19 fixed | `4f17830` |
+| **forge** | `tools/keygen-scan.py` + `keygen-secret-scan.yml` | `1dd9c1b` |
+| **keygen** | collaborator list, branch-protection gap, where the scan runs | `fb6c196` |
 
 ---
 
@@ -72,7 +80,7 @@ Phase split: **P0 13/13 · P1 23/35 · P2 1/16 · P3 0/4** — Phase 0 is closed
 | **P1-17** | Closed as delivered by P1-18 | — |
 | **P1-24** | Cancelled: base-bench is a base converter, not a benchmarking app | — |
 | **P1-26** | Closed: search already existed in all three; ingest delivered in NIDHI. corpus-extendum and app-memory need no reader of your files | — |
-| **P2-16 keygen** | **Three of five.** Build workflow is `workflow_dispatch` only (`1fca44d`); the issued-licence register moved to `knowledge/notes/keygen-issued-2026.md` (`14912b9`) and out of keygen (`2fa653c`); the key policy is in its README (`3e1d516`). **Remaining:** branch protection + collaborators (403 for this token — owner action), and `ripsecrets` run **from forge against** keygen, never inside it | owner: protection; then a forge job |
+| **P2-16 keygen** | **Four of five.** The scan now runs from forge (`1dd9c1b`), the collaborator list was read and is already one account (`fb6c196`). **Remaining: branch protection only** — 403 for this token, owner action. *Superseded detail below.* **Three of five.** Build workflow is `workflow_dispatch` only (`1fca44d`); the issued-licence register moved to `knowledge/notes/keygen-issued-2026.md` (`14912b9`) and out of keygen (`2fa653c`); the key policy is in its README (`3e1d516`). **Remaining:** branch protection + collaborators (403 for this token — owner action), and `ripsecrets` run **from forge against** keygen, never inside it | owner: protection; then a forge job |
 | **P2-01 print-kit** | **Published** at `drsamonline/Print-kit` (`3ce2083`), repo created by the owner. What remains is **adoption** in abhilekh, HMS and book-kit — one call each | — |
 | **P1-01/P1-02 unpushed at the time of writing** | Both commits are local: a fork-cap probe leaked 4,096 zombies and the pod's PID budget (ulimit -u 4096) filled, so `git push`, `gh` and `node` could not start a process. Nothing in any repo is broken; one `git -C samhati push` lands them | — |
 | **P1-12 HMS half** | feather already had document search; knowledge now does; **HMS's `MedicalDocument` stores a title and a path but no text**, so content search there needs a column, a migration and an endpoint | — |
