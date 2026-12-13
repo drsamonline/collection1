@@ -10,14 +10,15 @@
 
 ---
 
-## Where this stands — 2026-12-11
+## Where this stands — 2026-12-13
 
 | | |
 |---|---|
-| **Tasks** | 18 done · 47 open · 65 total |
-| **Shipped in** | forge (3 gates), Samhati, kosh, All4ONE, app-builder, web-kit, knowledge, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
-| **Docs corrected in place** | 6 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11) |
-| **The finding that reshaped the plan** | 7 of 28 stated limitations were stale. Six of the first nine P1 items I attempted were already implemented. The README is the least current file in this fleet — every remaining item starts with a 10-minute check against ROADMAP, CHANGELOG and code before any building |
+| **Tasks** | **37 done · 2 in progress · 29 open · 68 total** |
+| **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
+| **Docs corrected in place** | 8 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11) |
+| **The finding that reshaped the plan** | **9 of the tasks closed since are ones whose premise was stale**: already implemented (feather's text layer, feather's search, three of P0-08's four ports, TaskMeet's Pages), already there under another name, or a different task entirely (P1-26 was search, not ingest). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
+| **The fleet** | 217 repositories — four are newer than the 213-repo sweep (P2-14/15/16 and Print-kit) |
 
 Consistency is machine-checked: every checkbox in Part 4 has a row in Part 3 or 3b, every row has
 a checkbox, every completed item cites its commit, and the phase counts above sum to the total.
