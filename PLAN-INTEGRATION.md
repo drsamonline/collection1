@@ -341,7 +341,7 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 37 of 68 closed · 0 in progress · 31 open**
+**Progress: 37 of 68 closed · 2 in progress (P2-16 three-quarters, P2-01 adoption) · 29 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Session state — resume here
 
-**Last updated:** 2026-12-12 (IST) · after P1-33, P1-34, P1-13, P1-26 · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
+**Last updated:** 2026-12-13 (IST) · after P1-01, P1-02, P2-01 and the four newer repos · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
 
 This file exists so a new session can start without re-reading six documents or re-deriving
 anything. It records what is true *now*, what is half-done, and what the environment can and
@@ -13,10 +13,11 @@ cannot do.
 | | |
 |---|---|
 | Tasks closed | **37 of 68** (36 shipped + 1 cancelled) |
-| Open | 31 |
+| Open | 31 — of which **P2-16 is three-quarters done** and its row stays open on purpose |
 | Repos with shipped work | 26 (of **217** in the fleet — four are newer than the sweep) |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
+| Blocked on the environment | P1-07, P1-12's HMS half, P1-29, P1-32 — each needs a test run, and this pod cannot fork (4,097 zombies under an unresponsive PID 1) |
 
 Phase split: **P0 13/13 · P1 23/35 · P2 1/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
 
@@ -71,6 +72,7 @@ Phase split: **P0 13/13 · P1 23/35 · P2 1/16 · P3 0/4** — Phase 0 is closed
 | **P1-17** | Closed as delivered by P1-18 | — |
 | **P1-24** | Cancelled: base-bench is a base converter, not a benchmarking app | — |
 | **P1-26** | Closed: search already existed in all three; ingest delivered in NIDHI. corpus-extendum and app-memory need no reader of your files | — |
+| **P2-16 keygen** | **Three of five.** Build workflow is `workflow_dispatch` only (`1fca44d`); the issued-licence register moved to `knowledge/notes/keygen-issued-2026.md` (`14912b9`) and out of keygen (`2fa653c`); the key policy is in its README (`3e1d516`). **Remaining:** branch protection + collaborators (403 for this token — owner action), and `ripsecrets` run **from forge against** keygen, never inside it | owner: protection; then a forge job |
 | **P2-01 print-kit** | **Published** at `drsamonline/Print-kit` (`3ce2083`), repo created by the owner. What remains is **adoption** in abhilekh, HMS and book-kit — one call each | — |
 | **P1-01/P1-02 unpushed at the time of writing** | Both commits are local: a fork-cap probe leaked 4,096 zombies and the pod's PID budget (ulimit -u 4096) filled, so `git push`, `gh` and `node` could not start a process. Nothing in any repo is broken; one `git -C samhati push` lands them | — |
 | **P1-12 HMS half** | feather already had document search; knowledge now does; **HMS's `MedicalDocument` stores a title and a path but no text**, so content search there needs a column, a migration and an endpoint | — |
@@ -124,6 +126,9 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 | **Findings go back into the repo that made the claim**, with the evidence in the diff | 7 repos |
 | **Tables for status**, prose only for reasoning | owner's instruction |
 | Don't put backticks in a double-quoted shell string — it ate a commit message once | — |
+| **Before creating any new repo (a kit or an app), ask the owner to create it and send the link — then push to it.** Never hand a new kit over as an archive in chat. Owner's instruction, 2026-12-12, after print-kit was delivered as a zip; the same day `Print-kit` was created and the kit pushed to it | owner's instruction |
+| **This token cannot create a repository.** `createRepository` is refused (403) on both the GraphQL and REST paths. Ask, wait for the link, then push | P2-01 |
+| **When `git` cannot fork, push through the Git Data API.** `blob → tree → commit → ref` with `urllib` and `GH_TOKEN` needs no child process, so it works on a pod whose process table is full. Every push done this way was read back to confirm | 2026-12-13 |
 | **A probe must not be able to kill the machine it tests.** P5 forked 64 children that each kept forking; 4,096 orphans later the pod could not start a process. Bound every probe, and make a forked child exit before it continues | P1-01 |
 | **A rename is a bug.** Twice this session the defect was a symbol renamed into a collision: TTB's `formatCode` wired where the old regex sat, and NIDHI's `fromHtml` wrapper renamed onto the function it wrapped, which recursed until V8 ran out of memory. Read the diff for name collisions before reading the logic | P1-26 |
 | **A leading-wildcard `LIKE` is not a search.** UniRep returned **0 rows** for every two-word query and nobody had noticed, because the single-word case looked fine | P1-34 |
@@ -134,33 +139,26 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 
 ---
 
-## 6. The next ten, in order — **start at P2-01's publish, then P2-02**
+## 6. The next ten, in order — **start at P2-01's adoption half**
 
 | # | ID | Task | Needs |
 |---|---|---|---|
-| 1 | P2-01 | print-kit **adoption** in abhilekh, HMS, book-kit | those repos |
-| 2 | P1-07 | HMS polars reporting + flowgger audit sink | Python |
-| 3 | P1-29 | classical-text readers (MATERIA-MEDICA-BUILDER, app-organon-reader) | Python |
-| 6 | P1-32 | app-endpoints + sui: webclaw keeping 2,214 entries current | Python |
-| 7 | P1-12 | the **HMS** half: a text column, a migration and a search endpoint | Python |
-| 8 | P2-02 | **i18n-kit** — ask the owner for the repo first, then build | owner creates repo |
-| 9 | P2-03 | diagram-kit | owner creates repo |
-| 10 | P2-04 | sandbox-kit | owner creates repo |
+| 1 | P2-01 | print-kit **adoption** in `abhilekh`, `HMS`, `book-kit` — one call per consumer, `Print.render(markdown, opts)` in place of its own HTML-print path | those repos |
+| 2 | P2-16 | keygen's last two: branch protection + collaborator list (owner), and `ripsecrets` run **from forge against** keygen | owner + a forge job |
+| 3 | P2-15 | dailyforge's four fleet-side gaps from its own `AUDIT.MD`: F-12 PolyForm, F-13 DB encryption, F-15 offline CI, F-17/F-18/F-19 placeholders | API-only; no pod needed |
+| 4 | P2-14 | HHMSPHARMA: record absorb-or-sibling with its reason, then one invoice through print-kit (it has no PDF at all) | that repo |
+| 5 | P1-07 | HMS polars reporting + flowgger audit sink | Python + a pod that can run pytest |
+| 6 | P1-29 | classical-text readers (MATERIA-MEDICA-BUILDER, app-organon-reader, app-thermals, open-materia-medica) | Python |
+| 7 | P1-32 | app-endpoints + sui: webclaw keeping 2,214 entries current | Python |
+| 8 | P1-12 | the **HMS** half: a text column, a migration and a search endpoint | Python |
+| 9 | P2-02 | **i18n-kit** — **ask the owner for the repo first**, then build | owner creates repo |
+| 10 | P2-03 / P2-04 | diagram-kit, sandbox-kit — same rule: ask for the repo, then build | owner creates repo |
 
 Done and off the list: P1-33 (`71ff025`), P1-34 (`7833155`), P1-13 (`b4a38a0`/`7aec73e`),
 P1-26 (`d702ffe`), P1-11 (`946c869`), P0-08 (`7755927`), P1-09 (`237a685`),
 P1-31 (`9cb003d`), P1-12 (`c963892`), P1-08 (`ae68fca`), P1-10 (`1302c23`),
-P1-01 (`512f787`), P1-02 (`3714f6d`).
-**Phase 0 is closed.** P2-01 is published at `drsamonline/Print-kit` (`3ce2083`) with
-adoption still open.
-
-Done and off the list: P1-33 (`71ff025`), P1-34 (`7833155`), P1-13 (`b4a38a0`/`7aec73e`),
-P1-26 (`d702ffe`).
-
-When P2-05 and P2-06 arrive they need **rare single-word names with no prefix**; the kits keep
-the `-kit` suffix.
-
----
+P1-01 (`62f908d`), P1-02 (`62f908d`), P2-01 (`3ce2083`, published).
+**Phase 0 is closed.**
 
 ## 7. Resume prompt
 
@@ -169,12 +167,23 @@ the `-kit` suffix.
 > then `PLAN-INTEGRATION.md` Part 4 (the checklist, which is the authority for what is open),
 > then `PROGRESS.md` (what was done and the evidence).
 >
-> Work the "next ten" in SESSION-STATE.md in order, starting at P1-33. For each task:
-> verify the premise against the repo's ROADMAP, CHANGELOG and code **before** building —
-> six of the first nine P1 items were already implemented; run the verification command and
-> read its output before claiming anything is done; write the finding back into the repo that
-> made the claim; then tick the checkbox in Part 4, add a PROGRESS.md entry with the commit
-> hash, and push.
+> Work the "next ten" in SESSION-STATE.md in order, starting at **P2-01's adoption half**.
+> For each task: verify the premise against the repo's ROADMAP, CHANGELOG and code **before**
+> building — 9 of the tasks closed so far turned out to be already done, half done, or a
+> different task entirely; run the verification command and read its output before claiming
+> anything is done; write the finding back into the repo that made the claim; then tick the
+> checkbox in Part 4, add a PROGRESS.md entry with the commit hash, and push.
+>
+> **Before creating any new repository — a kit or an app — ask me to create it and send you
+> the link, then push to it.** Do not hand a new kit over as a file or an archive in chat.
+> This token cannot create repositories (`createRepository` is 403 on both the GraphQL and
+> REST paths), so asking is the only path.
 >
 > Report status as tables only. New apps and repos take a rare single word with no prefix;
 > only kits carry a prefix. Push work to the repos, not into the chat.
+>
+> **If `git` cannot fork** (`cannot fork() for remote-https`, a full process table), push
+> through the Git Data API instead — `blob → tree → commit → ref` with `urllib` and
+> `GH_TOKEN` needs no child process — and read the result back before calling it pushed.
+> Say so in the commit message, and reconcile the local branch with
+> `git fetch && git reset --hard origin/main` once the pod is healthy again.
