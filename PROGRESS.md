@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**34 of 65 complete.** Last updated 2026-12-13.
+**34 of 68 complete.** Last updated 2026-12-13.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -44,6 +44,31 @@ file is the history behind it.
 | P2-01 print-kit built and published | 2 | built | `drsamonline/Print-kit` `3ce2083` — adoption open |
 | P1-01 exec tier spec + probes | 1 | done | Samhati `512f787` |
 | P1-02 ACP editor bridge spec | 1 | done | Samhati `3714f6d` |
+
+## 2026-12-13 — P2-16 · keygen, read and then fixed where it could be
+
+The repository is private and holds `hhms/keys/private.pem` in the working tree, on
+purpose: a licence must be re-issuable from any machine. That design means **access to the
+repository is access to every key in it**, so the controls are the whole of the protection.
+Reading it found three things worth changing, and two that are not mine to change.
+
+| Found | Fixed |
+|---|---|
+| The only workflow triggered on **`push` to main touching `*/keys/**`** — and it checks out the private key and ships an exe that contains it, under `contents: write` | **`workflow_dispatch` only** (`1fca44d`). A key-reading build with a write token should never start because somebody committed |
+| The issued-licence register sat at `hhms/issued/2026.csv`, beside the key — a customer list sharing a folder tree with a signing key | **Moved** to `knowledge/notes/keygen-issued-2026.md` (`14912b9`), with the source path and sha256 in the front matter, then removed from keygen (`2fa653c`). It was header-only, which is exactly when a register should move |
+| No stated policy for the key store | The README now has one (`3e1d516`): access = key access, the build is manual, the register is elsewhere, a key that has ever left is burned, and **do not add a second workflow** |
+
+**The scanning stance, stated rather than clicked.** A deliberately-committed private key
+cannot be "resolved" in an alert — clicking a button does not un-leak it. The policy says
+the alerts are expected, and that excluding `*/keys/*.pem` is the only honest allowlist if
+they become noise, with the reason in the file that does it.
+
+**What is left, and why it is not done here.** Branch protection and the collaborator list
+return **403 for this token**, so they are an owner action. And `ripsecrets` — P0-01's gate —
+must run **from forge against this repository, not inside it**: every workflow in keygen
+runs with access to the keys, so adding a scanner there would create the exact risk the
+policy forbids. The row stays open until those two land.
+
 
 ## 2026-12-13 — P1-01 · The exec tier's contract, and the probes that measure it
 
