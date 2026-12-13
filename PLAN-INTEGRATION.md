@@ -341,15 +341,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 35 of 65 closed · 0 in progress · 30 open**
+**Progress: 37 of 68 closed · 0 in progress · 31 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
-| P1 — fill gaps | 21 | 14 | 35 |
-| P2 — kits & suites | 1 | 12 | 13 |
+| P1 — fill gaps | 23 | 12 | 35 |
+| P2 — kits & suites | 1 | 15 | 16 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **35** | **30** | **65** |
+| **all** | **37** | **31** | **68** |
 
 ### Phase 0 — easy wins
 
@@ -369,8 +369,8 @@ state; this table is the record of where each came from.
 
 ### Phase 1 — fill the gaps
 
-- [ ] **P1-01** isolated `exec` tier spec for Samhati
-- [ ] **P1-02** ACP editor bridge for Samhati
+- [x] **P1-01** isolated `exec` tier spec — done 2026-12-12, Samhati `512f787`: `docs/EXEC-TIER.md` states seven guarantees (write scope, read scope, network, process, resources, identity, attribution), what it deliberately does **not** guarantee, the one `run()` interface with `result.sandbox` naming the backend (`"none"` a legal and visible answer), the backend per platform (bubblewrap, sandbox-exec, AppContainer+Job object or mxc), and three decisions for the owner. `tests/exec_tier_probes.py` is nine probes, one per guarantee: measured on this machine **4 pass, 3 fail, 2 inconclusive** — the failures are exactly C1, C4 and C5, which is what no backend does; P3/P4 report inconclusive rather than passing because there is no `~/.ssh/id_rsa` here and no route, so a refusal would prove nothing
+- [x] **P1-02** ACP editor bridge — done 2026-12-12, Samhati `3714f6d`: `docs/ACP-BRIDGE.md`. Samhati is already reachable four ways and none gives an editor a **session**; MCP calls tools, and a tool that writes a file behind a dirty buffer is how a user loses an afternoon. Four obligations (the buffer is the truth, every change is a patch, the gate still applies, the transcript stays local), the six methods, the four refusals (no patch without a buffer, no terminal until `exec` is contained, no secrets in the transcript, no silent multi-file patch), the module shape, and six tests a **fake editor** can run in CI. Three decisions for the owner: ship before the exec backend exists (yes, terminal absent), pin the ACP revision, and who owns undo (the editor)
 - [ ] **P1-03** `trestle uproot` residue sweep + `vanish` MFT scan
 - [ ] **P1-04** `trestle titan` tweak catalogue with verified backup/undo
 - [ ] **P1-05** `savehorse pulse` trim + policy engine with dry-run
@@ -420,6 +420,9 @@ state; this table is the record of where each came from.
 - [ ] **P2-11** print path: volumen markdown → typst → PDF
 - [ ] **P2-12** JS/legacy decision: boa vs andromeda for nodus; Ruffle for sorex
 - [x] **P2-13** GENTOOL off-Windows — done 2026-12-11, GENTOOL `844e5cc`: all five Windows-only commands exit 3 with one sentence, bad input exits 2, `build-shim` builds a working DLL on Linux. 7 new tests, suite 205 passed
+- [ ] **P2-14** HHMSPHARMA: it is a second hospital system — decide sibling, absorb, or archive, and adopt print-kit for invoices
+- [ ] **P2-15** dailyforge: adopt the fleet's kits (print-kit for the weekly sheet; i18n-kit when it exists) and run the claims audit its own `AUDIT.MD` asks for
+- [ ] **P2-16** keygen: the one repo where a leak is unrecoverable — put it behind the ripsecrets gate, document the key-handling policy, confirm it is private
 
 ### Phase 3 — big bets
 

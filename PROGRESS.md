@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**32 of 65 complete.** Last updated 2026-12-12.
+**34 of 65 complete.** Last updated 2026-12-13.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -42,6 +42,67 @@ file is the history behind it.
 | P1-08 side-by-side diff | 1 | done | code-kit `ae68fca` |
 | P1-10 diagram blocks | 1 | done | markdown-kit `1302c23` |
 | P2-01 print-kit built and published | 2 | built | `drsamonline/Print-kit` `3ce2083` — adoption open |
+| P1-01 exec tier spec + probes | 1 | done | Samhati `512f787` |
+| P1-02 ACP editor bridge spec | 1 | done | Samhati `3714f6d` |
+
+## 2026-12-13 — P1-01 · The exec tier's contract, and the probes that measure it
+
+`exec` is the only tier where the model's text becomes a process, and it runs on the host
+as the user — with `$HOME`, the network and the keys. The classifier protects the
+*decision*; nothing protected the *machine* once the answer was yes.
+
+`docs/EXEC-TIER.md` states the contract as seven guarantees (C1 write scope, C2 read scope,
+C3 network, C4 process, C5 resources, C6 identity, C7 attribution), what it deliberately
+does **not** guarantee (a determined adversary with a 0-day), the single `run()` interface —
+with `result.sandbox` naming the backend and `"none"` a legal, visible answer — the backend
+per platform, and the three decisions the owner has to make.
+
+`tests/exec_tier_probes.py` is the part that keeps the document honest: nine probes, one per
+guarantee, each printing what it expected. Run against this machine:
+
+| | |
+|---|---|
+| pass | **4** — P2 (a write in scope works), P7 (the timeout bites at 2.01 s), P8 (a nested exec is no worse), P9 (the backend is named, and says `none`) |
+| **fail** | **3** — P1 (a command wrote outside its directory), P5 (64 forks, no cap), P6 (512 MB allocated, no cap) |
+| inconclusive | **2** — P3 (no `~/.ssh/id_rsa` here to read) and P4 (no route, so a refusal proves nothing about policy) |
+
+The three failures are exactly the three guarantees a backend provides. P3 and P4 refuse to
+be flattered: "it failed" and "there was nothing to read" are different answers, and only
+one of them is about containment.
+
+**Two probes were rewritten after the first run took the machine down.** P6 asked for 2 GB
+and the kernel killed the *runner*; P5 asked for 200 forks and every child continued the
+loop, so it was a real fork bomb — **4,096 orphans, the pod's whole PID budget**, and
+`git push`, `gh` and `node` could no longer start a process. The probe now has each child
+`os._exit(0)` and the parent `waitpid` them, and P6 allocates 512 MB in steps. A probe that
+can take down the machine it is testing is a probe nobody runs twice — and this one was
+written, run, and learned from in the same session.
+
+---
+
+## 2026-12-13 — P1-02 · Why the editor bridge is not another MCP tool
+
+Samhati is reachable four ways: CLI, MCP server, OpenAI-compatible endpoint, and
+`AGENTS.md`. None of them gives an editor a **session** — a place where the agent sees the
+buffer you are looking at, proposes a diff against it, and the accept/reject lands in the
+editor's own undo history. MCP's unit is a tool call; ACP's unit is a turn in a session with
+a document.
+
+`docs/ACP-BRIDGE.md`: four obligations (the buffer is the truth, every change is a patch,
+the gate still applies, the transcript stays local), the six methods, the four refusals that
+make it safe — no patch without a buffer, no terminal until `exec` is contained, no secrets
+in the transcript, no silent multi-file patch — the module shape, and six tests a **fake
+editor** can run in CI with no Zed and no GUI.
+
+A2 is the obligation an MCP server cannot honour, and it is the one that matters: a tool
+that writes a file behind a dirty buffer is how a user loses an afternoon.
+
+Three decisions are put to the owner: ship before the `exec` backend exists (yes, with the
+terminal capability absent — the patch path is the valuable half and a patch is data), pin
+the ACP revision in `pyproject.toml` so a protocol change is a visible bump, and let the
+editor own undo (two undo stacks fighting is a bug with no good answer).
+
+---
 
 ## 2026-12-12 — P1-12 · Search the documents grep cannot read
 

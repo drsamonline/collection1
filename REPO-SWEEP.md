@@ -2,7 +2,7 @@
 
 **Generated 2026-12-11.** Every repository in the fleet was scanned by reading its own README for what it claims and what it admits it does not do. The gap column quotes the repo's own words; the source column is filled only where a source genuinely helps.
 
-**213 repos scanned · 71 with a source that helps · 142 with no fit.** A dash is a decision, not an omission: it means neither the 56 sources nor the two round-2 lists contain anything that would make that repo better.
+**213 repos scanned · 71 with a source that helps · 142 with no fit.** (Four repositories have been created since this sweep — see *Added after the sweep* at the end.) A dash is a decision, not an omission: it means neither the 56 sources nor the two round-2 lists contain anything that would make that repo better.
 
 ## How to read this
 
@@ -504,3 +504,19 @@ one was written back where it belongs, with the evidence and the date:
    the check. Anyone acting on a row should read this section first.
 3. **A repo with no ROADMAP or CHANGELOG cannot be verified from documentation** — for those,
    only reading the code answers the question, and that is the remaining work.
+
+## Added after the sweep — 2026-12-11 → 13
+
+Four repositories exist that this sweep did not scan. Three were created by the owner;
+the fourth was built in this plan and published to a repo the owner created.
+
+| Repo | Created | What it is | What the plan does about it |
+|---|---|---|---|
+| **HHMSPHARMA** | 2026-12-11 | Offline LAN hospital management **and pharmacy billing** for Windows clinics — FastAPI + SQLite in WAL mode, one server PC, `hms-pharmacy-server.exe` | **P2-14.** It is a second hospital system beside `HMS`, which is the first thing to settle: sibling for pharmacy-only clinics, absorbed into HMS, or archived. Whichever it is, invoices are a `print-kit` job |
+| **dailyforge** | 2026-12-12 | One tiny science-backed action per day, tracked on an offline dashboard; carries its own `ADR.MD`, `ARCHITECTURE.MD`, `AUDIT.MD`, `PLAN.MD` | **P2-15.** A young app with its own audit discipline, so the fleet's contribution is kits, not architecture: `print-kit` for the weekly sheet, `i18n-kit` when it exists, and the claims audit its `AUDIT.MD` already asks for |
+| **keygen** | 2026-12-12 | Private, on purpose: every product's **private signing key**, one folder per project, so a licence can be re-issued from any machine without a secret living in a product repo | **P2-16.** The one repository in the fleet where a leak is unrecoverable. It needs the `ripsecrets` gate (P0-01's rules, which currently apply to `forge` and not here), a written key-handling policy, and a confirmation that it is private |
+| **Print-kit** | 2026-12-12 | Markdown to a print-ready PDF through typst — built by **P2-01** and pushed to a repo the owner created | Already **P2-01**; the remaining half is adoption in `abhilekh`, `HMS` and `book-kit` |
+
+That takes the fleet from **213 to 217** repositories, and the plan from 65 rows to 68.
+Nothing in the original sweep is invalidated: none of the four changes a fit or a dash
+already recorded, because none of them is a source — three are apps and one is a key store.

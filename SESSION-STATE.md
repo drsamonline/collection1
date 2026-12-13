@@ -12,13 +12,13 @@ cannot do.
 
 | | |
 |---|---|
-| Tasks closed | **35 of 65** (34 shipped + 1 cancelled) |
-| Open | 30 |
-| Repos with shipped work | 26 |
+| Tasks closed | **37 of 68** (36 shipped + 1 cancelled) |
+| Open | 31 |
+| Repos with shipped work | 26 (of **217** in the fleet — four are newer than the sweep) |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
 
-Phase split: **P0 13/13 · P1 21/35 · P2 1/13 · P3 0/4** — Phase 0 is closed.
+Phase split: **P0 13/13 · P1 23/35 · P2 1/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
 
 ---
 
@@ -59,6 +59,7 @@ Phase split: **P0 13/13 · P1 21/35 · P2 1/13 · P3 0/4** — Phase 0 is closed
 | **markdown-kit** | `Md.diagram()` hook + a `Md.stream()` fence defect fixed | `1302c23` |
 | **knowledge** | `search_docs.py` — full text over .docx/.html/.csv too | `c963892` |
 | **Print-kit** | published (owner created the repo); adoption still open | `3ce2083` |
+| **Samhati** | `docs/EXEC-TIER.md` + 9 probes; `docs/ACP-BRIDGE.md` | `512f787`, `3714f6d` |
 
 ---
 
@@ -71,6 +72,7 @@ Phase split: **P0 13/13 · P1 21/35 · P2 1/13 · P3 0/4** — Phase 0 is closed
 | **P1-24** | Cancelled: base-bench is a base converter, not a benchmarking app | — |
 | **P1-26** | Closed: search already existed in all three; ingest delivered in NIDHI. corpus-extendum and app-memory need no reader of your files | — |
 | **P2-01 print-kit** | **Published** at `drsamonline/Print-kit` (`3ce2083`), repo created by the owner. What remains is **adoption** in abhilekh, HMS and book-kit — one call each | — |
+| **P1-01/P1-02 unpushed at the time of writing** | Both commits are local: a fork-cap probe leaked 4,096 zombies and the pod's PID budget (ulimit -u 4096) filled, so `git push`, `gh` and `node` could not start a process. Nothing in any repo is broken; one `git -C samhati push` lands them | — |
 | **P1-12 HMS half** | feather already had document search; knowledge now does; **HMS's `MedicalDocument` stores a title and a path but no text**, so content search there needs a column, a migration and an endpoint | — |
 
 Nothing else is in flight. Every other open task is untouched.
@@ -122,6 +124,7 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 | **Findings go back into the repo that made the claim**, with the evidence in the diff | 7 repos |
 | **Tables for status**, prose only for reasoning | owner's instruction |
 | Don't put backticks in a double-quoted shell string — it ate a commit message once | — |
+| **A probe must not be able to kill the machine it tests.** P5 forked 64 children that each kept forking; 4,096 orphans later the pod could not start a process. Bound every probe, and make a forked child exit before it continues | P1-01 |
 | **A rename is a bug.** Twice this session the defect was a symbol renamed into a collision: TTB's `formatCode` wired where the old regex sat, and NIDHI's `fromHtml` wrapper renamed onto the function it wrapped, which recursed until V8 ran out of memory. Read the diff for name collisions before reading the logic | P1-26 |
 | **A leading-wildcard `LIKE` is not a search.** UniRep returned **0 rows** for every two-word query and nobody had noticed, because the single-word case looked fine | P1-34 |
 | **Measure the cost of the fix, not only the win.** The first UniRep index was +18.5 MB; `WITHOUT ROWID` and dropping an unused index made it +5.4 MB | P1-34 |
@@ -137,9 +140,7 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 |---|---|---|---|
 | 1 | P2-01 | print-kit **adoption** in abhilekh, HMS, book-kit | those repos |
 | 2 | P1-07 | HMS polars reporting + flowgger audit sink | Python |
-| 3 | P1-01 | isolated `exec` tier spec for Samhati | — |
-| 4 | P1-02 | ACP editor bridge for Samhati | — |
-| 5 | P1-29 | classical-text readers (MATERIA-MEDICA-BUILDER, app-organon-reader) | Python |
+| 3 | P1-29 | classical-text readers (MATERIA-MEDICA-BUILDER, app-organon-reader) | Python |
 | 6 | P1-32 | app-endpoints + sui: webclaw keeping 2,214 entries current | Python |
 | 7 | P1-12 | the **HMS** half: a text column, a migration and a search endpoint | Python |
 | 8 | P2-02 | **i18n-kit** — ask the owner for the repo first, then build | owner creates repo |
@@ -148,7 +149,8 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 
 Done and off the list: P1-33 (`71ff025`), P1-34 (`7833155`), P1-13 (`b4a38a0`/`7aec73e`),
 P1-26 (`d702ffe`), P1-11 (`946c869`), P0-08 (`7755927`), P1-09 (`237a685`),
-P1-31 (`9cb003d`), P1-12 (`c963892`), P1-08 (`ae68fca`), P1-10 (`1302c23`).
+P1-31 (`9cb003d`), P1-12 (`c963892`), P1-08 (`ae68fca`), P1-10 (`1302c23`),
+P1-01 (`512f787`), P1-02 (`3714f6d`).
 **Phase 0 is closed.** P2-01 is published at `drsamonline/Print-kit` (`3ce2083`) with
 adoption still open.
 
