@@ -152,26 +152,34 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 
 ---
 
-## 6. The next ten, in order — **start at P2-01's adoption half**
+## 6. The next ten, in order — **start at P2-02, which needs a repository from the owner**
+
+Everything in the previous list that could be done without the owner is **done**: P2-01, P2-14,
+P2-15, P1-07, P1-29, P1-32 and P1-12 all closed on 2026-12-13/14, and P2-16's scan half shipped.
+What is left in it needs something only the owner can do.
 
 | # | ID | Task | Needs |
 |---|---|---|---|
-| 1 | P2-01 | print-kit **adoption** in `abhilekh`, `HMS`, `book-kit` — one call per consumer, `Print.render(markdown, opts)` in place of its own HTML-print path | those repos |
-| 2 | P2-16 | keygen's last two: branch protection + collaborator list (owner), and `ripsecrets` run **from forge against** keygen | owner + a forge job |
-| 3 | P2-15 | dailyforge's four fleet-side gaps from its own `AUDIT.MD`: F-12 PolyForm, F-13 DB encryption, F-15 offline CI, F-17/F-18/F-19 placeholders | API-only; no pod needed |
-| 4 | P2-14 | HHMSPHARMA: record absorb-or-sibling with its reason, then one invoice through print-kit (it has no PDF at all) | that repo |
-| 5 | P1-07 | HMS polars reporting + flowgger audit sink | Python + a pod that can run pytest |
-| 6 | P1-29 | classical-text readers (MATERIA-MEDICA-BUILDER, app-organon-reader, app-thermals, open-materia-medica) | Python |
-| 7 | P1-32 | app-endpoints + sui: webclaw keeping 2,214 entries current | Python |
-| 8 | P1-12 | the **HMS** half: a text column, a migration and a search endpoint | Python |
-| 9 | P2-02 | **i18n-kit** — **ask the owner for the repo first**, then build | owner creates repo |
-| 10 | P2-03 / P2-04 | diagram-kit, sandbox-kit — same rule: ask for the repo, then build | owner creates repo |
+| 1 | P2-02 | **i18n-kit** — built and pushed once the repository exists | **owner creates `i18n-kit`** |
+| 2 | P2-03 | **diagram-kit** — same rule | **owner creates `diagram-kit`** |
+| 3 | P2-04 | **sandbox-kit** — same rule | **owner creates `sandbox-kit`** |
+| 4 | P2-16 | the last fifth: **branch protection on keygen's `main`** | **owner, or a token with admin** — `GET`/`PUT` on `branches/main/protection` are both 403 for an agent |
+| 5 | P2-05 | app-terminal: decision recorded, work started if greenlit | owner decision |
+| 6 | P2-06 | app-data-workbench: decision recorded, work started if greenlit | owner decision |
+| 7 | P1-03 | `trestle uproot` residue sweep + `vanish` MFT scan | **Rust/cargo** (absent) |
+| 8 | P1-04 | `trestle titan` tweak catalogue with verified backup/undo | **Rust/cargo** (absent) |
+| 9 | P1-15 | volumen dump vs webclaw on 20 real pages | **a C compiler** (absent) |
+| 10 | P1-19 | pure-Rust codec ports for ziptastic | **Rust/cargo** (absent) |
 
-Done and off the list: P1-33 (`71ff025`), P1-34 (`7833155`), P1-13 (`b4a38a0`/`7aec73e`),
-P1-26 (`d702ffe`), P1-11 (`946c869`), P0-08 (`7755927`), P1-09 (`237a685`),
-P1-31 (`9cb003d`), P1-12 (`c963892`), P1-08 (`ae68fca`), P1-10 (`1302c23`),
-P1-01 (`62f908d`), P1-02 (`62f908d`), P2-01 (`3ce2083`, published).
-**Phase 0 is closed.**
+**Six of the ten cannot start in this sandbox at all** — three need a repository the owner must
+create, one needs an owner token, two need an owner decision, and four need a toolchain that is
+not installed (Rust, a C compiler). That is the honest state of the plan, not a shortage of work
+already done: 45 of 68 are closed.
+
+**What a session can still do without asking:** P1-28 (CLDR palette), P1-16 (save-page-as-one-file
+in five browsers), P1-05/P1-06 (savehorse, sift/scout), P1-20 (heavenzip scheduler), P2-07–P2-13,
+P3-01–P3-04 — every one of them is in the repository that already exists and needs nothing but
+time.
 
 ## 7. Resume prompt
 
