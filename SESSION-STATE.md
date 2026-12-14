@@ -12,14 +12,14 @@ cannot do.
 
 | | |
 |---|---|
-| Tasks closed | **40 of 68** (39 shipped + 1 cancelled) |
-| Open | 28 — of which **P2-16 is four-fifths done** and its row stays open on purpose |
+| Tasks closed | **42 of 68** (41 shipped + 1 cancelled) |
+| Open | 26 — of which **P2-16 is four-fifths done** and its row stays open on purpose |
 | Repos with shipped work | 31 (of **217** in the fleet — four are newer than the sweep) |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
 | Blocked on the environment | P1-07, P1-12's HMS half, P1-29, P1-32 — each needs a test run, and this pod cannot fork (4,097 zombies under an unresponsive PID 1) |
 
-Phase split: **P0 13/13 · P1 23/35 · P2 4/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
+Phase split: **P0 13/13 · P1 25/35 · P2 4/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
 
 ---
 
@@ -69,6 +69,8 @@ Phase split: **P0 13/13 · P1 23/35 · P2 4/16 · P3 0/4** — Phase 0 is closed
 | **dailyforge** | F-12/13/15/17/18 verified done, F-19 fixed | `4f17830` |
 | **forge** | `tools/keygen-scan.py` + `keygen-secret-scan.yml` | `1dd9c1b` |
 | **keygen** | collaborator list, branch-protection gap, where the scan runs | `fb6c196` |
+| **HMS** | `audit_anchor.py` + `anchor_audit.py`: the chain's head recorded outside the DB; polars declined with a 2.3× measurement | `86026c8` |
+| **MATERIA-MEDICA-BUILDER** | `js/search.mjs`: ranked search over remedies, symptoms and rubrics | `089077e` |
 
 ---
 

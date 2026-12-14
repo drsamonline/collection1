@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**40 of 68 complete.** Last updated 2026-12-13.
+**42 of 68 complete.** Last updated 2026-12-14.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -48,6 +48,98 @@ file is the history behind it.
 | P2-15 dailyforge fleet-side findings | 2 | done | dailyforge `4f17830` |
 | P2-14 HHMSPHARMA sibling + first invoice PDF | 2 | done | HHMSPHARMA `d9a79c6` |
 | P2-16 keygen scan from forge (second half) | 2 | partly | forge `1dd9c1b`, keygen `fb6c196` |
+| P1-07 audit head anchored outside the DB | 1 | done | HMS `86026c8` |
+| P1-29 repertory search | 1 | done | MATERIA-MEDICA-BUILDER `089077e` |
+
+## 2026-12-14 — P1-07 · two tools that do not fit, and the hole one of them was hiding
+
+The row said "HMS polars reporting + flowgger audit sink". Both were measured before anything
+was built, and neither survived as written. The second one turned out to matter.
+
+**polars: declined, with the number.** `tools/polars-report-bench.py` builds one SQLite table of
+200,000 visits and asks the same `GROUP BY` three ways:
+
+| | mean of 5 runs |
+|---|---:|
+| SQL `GROUP BY` (what the reports do today) | **54 ms** |
+| polars 2.2.0 — fetch every row, then group | **127 ms (2.3×)** |
+| pandas 3.1.2 — the same | **129 ms (2.4×)** |
+
+The aggregation is not the cost. Every dataframe engine pays the fetch first, and a report
+endpoint returns an aggregate precisely so it never pays it; the 42 indicators in
+`services/indicators.py` already aggregate in SQL. The script prints the two answers side by side
+and asserts they agree, so the comparison cannot be won by answering a different question.
+
+**flowgger: the wrong shape, standing in front of a real hole.** flowgger is a Rust collector
+that ships syslog/Kafka/GELF to a collector. A LAN clinic running this server has none, so there
+is nothing to ship to. But the requirement underneath it was already written down, in
+`audit_chain`'s own docstring:
+
+> *"An attacker who recomputes every subsequent hash … That is why the chain is described as
+> tamper-evident rather than tamper-proof, and why the head hash is worth recording somewhere the
+> attacker cannot reach."*
+
+`head_hash()` was written for exactly that, and **it had no caller outside a test**. The one
+attack the module names was the one it did not defend against: rewrite the trail, recompute every
+hash, and every check passes.
+
+| | |
+|---|---|
+| `services/audit_anchor.py` | appends the head to `data/audit-anchor.log` (one JSON line, append-only, never deduplicated — a repeated anchor is information), then verifies the trail against it: the anchored row must still exist **with the anchored hash**, and the chain must still reconcile. With no anchor it says so rather than implying safety |
+| `scripts/anchor_audit.py` | `--record`, `--verify`, `--show`; exit 1 when the trail does not reach its anchor |
+| tests | 11, three of which drop the trigger first — a rewritten row, a **fully recomputed trail that only the anchor catches**, and a deleted anchored row |
+
+**Measured end to end:** 3 audit rows → `--record` → `--verify` *"trail intact: 3 row(s)"*; then
+`row_hash='recomputed'` on the anchored row → *"trail BROKEN … row 3 no longer hashes to the
+anchored value"*, **exit 1**.
+
+**The half that is a deployment decision, not code:** an anchor on the same disk as the database
+is half the control. The script says so, and the operational step is to run `--record` after each
+backup and copy the anchor file off the machine.
+
+**Found on the way:** `backend/pyproject.toml` pinned `pytest-asyncio>=0.25,<1.0` and
+`requirements-dev.txt` pinned `>=1.0,<2.0`, so on a bare install the entire async suite errors
+with *"requested an async fixture … with no plugin or hook that handled it"* — which is exactly
+what happened here first. Aligned to the range that ran.
+
+---
+
+## 2026-12-14 — P1-29 · three of four already had it; the fourth could not search its own rubrics
+
+Four readers were named. Three already had search, and it was verified by **running their
+suites**, not by reading their READMEs:
+
+| Repo | Evidence |
+|---|---|
+| `open-materia-medica` | `tools/test-search.js` — **65 assertions over a 344-remedy index** |
+| `app-thermals` | `node test-node.js` — **580 passed**; search runs through search-kit over the quoted sentences |
+| `app-organon-reader` | `node test-node.js` — **89/89**; phrase search across nine editions |
+
+`MATERIA-MEDICA-BUILDER` did not. Its Materia Medica tab filtered **remedy names** with
+`String.includes`, and nothing searched a symptom or a rubric — so the app whose whole purpose is
+a repertory could not search a rubric.
+
+`js/search.mjs` — one index over remedies, symptoms and rubrics, no dependencies, no DOM, loaded
+by both the page and the test:
+
+| Rule | Why it is a rule |
+|---|---|
+| Every word required (AND, not OR) | UniRep shipped the opposite: `LIKE '%burning pain%'` needs the words adjacent, so every two-word query returned 0 rows and nobody noticed |
+| A word may be a prefix | "anxi" finds "anxiety", ranked just below an exact hit — that is how people type |
+| A stopword is dropped **and reported** | "fear of death" must not fail because a rubric wrote "Fear, death"; a thin answer should be explained, not mysterious |
+| A one-character query is refused, not answered | "no matches" would read as "this word is not in your repertory" — a different and false statement |
+
+tf-idf with length normalisation, so the same word in a short rubric outranks the same word
+buried in a long one. Wired into the tab as grouped **Remedies / Symptoms / Rubrics** with
+chapter and graded-remedy count; a rubric opens its chapter in the Repertory tab, a symptom opens
+its remedy. Added to the service-worker cache (`mmb-v7`), so it works offline like everything
+else there.
+
+**27 assertions, mutation-tested three ways** — OR semantics → 2 failures, exact-match-only →
+crash, guard removed → 1 failure. Restored, 27/27. Provenance recorded for every changed path;
+`manifest.py check --all` reports **0 drifted**.
+
+---
 
 ## 2026-12-13 — P2-01 · print-kit adoption, where the premise was wrong three times
 
