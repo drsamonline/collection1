@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**42 of 68 complete.** Last updated 2026-12-14.
+**45 of 68 complete.** Last updated 2026-12-14.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -50,6 +50,85 @@ file is the history behind it.
 | P2-16 keygen scan from forge (second half) | 2 | partly | forge `1dd9c1b`, keygen `fb6c196` |
 | P1-07 audit head anchored outside the DB | 1 | done | HMS `86026c8` |
 | P1-29 repertory search | 1 | done | MATERIA-MEDICA-BUILDER `089077e` |
+| P1-32 liveness checker + sui link fix | 1 | done | app-endpoints `cee9d00`, sui `d2ebe2d` |
+| P1-12 HMS document search | 1 | done | HMS `8641bf8` |
+
+## 2026-12-14 — P1-32 · one half built, one half already done, and a script that never existed
+
+**app-endpoints: the directory could not ask whether its own entries exist.** 2,214 APIs were
+fetched once; an entry that died a year ago reads exactly like one that answered this morning.
+
+`tools/check-liveness.py` writes a verdict sidecar and never touches the generated record. The
+value is in the two verdicts a naive checker gets wrong:
+
+| Answer | Verdict | Why it matters |
+|---|---|---|
+| 2xx, 3xx | alive | |
+| 401, 403, 429 | **gated** | the host answered and wants a key — which is most of a directory of **free** APIs. Read as "dead", this would empty the app |
+| 404, 410 | gone | |
+| 5xx | erroring | down this afternoon is not an entry to delete |
+| timeout, DNS, refused | **unknown** | *this machine* could not see it, which is not evidence about the host |
+
+**A network outage is not a verdict:** ten consecutive unknowns stop the run with exit 3 and
+write nothing, rather than 2,214 false "dead" rows — this sandbox is behind an egress allowlist,
+which is exactly that situation, and the tool proves it can tell the difference.
+
+**webclaw is not used, and the reason is in the CHANGELOG:** it renders pages, and this question
+needs a status code. Plain HTTP with a timeout answers it with no 30 MB binary.
+
+36 assertions, no dependencies, in CI. **Mutation-tested three ways:** 404 read as alive → 2
+failures; an outage writing verdicts anyway → 2 failures; a timeout read as dead → 3 failures.
+
+**sui: the abstraction the row asked for already existed, and `localix` never did.**
+
+| Claim | What the code says |
+|---|---|
+| "localix provider abstraction" | `@drsamonline/providers` already exports `createAdapter(providerId, provider, env)`; every adapter returns the same normalised shape so routing never special-cases a vendor; adapters are created lazily and cached per provider; an MCP server is a provider like any other |
+| "localix" | **404.** No repository, no package. The abstraction it was meant to provide is the one above |
+
+**What the check did find**, which is the reason to check: `package.json` has named
+`npm run link` as a script since the workspaces were introduced, and
+**`scripts/link-workspaces.mjs` was never written.** On a fresh clone the suite fails in a way
+that reads like 69 broken tests — every import of a workspace package dies with
+`ERR_MODULE_NOT_FOUND`. Measured before installing: **158 tests, 89 pass, 69 fail**. The script
+now exists (symlinks, never copies), supports `-- --check`, and with `npm install` the same tree
+gives **656 tests, 656 pass, 0 fail**. The 69 were one missing link.
+
+The README now says why `npm install` is not optional: it installs the 20 third-party packages
+*and* links the 17 workspaces. `npm run link` alone gives 288 tests, 228 pass, 60 fail.
+
+---
+
+## 2026-12-14 — P1-12 (HMS half) · a document can be found by what it says
+
+The premise held: `MedicalDocument` stored a title and a file path, and no text. So "which file
+mentions the histopathology report from March" could only be answered by opening them one at a
+time.
+
+| Piece | Decision |
+|---|---|
+| `content_text` (alembic `0054`) | **Nullable, not `""`.** A scan nothing has read yet has no text; `""` would claim it says nothing, and the search reports the two separately |
+| The index | **None, on purpose.** A `LIKE` with a leading wildcard cannot use a b-tree, so an index would be a false promise of speed |
+| The query | **Every word required**, one `LIKE` per word rather than one `LIKE` of the phrase — the UniRep defect, where adjacency returned nothing for a reordering |
+| A short query | **Refused with a reason.** "No documents match" is a statement about the hospital's records; "type more" is a statement about the query, and it is the true one |
+| The snippet | **From where the match is**, not the first 80 characters — a hit the reader cannot see is a hit they will not trust |
+| The route | Declared **before** `/{document_id}`, because FastAPI matches in order and would otherwise hand "search" to the int parameter and answer 422 |
+
+**18 tests against a really migrated database**, so `0054` is exercised rather than assumed: the
+column exists, no-text is `NULL`, two words need not be adjacent or in order, one missing word is
+a no-match and not a refusal, `5%` is a character and not a wildcard, a more frequent match ranks
+first, and the endpoint resolves to the search handler.
+
+**The FTS5 decision is a measurement, not a TODO:** 250 documents of ~2 kB search in under
+250 ms, asserted. If that ever fails, the answer is an FTS5 table over this column, and the
+number that justified it is in the test.
+
+**Two defects found by running rather than reading:** a corrupt PDF raises `PdfStreamError` from
+deep inside `pypdf`, which would have stopped a sweep at file 300 with a traceback — every reader
+now runs behind a guard that names the file. And sorting the imports in the files this touched
+removed two findings, so the ratchet was **lowered 1185 → 1183**, never raised.
+
+---
 
 ## 2026-12-14 — P1-07 · two tools that do not fit, and the hole one of them was hiding
 
