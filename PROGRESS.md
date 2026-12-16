@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**45 of 68 complete.** Last updated 2026-12-14.
+**43 of 68 complete.** Last updated 2026-12-16.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -52,6 +52,51 @@ file is the history behind it.
 | P1-29 repertory search | 1 | done | MATERIA-MEDICA-BUILDER `089077e` |
 | P1-32 liveness checker + sui link fix | 1 | done | app-endpoints `cee9d00`, sui `d2ebe2d` |
 | P1-12 HMS document search | 1 | done | HMS `8641bf8` |
+
+## 2026-12-16 — the count was wrong by two, and nothing was checking it
+
+No task closed today. This entry is here because the documents said something untrue for three
+days, and the reason is worth more than the fix.
+
+`PLAN-INTEGRATION.md` has claimed since it was written that "consistency is machine-checked:
+every checkbox in Part 4 has a row in Part 3 or 3b, every row has a checkbox, every completed
+item cites its commit, and the phase counts above sum to the total." **Nothing checked any of
+that.** On 2026-12-14 the totals were moved to 45 closed / 23 open. Part 4 — the authority for
+what is open — holds **43 ticked boxes and 25 unticked**. The error reached six places: two
+progress lines at the top of the plan, the "Where this stands" block, the phase table, SESSION-STATE's
+§1 and its phase split, and PROGRESS's own header.
+
+| Where | Said | Truth |
+|---|---|---|
+| PLAN line 9 | 45 closed · 2 in progress · 29 open | 43 · 1 · 25 |
+| PLAN "Where this stands" | 45 done · 22 open | 43 · 25 |
+| PLAN phase table | P1 28 / 7 | P1 26 / 9 |
+| SESSION-STATE §1 | 45 of 68 | 43 of 68 |
+| SESSION-STATE phase split | P1 28/35 | P1 26/35 |
+| PROGRESS header | 45 of 68 | 43 of 68 |
+
+Two rows were also stale in a way that would mislead a fresh session: SESSION-STATE's §3 carried
+**two contradictory P2-16 states in one cell** ("Four of five … *Superseded detail below.* Three of
+five …"), and its "Blocked on the environment" row still listed **P1-07, P1-12's HMS half, P1-29 and
+P1-32** as blocked three days after all four closed. A resume file that lists closed work as blocked
+is worse than no resume file.
+
+**The fix is a gate, not a correction.** `tools/check-progress.py` derives every number from the
+checkboxes and fails on any disagreement: phase sections summing to Part 4, stated totals, the
+phase table, a ticked row with no commit, an unticked row claiming "done", and SESSION-STATE and
+PROGRESS carrying the same figure. Its `--self-test` mutates the documents five ways and requires
+the checker to notice each one.
+
+**It found three real defects on its first run**, which is the argument for writing it:
+P1-14 was ticked with no commit (eleven commits existed; the row cited none — now `f7225c7`…`fbe24a5`),
+and two of the rules were too blunt for two honest exceptions (P0-09 changed no repository and says
+so; P2-16 is deliberately four-fifths done). Both exceptions are now named in the checker rather
+than silently permitted.
+
+**The lesson, and it is the same one the plan keeps teaching:** a number in prose is a claim, and a
+claim nobody recomputes drifts the moment two sessions edit the same file. Recount the boxes.
+
+---
 
 ## 2026-12-14 — P1-32 · one half built, one half already done, and a script that never existed
 

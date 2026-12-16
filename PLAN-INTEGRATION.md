@@ -6,22 +6,27 @@
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
-**Progress: 37 of 68 tasks complete · 2 in progress · 29 open** (36 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
+**Progress: 43 of 68 tasks closed · 1 in progress · 25 open** (42 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
-## Where this stands — 2026-12-13
+## Where this stands — 2026-12-16
 
 | | |
 |---|---|
-| **Tasks** | **37 done · 2 in progress · 29 open · 68 total** |
-| **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
-| **Docs corrected in place** | 8 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11) |
-| **The finding that reshaped the plan** | **9 of the tasks closed since are ones whose premise was stale**: already implemented (feather's text layer, feather's search, three of P0-08's four ports, TaskMeet's Pages), already there under another name, or a different task entirely (P1-26 was search, not ingest). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
+| **Tasks** | **43 done · 1 in progress · 25 open · 68 total** |
+| **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
+| **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
+| **The finding that reshaped the plan** | **13 of the 43 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
 | **The fleet** | 217 repositories — four are newer than the 213-repo sweep (P2-14/15/16 and Print-kit) |
 
-Consistency is machine-checked: every checkbox in Part 4 has a row in Part 3 or 3b, every row has
-a checkbox, every completed item cites its commit, and the phase counts above sum to the total.
+Consistency is machine-checked by [`tools/check-progress.py`](tools/check-progress.py): the phase
+sections must sum to Part 4, every stated total must equal the ticked boxes, the phase table must
+match the sections, every completed item must cite a commit (or, where no repository changed, its
+evidence), an unticked row must not claim to be done, and SESSION-STATE and PROGRESS must carry the
+same number. It was written on 2026-12-16, after the documents spent three days claiming **45**
+closed while Part 4 held **43** — the prose had been edited by every session and the boxes recounted
+by none. `--self-test` proves the checker fails when a number drifts.
 
 ## How to use this file
 
@@ -342,15 +347,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 45 of 68 closed · 1 in progress (P2-16, four-fifths) · 22 open**
+**Progress: 43 of 68 closed · 1 in progress (P2-16, four-fifths) · 25 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
-| P1 — fill gaps | 28 | 7 | 35 |
+| P1 — fill gaps | 26 | 9 | 35 |
 | P2 — kits & suites | 4 | 12 | 16 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **45** | **23** | **68** |
+| **all** | **43** | **25** | **68** |
 
 ### Phase 0 — easy wins
 
@@ -383,7 +388,7 @@ state; this table is the record of where each came from.
 - [x] **P1-11** qsv as the CSV engine for All4ONE and HMS import — done 2026-12-12, All4ONE `946c869`: **HMS has no CSV import at all** (its only CSV use is audit-log export), so the work was All4ONE's. "Filter & Sort CSV" read the whole file into a list of dicts: on a 76 MB, 2,000,000-row file that was **5.58 s and 1,269 MB RSS**; through qsv (search → sort → select → slice) the same request is **1.62 s and 30 MB**, byte-identical. qsv is optional and every failure falls back with a logged reason; two semantic differences had to be fixed to reach parity — qsv sorts lexically (`60` before `460`) so a sampled numeric column gets `--numeric`, and qsv writes LF where the `csv` module writes CRLF. 11 parity tests compare the two engines' files byte for byte
 - [x] **P1-12** document search (PDF/DOCX/EPUB) for feather, knowledge, HMS — **HMS half done 2026-12-14, HMS `8641bf8`**: the premise held — `MedicalDocument` stored a title and a path and no text. `content_text` (alembic `0054`), nullable because a scan nothing has read yet has no text and `""` would claim it says nothing; **deliberately unindexed**, because a leading-wildcard `LIKE` cannot use a b-tree and an index would be a false promise. `services/document_search.py` requires **every word** (one `LIKE` per word, not one `LIKE` of the phrase — the UniRep defect), refuses a one-character query with a reason instead of "no documents match", counts no-text apart from no-match, and takes the snippet from where the match is. `GET /medical-documents/search` is declared **before** `/{document_id}` or FastAPI hands "search" to the int parameter and answers 422. `scripts/extract_document_text.py` reads txt/md/csv/json/html directly, pdf and docx through pypdf/python-docx if installed, refuses the rest by name, and guards every reader because a corrupt PDF raises `PdfStreamError` from inside pypdf. **18 tests on a really migrated database**, and the FTS5 decision is a measurement, not a TODO: 250 documents of ~2 kB in under 250 ms, asserted. Ratchet **lowered** 1185 → 1183 — done 2026-12-12, knowledge `c963892`: **feather already had it** (`feather find paper.pdf word`, and `/` in the app, both on the TextLayer — the premise was stale, as with P1-21), so the work was `scripts/search_docs.py`: markdown and text as they are, **.docx/.html/.csv through `ingest_file.py`'s converters** so a Word document is searched by its text rather than its bytes (what `grep -r` cannot do), a PDF skipped **with a reason**, all terms required, tf-idf ranking, cache invalidated by size and mtime. 9 tests — one caught `.docx` missing from both the readable set and the refusal table, so it was walked past and never indexed. **HMS is the half left open**: its `MedicalDocument` table stores a title and a file path but no extracted text, so content search there needs a column and a migration
 - [x] **P1-13** any-file → markdown ingest for markdown-kit and knowledge — done 2026-12-12, markdown-kit `b4a38a0`, knowledge `7aec73e`: `Md.fromHtml` (headings, lists, tables, links, fences, entities; script/style/nav/forms dropped; unsafe href stays text) with 31 new assertions (123 total) and a round-trip that is stable when run twice; `scripts/ingest_file.py` converts .md/.txt/.html/.docx/.csv/.tsv/.json with the same front matter `ingest_url.py` writes (sha256 of the source file), 9 new tests, suite 16 green, ruff back to the committed baseline of 11 rather than raised
-- [x] **P1-14** ruff ratchet across the fleet — done 2026-12-11: 11 repos (HMS 1185, pico 462, GENTOOL 367, audit 248, app-builder 163, kosh 119, lexora 85, All4ONE 55, registry 32, knowledge 11, profile-kit 9 = **2,735 findings**) each got `ruff.toml`, a committed `.ruff-baseline` and a self-testing `python-lint.yml`; 11/11 baselines match their config, 11/11 workflows parse
+- [x] **P1-14** ruff ratchet across the fleet — done 2026-12-11, eleven commits, one per repo: `f7225c7`…`fbe24a5` (the full list is in PROGRESS.md): 11 repos (HMS 1185, pico 462, GENTOOL 367, audit 248, app-builder 163, kosh 119, lexora 85, All4ONE 55, registry 32, knowledge 11, profile-kit 9 = **2,735 findings**) each got `ruff.toml`, a committed `.ruff-baseline` and a self-testing `python-lint.yml`; 11/11 baselines match their config, 11/11 workflows parse
 - [ ] **P1-15** volumen dump vs webclaw on 20 real pages, adopt the better extractor
 - [ ] **P1-16** save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z
 - [x] **P1-17** lexora generative testing — **closed as done under P1-18** (lexora `66e41bb`), which shipped exactly this: Hypothesis strategies with shrinking, and it found two real BOM defects. hyperfine parity for its baselines remains folded into P0-11's harness

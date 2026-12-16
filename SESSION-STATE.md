@@ -1,6 +1,6 @@
 # Session state — resume here
 
-**Last updated:** 2026-12-13 (IST) · after P1-01, P1-02, P2-01 and the four newer repos · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
+**Last updated:** 2026-12-16 (IST) · after P1-07, P1-12, P1-29 and P1-32 closed · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
 
 This file exists so a new session can start without re-reading six documents or re-deriving
 anything. It records what is true *now*, what is half-done, and what the environment can and
@@ -12,14 +12,14 @@ cannot do.
 
 | | |
 |---|---|
-| Tasks closed | **45 of 68** (44 shipped + 1 cancelled) |
-| Open | 23 — of which **P2-16 is four-fifths done** and its row stays open on purpose |
-| Repos with shipped work | 31 (of **217** in the fleet — four are newer than the sweep) |
+| Tasks closed | **43 of 68** (42 shipped + 1 cancelled) |
+| Open | 25 — of which **P2-16 is four-fifths done** and its row stays open on purpose |
+| Repos with shipped work | 34 (of **217** in the fleet — four are newer than the sweep; +3 since 2026-12-13: MATERIA-MEDICA-BUILDER, app-endpoints, sui) |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
-| Blocked on the environment | P1-07, P1-12's HMS half, P1-29, P1-32 — each needs a test run, and this pod cannot fork (4,097 zombies under an unresponsive PID 1) |
+| Blocked on the environment | **nothing now.** P1-07, P1-12's HMS half, P1-29 and P1-32 were closed on 2026-12-13/14 once the pod could fork again. What remains blocked is Rust (P1-19 and the trestle items) and a C compiler (P1-15, P1-16) |
 
-Phase split: **P0 13/13 · P1 28/35 · P2 4/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
+Phase split: **P0 13/13 · P1 26/35 · P2 4/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
 
 ---
 
@@ -85,10 +85,11 @@ Phase split: **P0 13/13 · P1 28/35 · P2 4/16 · P3 0/4** — Phase 0 is closed
 | **P1-17** | Closed as delivered by P1-18 | — |
 | **P1-24** | Cancelled: base-bench is a base converter, not a benchmarking app | — |
 | **P1-26** | Closed: search already existed in all three; ingest delivered in NIDHI. corpus-extendum and app-memory need no reader of your files | — |
-| **P2-16 keygen** | **Four of five.** The scan now runs from forge (`1dd9c1b`), the collaborator list was read and is already one account (`fb6c196`). **Remaining: branch protection only** — 403 for this token, owner action. *Superseded detail below.* **Three of five.** Build workflow is `workflow_dispatch` only (`1fca44d`); the issued-licence register moved to `knowledge/notes/keygen-issued-2026.md` (`14912b9`) and out of keygen (`2fa653c`); the key policy is in its README (`3e1d516`). **Remaining:** branch protection + collaborators (403 for this token — owner action), and `ripsecrets` run **from forge against** keygen, never inside it | owner: protection; then a forge job |
-| **P2-01 print-kit** | **Published** at `drsamonline/Print-kit` (`3ce2083`), repo created by the owner. What remains is **adoption** in abhilekh, HMS and book-kit — one call each | — |
-| **P1-01/P1-02 unpushed at the time of writing** | Both commits are local: a fork-cap probe leaked 4,096 zombies and the pod's PID budget (ulimit -u 4096) filled, so `git push`, `gh` and `node` could not start a process. Nothing in any repo is broken; one `git -C samhati push` lands them | — |
-| **P1-12 HMS half** | feather already had document search; knowledge now does; **HMS's `MedicalDocument` stores a title and a path but no text**, so content search there needs a column, a migration and an endpoint | — |
+| **P2-16 keygen** | **Four of five, and it stays open on purpose.** Done: the build workflow is `workflow_dispatch` only (`1fca44d`); the issued-licence register moved to `knowledge/notes/keygen-issued-2026.md` (`14912b9`) and out of keygen (`2fa653c`); the key policy is in its README (`3e1d516`); the scan runs **from forge against** a read-only checkout (`1dd9c1b`); the collaborator list was read and is already one account, `drsamonline`, admin (`fb6c196`). **Remaining: branch protection on `main`** — `GET` and `PUT` on `branches/main/protection` are both 403 for an agent token, and the command is written down in keygen's README | owner: protect `main` |
+| **P2-01 print-kit** | **Closed.** Published at `drsamonline/Print-kit` (`3ce2083`), then adopted by all three consumers (`9a7089e` plus abhilekh `cb8c688`, HMS `ebc8732`, book-kit `a30a8e9`) — and the plan's "one call each" premise was wrong for every one of them | — |
+| **P1-01/P1-02** | Both pushed on 2026-12-13 once the pod could fork again (Samhati `512f787`, `3714f6d`) | — |
+| **P1-12 HMS half** | **Closed** 2026-12-14, HMS `8641bf8`: a medical document can be found by what it says. The premise was right — `MedicalDocument` stored a title and a path and no text | — |
+| **P1-07, P1-29, P1-32** | **Closed** 2026-12-14 (HMS `86026c8`, MATERIA-MEDICA-BUILDER `089077e`, app-endpoints `cee9d00` + sui `d2ebe2d`). Each one's premise was stale in part: neither polars nor flowgger fits HMS (measured), three of P1-29's four readers already had search, and one half of P1-32 was already done | — |
 
 Nothing else is in flight. Every other open task is untouched.
 
@@ -135,6 +136,7 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 | **Verify the premise before building.** 7 of 28 stated limitations were stale; 6 of the first 9 P1 items were already implemented | P1-35 |
 | **Never infer a repo's purpose from its name.** `base-bench` is a base converter, `kitbox` is a tool index, `feather` is a viewer | P1-24 |
 | **A gate must be proven to bite** (mutation test, self-test, or a deleted fixture) before it counts | P0-02, P0-10, P1-18, P1-23 |
+| **A count in prose is a claim; recount the boxes.** Part 4's checkboxes are the only place a task's state lives. `python3 tools/check-progress.py` derives every other number from them and fails on a disagreement — the documents claimed 45 closed while 43 were ticked, for three days, in six places | 2026-12-16 |
 | **A ratchet, not a clean slate.** Baselines committed; never raised to get green | P0-02, P1-14 |
 | **Findings go back into the repo that made the claim**, with the evidence in the diff | 7 repos |
 | **Tables for status**, prose only for reasoning | owner's instruction |
@@ -174,7 +176,7 @@ What is left in it needs something only the owner can do.
 **Six of the ten cannot start in this sandbox at all** — three need a repository the owner must
 create, one needs an owner token, two need an owner decision, and four need a toolchain that is
 not installed (Rust, a C compiler). That is the honest state of the plan, not a shortage of work
-already done: 45 of 68 are closed.
+already done: 43 of 68 are closed.
 
 **What a session can still do without asking:** P1-28 (CLDR palette), P1-16 (save-page-as-one-file
 in five browsers), P1-05/P1-06 (savehorse, sift/scout), P1-20 (heavenzip scheduler), P2-07–P2-13,
