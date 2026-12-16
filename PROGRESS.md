@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**43 of 68 complete.** Last updated 2026-12-16.
+**46 of 68 complete.** Last updated 2026-12-16.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -52,6 +52,59 @@ file is the history behind it.
 | P1-29 repertory search | 1 | done | MATERIA-MEDICA-BUILDER `089077e` |
 | P1-32 liveness checker + sui link fix | 1 | done | app-endpoints `cee9d00`, sui `d2ebe2d` |
 | P1-12 HMS document search | 1 | done | HMS `8641bf8` |
+| P2-02 i18n-kit | 2 | done | i18n-kit `80a9618` |
+| P2-03 diagram-kit | 2 | done | diagram-kit `cca52c6` |
+| P2-04 sandbox-kit | 2 | done | sandbox-kit `f5de0ce` |
+
+## 2026-12-16 — P2-02, P2-03, P2-04 · three kits, and the one rule each of them keeps
+
+The owner created the three repositories, so the last three items of the "next ten" were finally
+buildable. All three are zero-dependency, one file, tested on every push, and each one's value is
+a rule it refuses to break rather than a feature list.
+
+| Kit | Commit | The rule | Assertions |
+|---|---|---|---|
+| `i18n-kit` | `80a9618` | a translation that drops a `{placeholder}` is **not** counted as translated, and an empty string is **not** done | 82 |
+| `diagram-kit` | `cca52c6` | every label is escaped, nothing is drawn outside the viewBox, and a line it cannot parse is an error with its number — not a silently missing arrow | 84 |
+| `sandbox-kit` | `f5de0ce` | a backend that cannot provide a guarantee **says so, and the run is refused** rather than quietly degraded | 93 |
+
+**The premise check, again, and it paid each time.**
+
+`i18n-kit` looked like a fresh build. It was not: web-kit's `Loom.i18n` already stores
+`{en:{…}, hi:{…}}` and answers `t(key, fallback)`, and abhilekh already has 3,303 translated
+blocks across six packs. What was missing was the pipeline between them — extraction, coverage,
+and the translator handoff — so `runtime()` emits exactly the dict `Loom.i18n` reads, and
+`coverage` is how abhilekh's translation claim gets *checked* instead of asserted.
+
+`sandbox-kit` had a contract waiting for it: Samhati's `EXEC-TIER.md` (P1-01) already named the
+seven guarantees, the nine probes and the rule that `result.sandbox == "none"` is legal and must be
+visible. Building to that contract rather than inventing one is why the kit's probe output can be
+compared to a baseline recorded in another repository.
+
+**Every kit found real defects by being run, not by being read.** The four in `i18n-kit` were a PO
+round-trip that silently dropped every key with no English source — the very keys somebody needed
+to fix — a `catalog()` that let an empty mention overwrite a real fallback, a `po -o` that wrote
+nothing because `-o` is one dash, and an `extract` that counted mentions instead of keys.
+
+`diagram-kit`'s three were **only visible in a rendered picture**: a diamond's label ran out
+through its own edge, two converging arrows landed on one pixel and read as one thick arrow, and
+the ER verb sat on top of its cardinality numbers. Every one of those SVGs was geometrically
+"correct" — in bounds, non-overlapping, deterministic — and looked wrong. That is the argument for
+rendering a visual deliverable once and looking at it.
+
+`sandbox-kit`'s four came from asserting the **argv** instead of asserting that a chain existed:
+the wrapper chain was built outermost-first, so `bwrap` wrapped the scope rather than the scope
+containing the sandbox; `--tmpfs /tmp` was mounted *after* `--bind /tmp /tmp`, wiping the working
+directory the policy had just granted; `detect()` rows were used where descriptors were needed; and
+a missing cwd surfaced as `ENOENT` on the command, which reads as "the binary is not installed".
+
+**Two things stated rather than glossed.** `bubblewrap` and `systemd-run` are not installed in this
+sandbox, so their argv is verified and their behaviour is not — the README says so in the limits.
+And `sandbox-kit`'s probe baseline here is **3 pass · 3 fail · 2 inconclusive · 1 skipped**, which
+differs from Samhati's recorded 4 pass on P8 alone: "same as P1" read as "the same test" means both
+fail on `none`. The stricter reading is the one that cannot be mistaken for containment.
+
+---
 
 ## 2026-12-16 — the count was wrong by two, and nothing was checking it
 

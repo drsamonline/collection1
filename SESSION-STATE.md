@@ -1,6 +1,6 @@
 # Session state — resume here
 
-**Last updated:** 2026-12-16 (IST) · after P1-07, P1-12, P1-29 and P1-32 closed · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
+**Last updated:** 2026-12-16 (IST) · after the three kits — i18n-kit, diagram-kit, sandbox-kit — were built and pushed · **Plan:** [PLAN-INTEGRATION.md](PLAN-INTEGRATION.md) · **Log:** [PROGRESS.md](PROGRESS.md) · **Sweep:** [REPO-SWEEP.md](REPO-SWEEP.md)
 
 This file exists so a new session can start without re-reading six documents or re-deriving
 anything. It records what is true *now*, what is half-done, and what the environment can and
@@ -12,14 +12,14 @@ cannot do.
 
 | | |
 |---|---|
-| Tasks closed | **43 of 68** (42 shipped + 1 cancelled) |
-| Open | 25 — of which **P2-16 is four-fifths done** and its row stays open on purpose |
-| Repos with shipped work | 34 (of **217** in the fleet — four are newer than the sweep; +3 since 2026-12-13: MATERIA-MEDICA-BUILDER, app-endpoints, sui) |
+| Tasks closed | **46 of 68** (45 shipped + 1 cancelled) |
+| Open | 22 — of which **P2-16 is four-fifths done** and its row stays open on purpose |
+| Repos with shipped work | 37 (of **217** in the fleet — four are newer than the sweep; +3 on 2026-12-14: MATERIA-MEDICA-BUILDER, app-endpoints, sui; +3 on 2026-12-16: i18n-kit, diagram-kit, sandbox-kit) |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
 | Blocked on the environment | **nothing now.** P1-07, P1-12's HMS half, P1-29 and P1-32 were closed on 2026-12-13/14 once the pod could fork again. What remains blocked is Rust (P1-19 and the trestle items) and a C compiler (P1-15, P1-16) |
 
-Phase split: **P0 13/13 · P1 26/35 · P2 4/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
+Phase split: **P0 13/13 · P1 26/35 · P2 7/16 · P3 0/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
 
 ---
 
@@ -154,34 +154,32 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 
 ---
 
-## 6. The next ten, in order — **start at P2-02, which needs a repository from the owner**
+## 6. The next ten, in order — **the owner-created repositories are done; what is left needs a toolchain or a decision**
 
-Everything in the previous list that could be done without the owner is **done**: P2-01, P2-14,
-P2-15, P1-07, P1-29, P1-32 and P1-12 all closed on 2026-12-13/14, and P2-16's scan half shipped.
-What is left in it needs something only the owner can do.
+P2-02, P2-03 and P2-04 were built and pushed on 2026-12-16 once the owner created the three
+repositories. Everything in the previous list that needed nothing from the owner is closed. What
+remains:
 
 | # | ID | Task | Needs |
 |---|---|---|---|
-| 1 | P2-02 | **i18n-kit** — built and pushed once the repository exists | **owner creates `i18n-kit`** |
-| 2 | P2-03 | **diagram-kit** — same rule | **owner creates `diagram-kit`** |
-| 3 | P2-04 | **sandbox-kit** — same rule | **owner creates `sandbox-kit`** |
-| 4 | P2-16 | the last fifth: **branch protection on keygen's `main`** | **owner, or a token with admin** — `GET`/`PUT` on `branches/main/protection` are both 403 for an agent |
-| 5 | P2-05 | app-terminal: decision recorded, work started if greenlit | owner decision |
-| 6 | P2-06 | app-data-workbench: decision recorded, work started if greenlit | owner decision |
-| 7 | P1-03 | `trestle uproot` residue sweep + `vanish` MFT scan | **Rust/cargo** (absent) |
-| 8 | P1-04 | `trestle titan` tweak catalogue with verified backup/undo | **Rust/cargo** (absent) |
-| 9 | P1-15 | volumen dump vs webclaw on 20 real pages | **a C compiler** (absent) |
-| 10 | P1-19 | pure-Rust codec ports for ziptastic | **Rust/cargo** (absent) |
+| 1 | P2-16 | the last fifth: **branch protection on keygen's `main`** | **owner, or a token with admin** — `GET`/`PUT` on `branches/main/protection` are both 403 for an agent |
+| 2 | P2-05 | app-terminal: decision recorded, work started if greenlit | owner decision |
+| 3 | P2-06 | app-data-workbench: decision recorded, work started if greenlit | owner decision |
+| 4 | P2-07 | Windows-care overlap mapped; one engine chosen | owner decision |
+| 5 | P2-10 | microsoft/mxc evaluated for Samhati's Windows `exec` sandbox | **a Windows machine** to probe it on |
+| 6 | P1-03 | `trestle uproot` residue sweep + `vanish` MFT scan | **Rust/cargo** (absent) |
+| 7 | P1-04 | `trestle titan` tweak catalogue with verified backup/undo | **Rust/cargo** (absent) |
+| 8 | P1-15 | volumen dump vs webclaw on 20 real pages | **a C compiler** (absent) |
+| 9 | P1-19 | pure-Rust codec ports for ziptastic | **Rust/cargo** (absent) |
+| 10 | P1-20 | parallel pipeline scheduler for heavenzip profiles | **Rust/cargo** (absent) |
 
-**Six of the ten cannot start in this sandbox at all** — three need a repository the owner must
-create, one needs an owner token, two need an owner decision, and four need a toolchain that is
-not installed (Rust, a C compiler). That is the honest state of the plan, not a shortage of work
-already done: 43 of 68 are closed.
+**Five of the ten cannot start in this sandbox at all** — one needs an owner token, three need an
+owner decision, and five need a toolchain that is not installed. That is the honest state of the
+plan: **46 of 68 are closed**.
 
-**What a session can still do without asking:** P1-28 (CLDR palette), P1-16 (save-page-as-one-file
-in five browsers), P1-05/P1-06 (savehorse, sift/scout), P1-20 (heavenzip scheduler), P2-07–P2-13,
-P3-01–P3-04 — every one of them is in the repository that already exists and needs nothing but
-time.
+**What a session can still do without asking:** P1-16 (save-page-as-one-file in five browsers),
+P1-28 (CLDR palette), P2-08, P2-09, P2-11 (volumen markdown → typst → PDF, and print-kit exists
+now), P2-12, P2-13 and P3-01–P3-04 — every one of them is in a repository that already exists.
 
 ## 7. Resume prompt
 

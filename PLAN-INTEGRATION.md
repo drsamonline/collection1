@@ -6,7 +6,7 @@
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
-**Progress: 43 of 68 tasks closed · 1 in progress · 25 open** (42 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
+**Progress: 46 of 68 tasks closed · 1 in progress · 22 open** (45 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
@@ -14,10 +14,10 @@
 
 | | |
 |---|---|
-| **Tasks** | **43 done · 1 in progress · 25 open · 68 total** |
+| **Tasks** | **46 done · 1 in progress · 22 open · 68 total** |
 | **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
 | **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
-| **The finding that reshaped the plan** | **13 of the 43 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
+| **The finding that reshaped the plan** | **13 of the 46 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
 | **The fleet** | 217 repositories — four are newer than the 213-repo sweep (P2-14/15/16 and Print-kit) |
 
 Consistency is machine-checked by [`tools/check-progress.py`](tools/check-progress.py): the phase
@@ -347,15 +347,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 43 of 68 closed · 1 in progress (P2-16, four-fifths) · 25 open**
+**Progress: 46 of 68 closed · 1 in progress (P2-16, four-fifths) · 22 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
 | P1 — fill gaps | 26 | 9 | 35 |
-| P2 — kits & suites | 4 | 12 | 16 |
+| P2 — kits & suites | 7 | 9 | 16 |
 | P3 — big bets | 0 | 4 | 4 |
-| **all** | **43** | **25** | **68** |
+| **all** | **46** | **22** | **68** |
 
 ### Phase 0 — easy wins
 
@@ -414,9 +414,9 @@ state; this table is the record of where each came from.
 ### Phase 2 — new kits and suites
 
 - [x] **P2-01** print-kit built and adopted by `abhilekh`, HMS, book-kit — done 2026-12-13, Print-kit `9a7089e`, abhilekh `cb8c688` + `2b3d302`, HMS `ebc8732` + `a25eb51`, book-kit `a30a8e9` + `cc30c45`: **the plan's premise was wrong for all three consumers**, and all three were read before any code was written. None could take `Print.render(markdown, opts)` "in place of its own HTML-print path": abhilekh's print path is the product (letterhead, controlled-copy watermark, seal block, English stacked over Hindi, `print-css.js` so `print-all.html` keeps its styles on `file://`), HMS already has a byte-deterministic ReportLab engine over 16 envelope kinds, and **book-kit has no print path at all** — it is a data library. In all three the work was a serialiser from that consumer's own model to markdown: `blocks-to-markdown.mjs` (246 templates, 6 packs, **0 blocks lost**), `report_md.py` (same section order as `render_envelope_pdf`), `Book.markdown`. Each has a CLI (`--md`, `--typ`, `--check`, exit 2/3 with a sentence) and the PDF cases skip with a reason without typst. **HMS's adoption came with a defect**: `report_pdf.py` imports `TTFont` and registers no font, so it draws in Helvetica and `सोहिल मोमिन` extracts as `IIIII IIIII` with no error; print-kit renders it correctly, and that is the whole reason the second path exists there. One defect was mine and found by reading rendered PDFs rather than markdown: print-kit's emphasis is `*…*`, so `_…_` printed with its underscores on the page — fixed in all four consumers (`2b3d302`, `a25eb51`, `cc30c45`)
-- [ ] **P2-02** i18n-kit built
-- [ ] **P2-03** diagram-kit built
-- [ ] **P2-04** sandbox-kit built
+- [x] **P2-02** i18n-kit built — done 2026-12-16, `drsamonline/i18n-kit` `80a9618` (repo created by the owner): the gettext pipeline the fleet was missing, in one zero-dependency file. `extract` reads `t("key","Fallback")`, `I18n.t`, `Loom.i18n.t`, `T`, `data-i18n` and `data-i18n-*` attributes — a key inside a comment is not a key, a `://` in a string is not a comment, and an inline `<span data-i18n="k">Text</span>` supplies its own fallback. `catalog`/`merge` produce the `{lang:{key:text}}` shape **web-kit's `Loom.i18n` already reads**; `coverage`/`check` count translated, missing, empty, identical and placeholder-mismatched, and exit 1 so a build can gate; `toPO`/`fromPO` use the key as `msgctxt` and the English as `msgid`. **82 assertions** (54 library, 28 CLI). Four defects found by running it: a PO round-trip that silently dropped every key with no English source (the very keys somebody needed to fix), `catalog()` letting an empty mention overwrite a real fallback so `t("k","Search")` plus an empty span produced a catalogue with nothing to translate, `po -o` writing nothing because `-o` is one dash, and `extract` counting mentions instead of keys
+- [x] **P2-03** diagram-kit built — done 2026-12-16, `drsamonline/diagram-kit` `cca52c6` (repo created by the owner): text in the repository, SVG in the document, four kinds — `flow` (boxes, `{diamond}` decisions, `a -> b [Label] : edge label`, layered by longest path, a cycle is a retry loop not an error), `mindmap` (indentation is the tree), `er` (entities with fields, `1`/`N` from the crow's foot), `sequence` (participants in first-mention order, dashed returns, self-messages). **84 assertions** (65 library, 19 CLI) including the three properties that matter: every label escaped (`<script>` in a label prints as text), nothing drawn outside the viewBox, and an unparsed line reported with its number rather than silently dropped. **Three defects were found by rendering the SVG and looking at it**, which no assertion in the first version caught: a diamond's label ran out through its own edge, two converging arrows landed on one pixel and read as one thick arrow, and the ER verb sat on top of its cardinality numbers. Two more by running it: `a -> b [Label]` — the natural way to write a chain — was rejected as "not a flow line", and a crow's foot (`o{`) read as one-to-one
+- [x] **P2-04** sandbox-kit built — done 2026-12-16, `drsamonline/sandbox-kit` `f5de0ce` (repo created by the owner): the JavaScript implementation of the seven guarantees in Samhati's `EXEC-TIER.md`, and of its one rule — **a backend that cannot provide a guarantee says so, and the run is refused rather than quietly degraded.** `policy()` refuses the incoherent (relative cwd, `cwd: "/"`, a write path of `/`, a zero or hour-long timeout, a memory cap under 32 MB, a host allowlist no backend can honour); `plan()` builds the exact argv and names what is missing; `run()` returns `refused` and `exitCode !== 0` as different facts, with `result.sandbox` naming the backend; `probes()` is P1–P9 with a sentence each; the CLI exits 0/1/2/**3**, where 3 is "refused". **93 assertions** (71 library, 22 CLI). Four defects found by asserting the argv rather than that a chain existed: the wrapper chain was built outermost-first, so `bwrap` wrapped the scope instead of the scope containing the sandbox; `--tmpfs /tmp` was mounted **after** `--bind /tmp /tmp`, wiping the working directory the policy had just granted; `detect()` rows were used as descriptors; and a missing cwd surfaced as `ENOENT` on the command, which reads as a missing binary. **Probe baseline here: 3 pass · 3 fail · 2 inconclusive · 1 skipped** — and it differs from Samhati's recorded 4 pass on P8 only, deliberately, because "same as P1" read as "the same test" means both fail on `none`
 - [ ] **P2-05** app-terminal: decision recorded, work started if greenlit
 - [ ] **P2-06** app-data-workbench: decision recorded, work started if greenlit
 - [ ] **P2-07** Windows-care overlap mapped; one engine chosen

@@ -148,11 +148,14 @@ def self_test() -> int:
         return 1
 
     cases = [
-        ("a stated total that is two too high", "plan", lambda t: t.replace("of 68 tasks closed", "of 68 tasks closed").replace("**Progress: 43", "**Progress: 45", 1)),
+        # Derived from the real figure, so the case does not rot when the plan advances.
+        ("a stated total that is two too high", "plan",
+         lambda t: re.sub(r"\*\*Progress: (\d+) of 68", lambda m: "**Progress: %d of 68" % (int(m.group(1)) + 2), t, count=1)),
         ("an unticked row that says done", "plan", lambda t: t.replace("- [ ] **P1-03**", "- [ ] **P1-03** done 2026-01-01, x `abc1234`", 1)),
         ("a ticked row with no commit", "plan", lambda t: t.replace("- [x] **P1-05**", "- [x] **P1-05** finished, honest", 1).replace("- [ ] **P1-05**", "- [x] **P1-05** finished, honest", 1)),
         ("a phase table that disagrees", "plan", lambda t: re.sub(r"\| P1 — fill gaps \| \d+ \| \d+ \|", "| P1 — fill gaps | 28 | 7 |", t, count=1)),
-        ("SESSION-STATE claiming another total", "state", lambda t: re.sub(r"\| Tasks closed \| \*\*\d+ of 68\*\*", "| Tasks closed | **45 of 68**", t, count=1)),
+        ("SESSION-STATE claiming another total", "state",
+         lambda t: re.sub(r"\| Tasks closed \| \*\*(\d+) of 68\*\*", lambda m: "| Tasks closed | **%d of 68**" % (int(m.group(1)) - 1), t, count=1)),
     ]
     failures = 0
     for name, which, mutate in cases:
