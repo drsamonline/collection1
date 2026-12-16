@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**47 of 68 complete.** Last updated 2026-12-16.
+**48 of 68 complete.** Last updated 2026-12-16.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -57,6 +57,60 @@ file is the history behind it.
 | P2-04 sandbox-kit | 2 | done | sandbox-kit `f5de0ce` |
 | P1-16 save-as-one-file (the testable half) | 1 | partly | All4ONE `fef14f8` + four roadmap findings |
 | P3-04 structured data stays a verb list | 3 | done | pico `5d0d45b` |
+| P2-11 print half of the markdown dump | 2 | partly | volumen `df35711` |
+| P2-12 JS and Flash decisions | 2 | done | nodus `263dcdd`, sorex `02e9009` |
+
+## 2026-12-16 — P2-12 · two decisions the plan got wrong, and both times the repository knew better
+
+P2-12 asked two questions. Both had answers already written down in the repositories it was
+asking about.
+
+**nodus: neither boa nor andromeda.** `DESIGN.md` D6 already says "a backend interface allows a
+**QuickJS** build to be measured, and the comparison gets published", and `INNOVATIONS.md` I9
+already names the measurement — size, memory, fixture pass rate, reproducible by
+`tools/js-bench.sh`, with a negative result worth publishing. `content/handlers/javascript/` holds
+`duktape/`, `none/` and the WebIDL bindings, so a new engine is a backend behind an interface, not
+a rewrite.
+
+Neither candidate fits that: both are **Rust** in a project whose shape is one C build, and
+**andromeda is not an engine at all** — it is a runtime for Rust embedders (Nova + Oxc, `0.1.10`,
+"not yet recommended for production use"), which is exactly what KILN's P3-01 wants and exactly
+what a page-script engine is not.
+
+**sorex: no embedded Flash.** Ruffle is the right tool and the wrong shape to embed. It is Rust,
+and it ships as a desktop application, a browser extension and a WASM web package — none of which
+is a C library. Its `core` brings a second renderer, a video decoder, its own font and string
+handling. sorex's design is a small core plus protocol plugins behind `dpid`, with **no plugin
+interface at all**, and Flash ended in 2020. So a `.swf` link is handed to Ruffle's own desktop
+application: a handler, not an engine.
+
+**What both decisions record, and this is the point of writing them down:** what would change them.
+QuickJS failing the measurement badly enough to justify an FFI boundary puts boa in as a second
+column of the same table, on the same fixtures. A corpus of real pages carrying *inline* `.swf`
+would make Flash a different problem, with the WASM-runtime cost measured first.
+
+---
+
+## 2026-12-16 — P1-28 and P2-11 · two more premises, read before building
+
+**P1-28 (CLDR)** asked for eight things. Three exist — `/ls`, `/find`, `/web` and the calculator are
+in `src/extras.rs` and the README's command table. Five do not: calculator *functions* (the parser
+has `powf` and nothing else), **frecency** (no occurrence in `src/`), **`/grep`** (`/find` matches
+names; nothing reads contents), an **ignore-aware** `/find`, **`/ps`**, and **a measured
+summon→paint budget** (`docs/SHORTCUTS.md` documents the mechanism and carries no number). All of
+it is Rust, and this sandbox has none — and a budget that is not measured is a sentence, not a
+budget. Recorded in CLDR's README (`138e41a`); the row stays open.
+
+**P2-11 (volumen)** said "markdown → typst → PDF". The markdown serialiser **does not exist**: it is
+`docs/DUMP-FORMATS.md` v1 and volumen's own P2 phase (Jan–Feb 2027), and there is no `markdown` in
+`src/`. But the *contract* exists, and that is enough to build and test the other half:
+`scripts/print.py` (`df35711`) renders a dump through print-kit and typst, and **validates it
+against its own contract first** — a relative link target, raw HTML or an unclosed fence is refused
+with the line number and exit 1, because a print path that accepts a broken dump hides the
+serialiser's bugs. Images print as alt text with a footnote list, since print-kit fetches nothing.
+23 tests, including a real A4 PDF from a conforming 14-line dump.
+
+---
 
 ## 2026-12-16 — P3-04 · pico already had the pipeline, so the decision was not to build one
 
