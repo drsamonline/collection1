@@ -55,6 +55,56 @@ file is the history behind it.
 | P2-02 i18n-kit | 2 | done | i18n-kit `80a9618` |
 | P2-03 diagram-kit | 2 | done | diagram-kit `cca52c6` |
 | P2-04 sandbox-kit | 2 | done | sandbox-kit `f5de0ce` |
+| P1-16 save-as-one-file (the testable half) | 1 | partly | All4ONE `fef14f8` + four roadmap findings |
+
+## 2026-12-16 — P1-16 · five browsers, four of them browsers, and the half that could be tested
+
+The row said "save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z". Two things were
+wrong with it before any code was written.
+
+**a2z is not a web browser.** It is "the CHCE browser front end" — a file convert, compress and
+inspect app that runs *in* a browser. "Save the page you are looking at" is not something it can
+be asked to do. That is the same name-based error as P1-24 (base-bench is a base converter), and
+it is the fourteenth premise this plan has had to correct.
+
+**The other four do not start from the same place.**
+
+| Repository | Lineage | What exists today |
+|---|---|---|
+| `nodus` | NetSurf | `desktop/save_complete.c` `save_complete()` — one HTML file **plus an inventory of assets saved as separate files**. Every asset is kept; the saved page is a *set*, not a file |
+| `sorex` | Dillo | **no save path at all** |
+| `volumen` | Lynx | `-dump` writes the page's **text**; downloads are separate files |
+| `The_Browser` | Aetheris, C++ | a download path (`TestFileDownloader`, `TestDownloadStore`); nothing assembles a page with its assets |
+
+**What shipped is the half that could be run.** `All4ONE` `fef14f8`: `tools/single_file.py`, a
+pure-Python inliner — `<link rel=stylesheet>`, `<script src>`, `<img>`, `<source>`, `<audio>`,
+`<video poster>`, `srcset` candidates, `style` attributes, `url()` in CSS and one level of
+`@import`, all to `data:` URIs, with **20 tests**. It is wired into `page-save` as the fallback
+when monolith is absent, which is a capability gain in its own right: that tool used to refuse
+outright on a machine without a Rust binary, in an app whose promise is that it works on a machine
+with nothing installed.
+
+Three refusals, each tested, each a way a "saved page" is normally wrong: an unresolvable asset is
+**left as a reference and counted** (a page that silently lost its images looks saved); a
+`</script>` inside inlined code is **escaped** (an unescaped one closes the element early and the
+rest of the script renders as page text); an asset over the cap is **left with the reason**.
+
+And one rule that only a local file makes obvious: **a local page can inline only files in its own
+directory tree.** `../../etc/passwd` in an `img src` is refused and reported, because a saved page
+must not become a way to read a file into an attachment.
+
+**One defect was found by the tests, not by reading:** `@import url(more.css);` — the unquoted form
+every minifier emits — was turned into a `data:` URI of a stylesheet instead of being inlined,
+because the pattern required quotes.
+
+**Why the four ports are not done, stated rather than glossed:** they are C and C++, this sandbox
+has neither compiler, and The_Browser's own acceptance rule requires an end-to-end check through
+the real pipeline. A save path written and never compiled is worse than an absent one. Each
+repository now carries the finding in its roadmap, with what exists, what one file requires, and
+where the tested algorithm lives — `nodus 222ef0b`, `sorex 68b35b2`, `volumen 75725a9`,
+`The_Browser bfa8c59d`.
+
+---
 
 ## 2026-12-16 — P2-02, P2-03, P2-04 · three kits, and the one rule each of them keeps
 
