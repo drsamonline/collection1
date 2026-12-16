@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**46 of 68 complete.** Last updated 2026-12-16.
+**47 of 68 complete.** Last updated 2026-12-16.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -56,6 +56,35 @@ file is the history behind it.
 | P2-03 diagram-kit | 2 | done | diagram-kit `cca52c6` |
 | P2-04 sandbox-kit | 2 | done | sandbox-kit `f5de0ce` |
 | P1-16 save-as-one-file (the testable half) | 1 | partly | All4ONE `fef14f8` + four roadmap findings |
+| P3-04 structured data stays a verb list | 3 | done | pico `5d0d45b` |
+
+## 2026-12-16 — P3-04 · pico already had the pipeline, so the decision was not to build one
+
+The plan framed this as a choice between adopting nushell-style tables and extending the rule
+model. Reading `docs/COMMANDS.md` first made it a much smaller question: **pico already is a
+structured-data pipeline.**
+
+| Already there | Command |
+|---|---|
+| load | `importcsv PATH TABLE` → sqlite3, reversible |
+| query | `sql SELECT …` — read-only by construction, `PRAGMA writable_schema` refused, 50-row cap |
+| shape | `csv filter`, `csv sort`, `csv join`, `csv pivot`, typed by `:number` / `:text` |
+| aggregate | `csv pivot … sum\|count\|avg\|min\|max … having … order by …` |
+| loop | `for each row in PATH.csv then CMD`, 200-row cap |
+| show | `chart` |
+
+**Decided: extend, do not adopt.** nushell's value is the language, and the language is exactly what
+pico replaces with a fixed verb list — one grammar shared with `decide`, `trigger` and `doctor`. The
+row caps and the read-only guarantee are why it is safe to let a *rule* drive the tool; a general
+pipeline language would either inherit none of that or have to re-implement it.
+
+`docs/DECISION-STRUCTURED-DATA.md` records the four reasons, what the decision commits pico to (new
+data words follow the same shape; `sql` stays read-only; the pivot is the ceiling, not the floor),
+and what would change it — a workload the verbs cannot express *and* `sql` cannot either, appearing
+more than once. Nothing in it is a judgement about nushell's quality; it is a judgement about what
+pico is.
+
+---
 
 ## 2026-12-16 — P1-16 · five browsers, four of them browsers, and the half that could be tested
 

@@ -6,7 +6,7 @@
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
-**Progress: 46 of 68 tasks closed · 1 in progress · 22 open** (45 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
+**Progress: 47 of 68 tasks closed · 1 in progress · 21 open** (46 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
@@ -14,10 +14,10 @@
 
 | | |
 |---|---|
-| **Tasks** | **46 done · 1 in progress · 22 open · 68 total** |
+| **Tasks** | **47 done · 1 in progress · 21 open · 68 total** |
 | **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
 | **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
-| **The finding that reshaped the plan** | **13 of the 46 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
+| **The finding that reshaped the plan** | **14 of the 47 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done), P1-16 (a2z is not a browser). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
 | **The fleet** | 217 repositories — four are newer than the 213-repo sweep (P2-14/15/16 and Print-kit) |
 
 Consistency is machine-checked by [`tools/check-progress.py`](tools/check-progress.py): the phase
@@ -347,15 +347,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 46 of 68 closed · 1 in progress (P2-16, four-fifths) · 22 open**
+**Progress: 47 of 68 closed · 1 in progress (P2-16, four-fifths) · 21 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
 | P1 — fill gaps | 26 | 9 | 35 |
 | P2 — kits & suites | 7 | 9 | 16 |
-| P3 — big bets | 0 | 4 | 4 |
-| **all** | **46** | **22** | **68** |
+| P3 — big bets | 1 | 3 | 4 |
+| **all** | **47** | **21** | **68** |
 
 ### Phase 0 — easy wins
 
@@ -435,7 +435,7 @@ state; this table is the record of where each came from.
 - [ ] **P3-01** capability-gated JS runtime in KILN
 - [ ] **P3-02** multi-role agent orchestration in Forge + approval gates in Samhati
 - [ ] **P3-03** lini adopted fleet-wide as the diagram language
-- [ ] **P3-04** structured-data decision for `pico` recorded
+- [x] **P3-04** structured-data decision for `pico` recorded — done 2026-12-16, pico `5d0d45b`: **extend the existing rule model; do not adopt a nushell-style table language** (`docs/DECISION-STRUCTURED-DATA.md`). Read first: pico already *has* the pipeline — `importcsv` into sqlite3, a read-only `sql` with a refusal list, `csv filter/sort/join/pivot` typed by `:number`/`:text`, `for each row`, `chart` — and every one is a verb in the same grammar as `decide` and `trigger`, with a row cap and a read-only guarantee. nushell would add a second grammar for a job the first one does, and its value is the language, which is exactly what pico replaces with a fixed verb list. The caps are why it is safe to let a rule drive the tool. The decision also records what it commits us to (new data words follow the same shape; `sql` stays read-only; the pivot is the ceiling) and what would change it
 
 ---
 
