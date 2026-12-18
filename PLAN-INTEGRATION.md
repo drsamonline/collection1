@@ -6,7 +6,7 @@
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
-**Progress: 50 of 68 tasks closed · 1 in progress · 18 open** (49 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
+**Progress: 51 of 68 tasks closed · 1 in progress · 17 open** (50 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| **Tasks** | **50 done · 1 in progress · 18 open · 68 total** |
+| **Tasks** | **51 done · 1 in progress · 17 open · 68 total** |
 | **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
 | **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
 | **The finding that reshaped the plan** | **14 of the 47 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done), P1-16 (a2z is not a browser). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
@@ -347,15 +347,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 50 of 68 closed · 1 in progress (P2-16, four-fifths) · 18 open**
+**Progress: 51 of 68 closed · 1 in progress (P2-16, four-fifths) · 17 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
 | P1 — fill gaps | 26 | 9 | 35 |
 | P2 — kits & suites | 9 | 7 | 16 |
-| P3 — big bets | 2 | 2 | 4 |
-| **all** | **50** | **18** | **68** |
+| P3 — big bets | 3 | 1 | 4 |
+| **all** | **51** | **17** | **68** |
 
 ### Phase 0 — easy wins
 
@@ -433,7 +433,7 @@ state; this table is the record of where each came from.
 ### Phase 3 — big bets
 
 - [x] **P3-01** capability-gated JS runtime in KILN — done 2026-12-17, KILN `75e2837`: `templates/app/runtime/kiln-runtime.js` moves the catalogue's own rule to run time — **a capability that was not declared is not there**, not disabled, so calling it is a `ReferenceError` naming it rather than a silent no-op. `catalogue/capabilities.json` features map to an API surface (`crud`→`db`, `search`, `export`→`exportData`, `sync`→`net`, …) and a feature with no surface opens nothing. **Refused at admission, because each walks around every gate**: `eval`, `new Function`, dynamic `import()`, `require()`, `globalThis.fetch`, `XMLHttpRequest`, `WebSocket` — with the line number. Every API call is **audited with the capability that allowed it**; output is capped and refuses rather than truncating. **26 assertions**, in CI. Two defects found by running it: `export` and `import` are reserved words and cannot be parameter names, so every script died before the gate was exercised (the API is `exportData`/`importData`); and the audit looked the capability up under the dotted method name, so every namespaced call recorded `null`
-- [ ] **P3-02** multi-role agent orchestration in Forge + approval gates in Samhati — **designed 2026-12-17, not built.** forge `14b1e13` (`docs/AGENT-ORCHESTRATION.md`): three roles and only three — PM → `brief.md`, architect → `design.md`, engineer → `change/` with a passing run log — where **the gate is an artefact, not a message**, each with a check that is a command (a brief needs an `## Acceptance` section with a fenced command; a design cites the brief's hash). Four refusals: no unattended merge, no role rewriting another's artefact, no silent retry across a gate, no role without an artefact check. It is a job template over `tools/scheduler.py` (P1-09), not a new engine. Samhati `1fba5f4` (`docs/APPROVAL-GATES.md`): **an approval gate is a record, not a prompt** — `approvals.jsonl` with a `digest` binding the approval to the exact payload, an `expires`, a required `reason`, and three values because **a timeout is not a denial**; no blank cheque, no approval by the agent, no replay, no silence as consent. **The row stays open** because neither the orchestrator nor the gate exists as code
+- [x] **P3-02** multi-role agent orchestration in Forge + approval gates in Samhati — done 2026-12-17, **forge `003e72a` + Samhati `0a6c5aa`**: both halves built and tested, from the designs recorded the same day (`forge/docs/AGENT-ORCHESTRATION.md`, `Samhati/docs/APPROVAL-GATES.md`). **Forge:** `tools/orchestrate.py` runs four artefact gates — a brief needs an `## Acceptance` section with a fenced command and enough words to say what is out of scope; a design must cite the brief's **sha256** and list its risks; `change/` needs a run log whose last verdict is a pass and at least one test; and `seal.json` records every artefact's hash, so **the seal catches both an edited artefact and one that appeared afterwards**. The chain **stops at the first gate that fails** — no silent retry across a gate. 21 assertions. **Samhati:** `samhati/approval.py` is an append-only `approvals.jsonl` and the rules that read it — `request()` binds an approval to a payload **digest**, `decide()` requires a person and a reason, `authorise()` checks the digest first, then expiry, then replay, and **consumes** the approval on success. Four refusals, each tested: no blank cheque, **no approval by an agent**, no replay (a mismatched payload does not burn the approval), no silence as consent. Three decisions, not two — `expired` is the gate's to record, never a person's. 20 tests with a fake clock. **Three defects found by running them:** a `Decision.expired` property that read `time.time()` made every approval "expired before it was decided" under a fake clock; a run log with a failure and no pass reported "no passing verdict" instead of naming the failure; and the seal only checked the files it had recorded, so a file **added** to `change/` after sealing passed.
 - [ ] **P3-03** lini adopted fleet-wide as the diagram language — **read 2026-12-17, and "fleet-wide" is five budget decisions, not one.** markdown-kit `3cdee10` (`docs/DIAGRAM-LINI.md`): `Md.diagram` (P1-10) already owns the hook and takes any renderer, which is exactly why the kit has no Rust build dependency; lini's compiler is Rust built to WASM and vendored in `collection1`, so each of markdown-kit, diagram-kit, docs and knowledge would carry the same download. **Recorded what would make it real**: the compressed WASM size and the compile time for the hardest diagram in `docs/`, both published, then one consumer carries it first (`knowledge` is the likely one). **The row stays open**: no number exists yet, and this plan does not invent one
 - [x] **P3-04** structured-data decision for `pico` recorded — done 2026-12-16, pico `5d0d45b`: **extend the existing rule model; do not adopt a nushell-style table language** (`docs/DECISION-STRUCTURED-DATA.md`). Read first: pico already *has* the pipeline — `importcsv` into sqlite3, a read-only `sql` with a refusal list, `csv filter/sort/join/pivot` typed by `:number`/`:text`, `for each row`, `chart` — and every one is a verb in the same grammar as `decide` and `trigger`, with a row cap and a read-only guarantee. nushell would add a second grammar for a job the first one does, and its value is the language, which is exactly what pico replaces with a fixed verb list. The caps are why it is safe to let a rule drive the tool. The decision also records what it commits us to (new data words follow the same shape; `sql` stays read-only; the pivot is the ceiling) and what would change it
 

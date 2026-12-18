@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**50 of 68 complete.** Last updated 2026-12-17.
+**51 of 68 complete.** Last updated 2026-12-17.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -62,8 +62,40 @@ file is the history behind it.
 | P2-08 USB link, browser half | 2 | partly | weft8-hardware `b5e62c7` |
 | P2-09 data workbench design | 2 | done | `collection1/docs/DESIGN-app-data-workbench.md` |
 | P3-01 capability-gated runtime | 3 | done | KILN `75e2837` |
-| P3-02 orchestration + approval gates, designed | 3 | partly | forge `14b1e13`, Samhati `1fba5f4` |
+| P3-02 orchestration + approval gates | 3 | done | forge `003e72a`, Samhati `0a6c5aa` |
 | P3-03 lini, the hook and the measurement it needs | 3 | partly | markdown-kit `3cdee10` |
+
+## 2026-12-17 — P3-02 · both halves built, and three defects the tests found
+
+The designs were recorded this morning (`forge 14b1e13`, `Samhati 1fba5f4`); the code landed the
+same day, because the design said what to check and the checks are commands.
+
+**Forge — `tools/orchestrate.py` (`003e72a`).** Four artefact gates, run in order, and **the chain
+stops at the first one that fails**: a brief needs an `## Acceptance` section with a fenced
+command and enough words to say what is out of scope; a design must cite the brief's **sha256**
+and list its risks; `change/` needs a run log whose last verdict is a pass and at least one test;
+`seal.json` records every artefact's hash. 21 assertions.
+
+**Samhati — `samhati/approval.py` (`0a6c5aa`).** An append-only `approvals.jsonl` and the rules
+that read it: `request()` binds an approval to a payload **digest**, `decide()` requires a person
+and a reason, `authorise()` checks the digest first, then expiry, then replay, and **consumes** the
+approval on success. Four refusals — no blank cheque, **no approval by an agent**, no replay (and
+a mismatched payload does **not** burn the approval), no silence as consent. Three decisions, not
+two: `expired` is the gate's to record, never a person's. 20 tests with a fake clock, so expiry is
+a fact rather than a sleep.
+
+**Three defects, each found by running the thing rather than reading it:**
+
+| Defect | How it showed |
+|---|---|
+| `Decision.expired` read `time.time()`, so under a fake clock **every** approval was "expired before it was decided" | 11 of 20 tests failed at once — the failure looked like the gate refusing everything |
+| A run log with a failure and no pass reported "no passing verdict" instead of naming the failure | the test that breaks a log asked for the reason and got a different one |
+| The seal only checked the files it had **recorded**, so a file **added** to `change/` after sealing passed | a test added `extra.py` and the gate said ok |
+
+The third is the one worth keeping: a seal that only guards against edits guards against half the
+threat. "A role may not rewrite another role's artefact" has to mean *added* as well as *changed*.
+
+---
 
 ## 2026-12-17 — P2-08, P2-09 · the browser end of a wire, and a design that refuses by name
 
