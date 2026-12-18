@@ -6,7 +6,7 @@
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
-**Progress: 48 of 68 tasks closed · 1 in progress · 20 open** (47 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
+**Progress: 50 of 68 tasks closed · 1 in progress · 18 open** (49 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| **Tasks** | **48 done · 1 in progress · 20 open · 68 total** |
+| **Tasks** | **50 done · 1 in progress · 18 open · 68 total** |
 | **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
 | **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
 | **The finding that reshaped the plan** | **14 of the 47 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done), P1-16 (a2z is not a browser). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
@@ -347,15 +347,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 48 of 68 closed · 1 in progress (P2-16, four-fifths) · 20 open**
+**Progress: 50 of 68 closed · 1 in progress (P2-16, four-fifths) · 18 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
 | P1 — fill gaps | 26 | 9 | 35 |
-| P2 — kits & suites | 8 | 8 | 16 |
-| P3 — big bets | 1 | 3 | 4 |
-| **all** | **48** | **20** | **68** |
+| P2 — kits & suites | 9 | 7 | 16 |
+| P3 — big bets | 2 | 2 | 4 |
+| **all** | **50** | **18** | **68** |
 
 ### Phase 0 — easy wins
 
@@ -420,8 +420,8 @@ state; this table is the record of where each came from.
 - [ ] **P2-05** app-terminal: decision recorded, work started if greenlit
 - [ ] **P2-06** app-data-workbench: decision recorded, work started if greenlit
 - [ ] **P2-07** Windows-care overlap mapped; one engine chosen
-- [ ] **P2-08** `weft8-hardware` USB bridging
-- [ ] **P2-09** app-data-workbench design absorbs the round-2 data sources
+- [ ] **P2-08** `weft8-hardware` USB bridging — **partly done 2026-12-17, weft8-hardware `b5e62c7`: the browser half is built and tested, the board half is specified.** Read first: the repo had no browser-to-USB path at all. `docs/play/link.js` is a WebUSB and a WebSerial transport with a length-prefixed **CRC-16/CCITT-FALSE** frame (so a half-read program is never executed), a timeout that actually fires, resynchronisation after a garbled frame, and a **fake device that runs the real VM** — so `test-link.js` (25 assertions) sends every corpus program over a simulated wire and compares registers, flags and output with the same program run in the page: **zero mismatches**. `docs/WIRE.md` specifies the board side (frame format, the CRC check vector, opcodes, the RESULT layout, a 1 s reply budget). **Not closed**: the sketch needs the Arduino toolchain and a board, neither of which exists here
+- [x] **P2-09** app-data-workbench design absorbs the round-2 data sources — done 2026-12-17 — no repo changed, the design is a document in this repository: `docs/DESIGN-app-data-workbench.md`. Each round-2 source is **absorbed as a shape or refused by name** — polars for its *semantics* (lazy plan, typed columns) and not its library (Python + Rust, and this app is a browser page); DuckLocal for the *shape* (file → table → query → grid); nushell for the *result model* (everything returns a table) and not its language, on the same reasoning pico recorded in `DECISION-STRUCTURED-DATA.md`; dbx for the connection list and not server connections. **The engine decision is left as a measurement, not an invention**: sql.js (SQL, one dialect the fleet already speaks) versus DuckDB-WASM (SQL *and* Parquet) — the rule is written down (compressed size and time-to-first-query on 50 MB CSV and Parquet, published) and **neither number is invented here**
 - [ ] **P2-10** microsoft/mxc evaluated for Samhati's Windows `exec` sandbox
 - [ ] **P2-11** print path: volumen markdown → typst → PDF — **partly done 2026-12-16, volumen `df35711`: the print half is built and tested, the serialiser it consumes does not exist yet.** Read first: `--format=markdown` is specified in `docs/DUMP-FORMATS.md` (v1) and scheduled as volumen's own P2 phase (Jan–Feb 2027); there is no `markdown` in `src/`, so there is nothing here that can emit a dump. The contract is enough to write and test the other half: `scripts/print.py` renders a dump through print-kit and typst, **validates it against its own contract first** (a relative link target, raw HTML or an unclosed fence is refused with the line number and exit 1 — a print path that accepts a broken dump hides the serialiser's bugs), and prints images as alt text with a footnote list because print-kit fetches nothing. **23 tests**, including a real A4 PDF. Measured: a conforming 14-line dump → one page, `[image 1: Logo]` with the URL in a footnote
 - [x] **P2-12** JS/legacy decision: boa vs andromeda for nodus; Ruffle for sorex — done 2026-12-16, nodus `263dcdd` + sorex `02e9009`. **Both halves decided against the plan's candidates, on evidence read from the repositories.** nodus: **neither boa nor andromeda — QuickJS**, because the question was already answered better by nodus itself (`DESIGN.md` D6: "a backend interface allows a QuickJS build to be measured, and the comparison gets published"; `INNOVATIONS.md` I9 names the measurement — size, memory, fixture pass rate, via `tools/js-bench.sh`; `content/handlers/javascript/` already holds `duktape/`, `none/` and the WebIDL bindings). Both candidates are **Rust** in a project whose shape is one C build, and andromeda is a *runtime for Rust embedders* (Nova + Oxc, `0.1.10`, "not yet recommended for production"), not an embeddable engine — it belongs where the plan already puts it, KILN's P3-01. sorex: **no embedded Flash** — Ruffle ships as a desktop app, a browser extension and a WASM web package, none of which is a C library, its core brings a second renderer and a video decoder into a design that is a small core plus protocol plugins, sorex has no plugin interface at all, and Flash ended in 2020. A `.swf` link is handed to Ruffle's own application: a handler, not an engine
@@ -432,9 +432,9 @@ state; this table is the record of where each came from.
 
 ### Phase 3 — big bets
 
-- [ ] **P3-01** capability-gated JS runtime in KILN
-- [ ] **P3-02** multi-role agent orchestration in Forge + approval gates in Samhati
-- [ ] **P3-03** lini adopted fleet-wide as the diagram language
+- [x] **P3-01** capability-gated JS runtime in KILN — done 2026-12-17, KILN `75e2837`: `templates/app/runtime/kiln-runtime.js` moves the catalogue's own rule to run time — **a capability that was not declared is not there**, not disabled, so calling it is a `ReferenceError` naming it rather than a silent no-op. `catalogue/capabilities.json` features map to an API surface (`crud`→`db`, `search`, `export`→`exportData`, `sync`→`net`, …) and a feature with no surface opens nothing. **Refused at admission, because each walks around every gate**: `eval`, `new Function`, dynamic `import()`, `require()`, `globalThis.fetch`, `XMLHttpRequest`, `WebSocket` — with the line number. Every API call is **audited with the capability that allowed it**; output is capped and refuses rather than truncating. **26 assertions**, in CI. Two defects found by running it: `export` and `import` are reserved words and cannot be parameter names, so every script died before the gate was exercised (the API is `exportData`/`importData`); and the audit looked the capability up under the dotted method name, so every namespaced call recorded `null`
+- [ ] **P3-02** multi-role agent orchestration in Forge + approval gates in Samhati — **designed 2026-12-17, not built.** forge `14b1e13` (`docs/AGENT-ORCHESTRATION.md`): three roles and only three — PM → `brief.md`, architect → `design.md`, engineer → `change/` with a passing run log — where **the gate is an artefact, not a message**, each with a check that is a command (a brief needs an `## Acceptance` section with a fenced command; a design cites the brief's hash). Four refusals: no unattended merge, no role rewriting another's artefact, no silent retry across a gate, no role without an artefact check. It is a job template over `tools/scheduler.py` (P1-09), not a new engine. Samhati `1fba5f4` (`docs/APPROVAL-GATES.md`): **an approval gate is a record, not a prompt** — `approvals.jsonl` with a `digest` binding the approval to the exact payload, an `expires`, a required `reason`, and three values because **a timeout is not a denial**; no blank cheque, no approval by the agent, no replay, no silence as consent. **The row stays open** because neither the orchestrator nor the gate exists as code
+- [ ] **P3-03** lini adopted fleet-wide as the diagram language — **read 2026-12-17, and "fleet-wide" is five budget decisions, not one.** markdown-kit `3cdee10` (`docs/DIAGRAM-LINI.md`): `Md.diagram` (P1-10) already owns the hook and takes any renderer, which is exactly why the kit has no Rust build dependency; lini's compiler is Rust built to WASM and vendored in `collection1`, so each of markdown-kit, diagram-kit, docs and knowledge would carry the same download. **Recorded what would make it real**: the compressed WASM size and the compile time for the hardest diagram in `docs/`, both published, then one consumer carries it first (`knowledge` is the likely one). **The row stays open**: no number exists yet, and this plan does not invent one
 - [x] **P3-04** structured-data decision for `pico` recorded — done 2026-12-16, pico `5d0d45b`: **extend the existing rule model; do not adopt a nushell-style table language** (`docs/DECISION-STRUCTURED-DATA.md`). Read first: pico already *has* the pipeline — `importcsv` into sqlite3, a read-only `sql` with a refusal list, `csv filter/sort/join/pivot` typed by `:number`/`:text`, `for each row`, `chart` — and every one is a verb in the same grammar as `decide` and `trigger`, with a row cap and a read-only guarantee. nushell would add a second grammar for a job the first one does, and its value is the language, which is exactly what pico replaces with a fixed verb list. The caps are why it is safe to let a rule drive the tool. The decision also records what it commits us to (new data words follow the same shape; `sql` stays read-only; the pivot is the ceiling) and what would change it
 
 ---

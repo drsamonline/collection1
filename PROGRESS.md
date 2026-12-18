@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**48 of 68 complete.** Last updated 2026-12-16.
+**50 of 68 complete.** Last updated 2026-12-17.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -59,6 +59,75 @@ file is the history behind it.
 | P3-04 structured data stays a verb list | 3 | done | pico `5d0d45b` |
 | P2-11 print half of the markdown dump | 2 | partly | volumen `df35711` |
 | P2-12 JS and Flash decisions | 2 | done | nodus `263dcdd`, sorex `02e9009` |
+| P2-08 USB link, browser half | 2 | partly | weft8-hardware `b5e62c7` |
+| P2-09 data workbench design | 2 | done | `collection1/docs/DESIGN-app-data-workbench.md` |
+| P3-01 capability-gated runtime | 3 | done | KILN `75e2837` |
+| P3-02 orchestration + approval gates, designed | 3 | partly | forge `14b1e13`, Samhati `1fba5f4` |
+| P3-03 lini, the hook and the measurement it needs | 3 | partly | markdown-kit `3cdee10` |
+
+## 2026-12-17 — P2-08, P2-09 · the browser end of a wire, and a design that refuses by name
+
+**P2-08 (`weft8-hardware` `b5e62c7`) — half built, half specified.** The repo had no
+browser-to-USB path at all. What shipped is everything between the page and the wire:
+`docs/play/link.js` — a WebUSB and a WebSerial transport, a length-prefixed
+**CRC-16/CCITT-FALSE** frame (so a half-read program is never executed), a timeout that actually
+fires, resynchronisation after a garbled frame, and a **fake device that runs the real VM**.
+
+That last piece is why the protocol is testable with no hardware: `test-link.js` sends every
+corpus program over a simulated wire and compares registers, flags and output with the same
+program run in the page — **zero mismatches**, 25 assertions. The board side is `docs/WIRE.md`:
+frame format, the CRC check vector (`0x29B1` for `"123456789"`, so both ends agree on parameters
+rather than on a name), opcodes, the RESULT layout, a 1 s reply budget, and what done means.
+
+**Three defects, all found by running it:** a board that never answers hung the link, because the
+deadline was checked *before* an await that never returned — the read now races a timer; a
+truncated RESULT was read as a result with missing bytes, and is now `malformed`; and the fake
+device passed a peripherals object whose `this` is not the object, so the first run died on
+`this.output` being undefined.
+
+**P2-09 — a design that absorbs four sources and refuses one by name.** `docs/DESIGN-app-data-workbench.md`:
+polars for its *semantics*, not its library (Python + Rust, and this app is a browser page);
+DuckLocal for the *shape*; nushell for the *result model*, not its language, on exactly the
+reasoning pico recorded; dbx for the connection list, not server connections. **The engine
+decision is left as a measurement** — sql.js versus DuckDB-WASM, decided by compressed size and
+time-to-first-query on 50 MB CSV and Parquet, published. Neither number is invented here, which
+is the whole point of writing the rule down.
+
+---
+
+## 2026-12-17 — P3-01 built, P3-02 and P3-03 designed
+
+**P3-01 (`KILN` `75e2837`) — a generated app can script itself, with its capabilities
+enforced.** `templates/app/runtime/kiln-runtime.js` moves the catalogue's own rule to run time:
+**a capability that was not declared is not there** — not disabled, absent — so calling it is a
+`ReferenceError` naming it rather than a silent no-op that ships.
+
+Refused at admission, because each one walks around every gate: `eval`, `new Function`, dynamic
+`import()`, `require()`, `globalThis.fetch`, `XMLHttpRequest`, `WebSocket` — with the line
+number. Every API call is audited **with the capability that allowed it**, so "why did this app
+write a file" has an answer that is not a guess. Output is capped and refuses rather than
+truncating silently. 26 assertions, in CI.
+
+**Two defects, both by running it:** `export` and `import` are reserved words and cannot be
+parameter names, so every script died before the gate was exercised (the API is
+`exportData`/`importData`); and the audit looked the capability up under the dotted method name,
+so every namespaced call recorded `null`.
+
+**P3-02 — designed, not built** (`forge 14b1e13`, `Samhati 1fba5f4`). Forge: three roles and
+only three, and **the gate is an artefact, not a message** — a brief needs an `## Acceptance`
+section with a fenced command, a design cites the brief's hash, a change carries a run log whose
+last line is a pass. Samhati: **an approval gate is a record, not a prompt** — `approvals.jsonl`
+with a `digest` binding the approval to the exact payload, an `expires`, a required `reason`, and
+three values because **a timeout is not a denial**. Four refusals each, and the row stays open
+because neither exists as code.
+
+**P3-03 — read, and "fleet-wide" is five budget decisions, not one** (`markdown-kit 3cdee10`).
+`Md.diagram` already owns the hook and takes any renderer, which is why the kit has no Rust build
+dependency. lini's compiler is Rust built to WASM, so each consumer would carry the same
+download. What would make it real is recorded: the compressed WASM size and the compile time for
+the hardest diagram in `docs/`, published, then one consumer carries it first.
+
+---
 
 ## 2026-12-16 — P2-12 · two decisions the plan got wrong, and both times the repository knew better
 
