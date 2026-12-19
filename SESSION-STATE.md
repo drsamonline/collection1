@@ -14,7 +14,7 @@ cannot do.
 |---|---|
 | Tasks closed | **52 of 72** (51 shipped + 1 cancelled) |
 | Open | 20 — of which **P2-16 is four-fifths**, **P1-16, P2-08, P2-11 are half done**, and P3-03 waits on a measurement; all five stay open on purpose |
-| Repos with shipped work | 41 (of **217** in the fleet — four are newer than the sweep; +3 on 2026-12-14: MATERIA-MEDICA-BUILDER, app-endpoints, sui; +3 on 2026-12-16: i18n-kit, diagram-kit, sandbox-kit) |
+| Repos with shipped work | 41 (of **233** in the fleet — 220 public and 13 private — four are newer than the sweep; +3 on 2026-12-14: MATERIA-MEDICA-BUILDER, app-endpoints, sui; +3 on 2026-12-16: i18n-kit, diagram-kit, sandbox-kit) |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
 | Blocked on the environment | **nothing now.** P1-07, P1-12's HMS half, P1-29 and P1-32 were closed on 2026-12-13/14 once the pod could fork again. What remains blocked is Rust (P1-19 and the trestle items) and a C compiler (P1-15, P1-16) |
@@ -136,6 +136,7 @@ at the Actions tab; `/scratch/work` does **not** survive between sessions, `/scr
 | **Verify the premise before building.** 7 of 28 stated limitations were stale; 6 of the first 9 P1 items were already implemented | P1-35 |
 | **Never infer a repo's purpose from its name.** `base-bench` is a base converter, `kitbox` is a tool index, `feather` is a viewer | P1-24 |
 | **A gate must be proven to bite** (mutation test, self-test, or a deleted fixture) before it counts | P0-02, P0-10, P1-18, P1-23 |
+| **A fleet count must see private repositories.** `users/drsamonline/repos` returns public only — 220 of 233 — and every count in this plan was taken from it until 2026-12-19. Use `gh repo list` (authenticated) or `affiliations=owner`, and re-derive any percentage | 2026-12-19 |
 | **A count in prose is a claim; recount the boxes.** Part 4's checkboxes are the only place a task's state lives. `python3 tools/check-progress.py` derives every other number from them and fails on a disagreement — the documents claimed 45 closed while 43 were ticked, for three days, in six places | 2026-12-16 |
 | **A ratchet, not a clean slate.** Baselines committed; never raised to get green | P0-02, P1-14 |
 | **Findings go back into the repo that made the claim**, with the evidence in the diff | 7 repos |

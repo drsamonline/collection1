@@ -2,7 +2,7 @@
 
 **Created:** 2026-12-11 · **Status:** planning complete, execution not started
 **Sources:** the 56 cleaned trees in this repository (see [Part 6](#part-6--source-index-with-links))
-**Targets:** 213 repositories at [github.com/drsamonline](https://github.com/drsamonline), including 32 kits
+**Targets:** **233 repositories** at [github.com/drsamonline](https://github.com/drsamonline) — 220 public and 13 private — including 32 kits
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
@@ -18,7 +18,7 @@
 | **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
 | **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
 | **The finding that reshaped the plan** | **14 of the 47 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done), P1-16 (a2z is not a browser). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
-| **The fleet** | 217 repositories — four are newer than the 213-repo sweep (P2-14/15/16 and Print-kit) |
+| **The fleet** | **233 repositories — 220 public and 13 private.** The 213-repo sweep and this plan counted 217, which was the *public* count: the sweep read `users/drsamonline/repos`, and that endpoint returns public repositories only. Corrected 2026-12-19 with `gh repo list` (authenticated), which returns 233 |
 
 Consistency is machine-checked by [`tools/check-progress.py`](tools/check-progress.py): the phase
 sections must sum to Part 4, every stated total must equal the ticked boxes, the phase table must
@@ -657,3 +657,31 @@ own: **does this close an open task, change a decision already made, or belong i
 3. **Five repositories are recorded as having no task** (DriveVault, WinGetPro, WinPERust, OMI,
    and — until P2-20 — the two clinic/homeopathy apps), so the next sweep does not rediscover them
    as news.
+
+### Private repositories — the thirteen the first pass never saw
+
+The fleet count above was wrong for a specific, fixable reason: **the sweep read
+`users/drsamonline/repos`, and that endpoint returns public repositories only.** With the
+authenticated endpoint the fleet is **233**, not 220, and thirteen repositories were invisible to
+every count in this plan until 2026-12-19.
+
+| Repository | What it is | In the plan before today? |
+|---|---|---|
+| **drsohil-site** | Source for the personal site, plus `scripts/check-figures.mjs` and `check-live.mjs` — a **weekly check of the dated figures** and a live-page check | **No — never named anywhere.** The one genuinely unassessed repository in the fleet |
+| **forge** | The control plane: templates, prompts, workflows, `tools/` | Yes — P1-09, P3-02, and the cycle log |
+| **knowledge** | Run logs, resolved issues, system documents | Yes — P0-05, P1-13, P2-16 |
+| **keygen** | Every product's signing key, by design | Yes — P2-16 |
+| **registry** | Repo list, kit dependency graph, build status | Yes — P1-14's ruff ratchet |
+| **dumps**, **dumps-2** … **dumps-6** | Six pre-merge backup repositories written by `backup` | Yes — named as the backup target set |
+| **ntet-course-source** | The NTET Homoeopathy console, with the **recorded keygen exception** | Yes — keygen's README and `docs/KEYGEN.md` |
+| **ntet-homoeopathy-cbt** | Offline NTET preparation console, 8-unit blueprint | Yes — the same exception record |
+
+**What this changes.** `drsohil-site` is the only repository in the fleet that no document in this
+plan had ever named, and it is not idle: it already runs two checks that `gate-kit` (P2-17) is
+being adopted to provide — a figures check and a live-page check. So it is both an
+**unassessed repository** and a **possible source for P2-17** rather than only a consumer of it.
+Recorded here so the next sweep does not find it again.
+
+**The rule this pass adds:** a fleet count must be taken with an endpoint that can see private
+repositories, or thirteen of them disappear and every percentage in the plan is quietly computed
+against the wrong denominator.

@@ -66,6 +66,40 @@ file is the history behind it.
 | P3-03 lini, the hook and the measurement it needs | 3 | partly | markdown-kit `3cdee10` |
 | P2-07 Windows engine chosen | 2 | done | trestle `d45b5cc`, UWO `e556d34`, GENTOOL `483fdb6` |
 
+## 2026-12-19 — the count was 233, not 220: thirteen private repositories the plan never saw
+
+A correction to the pass made an hour earlier. That pass listed the fleet with
+`users/drsamonline/repos` and found 220 repositories, of which twelve were new. **That endpoint
+returns public repositories only.** With the authenticated endpoint the fleet is **233 — 220
+public and 13 private** — so thirteen repositories were invisible to every count in this plan,
+including the 213-repo sweep it was built on.
+
+| Repository | In the plan before this pass? |
+|---|---|
+| **drsohil-site** | **No. Never named anywhere — the one genuinely unassessed repository in the fleet** |
+| forge, knowledge, keygen, registry | yes (P1-09, P0-05, P2-16, P1-14) |
+| dumps, dumps-2 … dumps-6 | yes, as the backup target set |
+| ntet-course-source, ntet-homoeopathy-cbt | yes, in the recorded keygen exception |
+
+**`drsohil-site` is not idle, which is why the miss matters.** It carries
+`scripts/check-figures.mjs` and `scripts/check-live.mjs` — a weekly check that its dated figures
+are still true, and a live-page check. That is the same job `gate-kit` is being adopted for in
+P2-17, so the repository is a **possible source** for that task, not only a consumer of it. It
+also declares itself a no-Pages repository through `PAGES.json`, read by forge's
+`tools/page-guard.py` — a convention this plan never mentions.
+
+**What changed in the documents.** The fleet count is 233 in both places it is stated; Part 9
+gained the private half with all thirteen named and their plan status; and SESSION-STATE gained
+the rule that produced the error: **a fleet count must be taken with an endpoint that can see
+private repositories, or thirteen of them disappear and every percentage in the plan is computed
+against the wrong denominator.**
+
+**The lesson is the plan's own, one level up.** This plan has spent three weeks catching documents
+that disagree with code. This was a count that disagreed with the fleet — and it survived because
+nobody had asked the endpoint whether it was showing everything.
+
+---
+
 ## 2026-12-19 — twelve new repositories, read against the open list
 
 Twelve repositories appeared after the 213-repo sweep: eight on 2026-12-18 (HybridKit, OMI,
