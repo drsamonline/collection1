@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**52 of 72 complete.** Last updated 2026-12-19.
+**53 of 72 complete.** Last updated 2026-12-19.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -65,6 +65,38 @@ file is the history behind it.
 | P3-02 orchestration + approval gates | 3 | done | forge `003e72a`, Samhati `0a6c5aa` |
 | P3-03 lini, the hook and the measurement it needs | 3 | partly | markdown-kit `3cdee10` |
 | P2-07 Windows engine chosen | 2 | done | trestle `d45b5cc`, UWO `e556d34`, GENTOOL `483fdb6` |
+| P2-20 ClinicDesk and Homeopathy siblings | 2 | done | ClinicDesk `ef2376c`, Homeopathy `f97cdbc` |
+
+## 2026-12-19 — P2-20 · two of the new repositories, and the one rule that keeps them honest
+
+Two repositories created on 2026-12-18 raised the clinic question again, and one raised a
+question this plan had not had to ask before.
+
+**`ClinicDesk` (`ef2376c`) is not a third records system.** Its four capabilities are a preflight
+probe of Windows services, a FIPS SHA-256 delta backup vault, an SQLite register of appointments
+per centre, and focus sessions that drive WinForge. **No patient record, no prescription, no
+billing, no clinical note.** So it is the software that makes a *desk* work, not the software that
+holds a *case*, and the intersection with HMS and HHMSPHARMA is empty by design. Two things were
+worth writing down: the `winforge focus` call is a **cross-repository dependency** and must degrade
+to a sentence when WinForge is absent; and the backup vault is the shape the fleet should reuse
+rather than write a third time.
+
+**`Homeopathy` (`f97cdbc`) is the bedside product over content two repositories already own.** Three
+surfaces, three questions: build and extend (MATERIA-MEDICA-BUILDER), read on a phone
+(open-materia-medica), repertorise at the bedside with a case journal (this one). It is the only one
+with the last two in the same place, which is why it is not merged — absorbing it would force a
+patient record into a phone reader.
+
+**The rule that matters is the content rule, and it is not a nicety.** Two repositories holding the
+same 104 remedies *will* drift, and the drift will be invisible: a corrected potency here, a
+reworded modality there, and two products quietly disagreeing about the medicine. That is the same
+defect class this plan has spent three weeks finding in documents — a claim in one place that
+nothing checks against the other. So the sibling relationship is conditional on: one canonical
+source (MATERIA-MEDICA-BUILDER's export), this repository's copy generated from it or checked
+against it, and **a test that compares the remedy count and a sample of text** and fails on a
+mismatch. The case journal stays here, and patient data never enters the shared content.
+
+---
 
 ## 2026-12-19 — P2-17, first increment · the check that came from the repository nobody had seen
 
