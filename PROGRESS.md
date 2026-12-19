@@ -66,6 +66,32 @@ file is the history behind it.
 | P3-03 lini, the hook and the measurement it needs | 3 | partly | markdown-kit `3cdee10` |
 | P2-07 Windows engine chosen | 2 | done | trestle `d45b5cc`, UWO `e556d34`, GENTOOL `483fdb6` |
 
+## 2026-12-19 — P2-17, first increment · the check that came from the repository nobody had seen
+
+P2-17 adopts `gate-kit`'s self-checks fleet-wide. The first one is not one of the five it shipped
+with — it is the **sixth**, and it came from `drsohil-site`, the single repository in the fleet that
+no document in this plan had ever named.
+
+| | |
+|---|---|
+| Ported | `drsohil-site/scripts/check-live.mjs` → `gate-kit` `1069476`, v1.1.0 |
+| Check | `G.live({ url, expect, fetch })` — a published page must still show every figure the repository declares |
+| Why it exists | a failed deploy leaves an old bundle online, so the live page can show an old number while the source is correct |
+| Rule 1 | a figure that cannot be read is a **failure, never a match** — silence would hide a broken page |
+| Rule 2 | the **fetcher is injected**, so 18 assertions run with no network at all |
+| Not ported | `check-figures.mjs` — it parses five named sources (Facebook, Goodreads, two Blogspot archives, the years claim); generalising it needs a declaration format gate-kit does not have, and inventing one to tick a box is how a check becomes decoration |
+
+**The shape of the result is the point.** The plan set out to adopt five checks into a fleet; the
+first thing it actually produced was a sixth, from a repository the count had missed because the
+endpoint it was counted with hides private repositories. A fleet count that cannot see thirteen
+repositories is not a smaller fleet — it is a fleet whose gaps are invisible.
+
+**Kept synchronous on purpose.** `live` is async, so it is not in `GATES`: `run()` stays
+synchronous and `live` is exported on its own. Making every caller async to fit one check would be
+a worse trade than a second entry point.
+
+---
+
 ## 2026-12-19 — the count was 233, not 220: thirteen private repositories the plan never saw
 
 A correction to the pass made an hour earlier. That pass listed the fleet with
