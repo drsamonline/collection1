@@ -67,6 +67,31 @@ file is the history behind it.
 | P2-07 Windows engine chosen | 2 | done | trestle `d45b5cc`, UWO `e556d34`, GENTOOL `483fdb6` |
 | P2-20 ClinicDesk and Homeopathy siblings | 2 | done | ClinicDesk `ef2376c`, Homeopathy `f97cdbc` |
 
+## 2026-12-19 — P2-17, second increment · the checks run across six repositories, and a defect in the check
+
+The point of adopting `gate-kit` was to find documents that disagree with code. The first run
+across six repositories found nine, and one of them was **in gate-kit itself**.
+
+| Found | Where | Fixed |
+|---|---|---|
+| `assets`: a shipped asset with no manifest — every kit's `assets/readme/card.svg` | i18n-kit, diagram-kit, sandbox-kit, book-kit, Print-kit | manifests written (`69bba31`, `dce838f`, `ac44e9a`, `2754a40`, `1b9e737`) |
+| `claims`: README states 32, suite prints 28 | book-kit | README now states both, and why they differ |
+| `claims`: README states 32, suite prints 24 | Print-kit | same |
+| **`claims` was wrong itself**: it read only the *first* "N passed", so a README stating "28 without typst, 32 with" failed in the environment that had the tool | gate-kit | `c603b39` — reads every stated count and passes when the suite prints any of them; a README stating 99 still fails |
+
+**Three assets are left red on purpose.** `book-kit/docs/assets/` holds `concept.svg`,
+`support-portrait.jpg` and `upi-qr.svg` whose provenance is not recorded anywhere. They are
+declared `"licence": "unverified"`, which the gate refuses. **A green tick on a guess is worse than
+a red one**, and this is the one class of finding an agent should not resolve on the owner's
+behalf: the answer is "where did this image come from", and only he knows.
+
+**The lesson, again, one level up.** The plan has spent three weeks catching documents that
+disagree with code. This pass caught a *check* that disagreed with the environment it ran in — a
+check that would have passed on a machine with typst and failed on one without, reporting the
+machine rather than the claim.
+
+---
+
 ## 2026-12-19 — P2-20 · two of the new repositories, and the one rule that keeps them honest
 
 Two repositories created on 2026-12-18 raised the clinic question again, and one raised a
