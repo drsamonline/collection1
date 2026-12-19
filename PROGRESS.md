@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**51 of 68 complete.** Last updated 2026-12-17.
+**52 of 68 complete.** Last updated 2026-12-19.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -64,6 +64,38 @@ file is the history behind it.
 | P3-01 capability-gated runtime | 3 | done | KILN `75e2837` |
 | P3-02 orchestration + approval gates | 3 | done | forge `003e72a`, Samhati `0a6c5aa` |
 | P3-03 lini, the hook and the measurement it needs | 3 | partly | markdown-kit `3cdee10` |
+| P2-07 Windows engine chosen | 2 | done | trestle `d45b5cc`, UWO `e556d34`, GENTOOL `483fdb6` |
+
+## 2026-12-19 — P2-07 · two of the three overlap, and the engine is the one with the missing half
+
+The plan said "one engine behind `trestle`, ULTIMATE-WINDOWS-OPTIMIZER and GENTOOL instead of
+three overlapping tool sets". Reading the three repositories first changes the shape of the task:
+**GENTOOL does not overlap on anything.** It applies profiles and recipes to an application
+directory and patches binaries; that is not Windows care, and folding it in would put an installer
+patcher inside a system tweaker. The plan's "three" was two.
+
+| | trestle | UWO | GENTOOL |
+|---|---|---|---|
+| Shape | Rust, 12 tools / **49 commands**, one grammar, capability matrix checked by `scripts/audit_claims.py` | **25 PowerShell scripts**, each its own entry point | profiles, recipes, binary patching |
+| Overlap | nine capabilities duplicated by UWO | nine duplicated from trestle | **none** |
+
+**Decided: `trestle`.** One binary with one grammar, the duplicated capabilities already on its
+side, and a capability table that fails when it and the code disagree — an engine whose claims are
+checked is the one to extend.
+
+**The interesting result is what UWO is worth.** Its rollback is *built*
+(`System-Rollback.ps1`, `Undo-All-Changes.ps1`), and trestle's undo journal is only *planned*
+(`docs/PLAN.md` E2). So the port runs **UWO → E2**, and E2 is promoted from a nice-to-have to the
+first thing to build: a Windows tweaker with no undo is exactly the tool this consolidation exists
+to avoid shipping twice. UWO is therefore **not deprecated** — it is the working implementation of
+the one behaviour the chosen engine lacks, and its README now says so.
+
+Nothing was ported. Every step in the order is Rust in `src/`, and this sandbox has no Rust
+toolchain — a port that cannot be compiled is not a port, which this plan has now recorded four
+times. What the pass did is the part that needed reading: the map, the decision, the order, and the
+correction to the premise.
+
+---
 
 ## 2026-12-17 — P3-02 · both halves built, and three defects the tests found
 

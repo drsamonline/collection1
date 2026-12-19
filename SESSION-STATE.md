@@ -12,14 +12,14 @@ cannot do.
 
 | | |
 |---|---|
-| Tasks closed | **51 of 68** (50 shipped + 1 cancelled) |
-| Open | 17 — of which **P2-16 is four-fifths**, **P1-16, P2-08, P2-11 are half done**, and P3-03 waits on a measurement; all five stay open on purpose |
+| Tasks closed | **52 of 68** (51 shipped + 1 cancelled) |
+| Open | 16 — of which **P2-16 is four-fifths**, **P1-16, P2-08, P2-11 are half done**, and P3-03 waits on a measurement; all five stay open on purpose |
 | Repos with shipped work | 41 (of **217** in the fleet — four are newer than the sweep; +3 on 2026-12-14: MATERIA-MEDICA-BUILDER, app-endpoints, sui; +3 on 2026-12-16: i18n-kit, diagram-kit, sandbox-kit) |
 | Documents corrected in place | 8 repos |
 | Longest open thread | P1-19 ziptastic codec evaluation (needs Rust) |
 | Blocked on the environment | **nothing now.** P1-07, P1-12's HMS half, P1-29 and P1-32 were closed on 2026-12-13/14 once the pod could fork again. What remains blocked is Rust (P1-19 and the trestle items) and a C compiler (P1-15, P1-16) |
 
-Phase split: **P0 13/13 · P1 26/35 · P2 9/16 · P3 3/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
+Phase split: **P0 13/13 · P1 26/35 · P2 10/16 · P3 3/4** — Phase 0 is closed. P2 grew by three: P2-14 HHMSPHARMA, P2-15 dailyforge, P2-16 keygen, all created after the sweep.
 
 ---
 

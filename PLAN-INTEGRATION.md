@@ -6,7 +6,7 @@
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
-**Progress: 51 of 68 tasks closed · 1 in progress · 17 open** (50 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
+**Progress: 52 of 68 tasks closed · 1 in progress · 16 open** (51 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| **Tasks** | **51 done · 1 in progress · 17 open · 68 total** |
+| **Tasks** | **52 done · 1 in progress · 16 open · 68 total** |
 | **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
 | **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
 | **The finding that reshaped the plan** | **14 of the 47 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done), P1-16 (a2z is not a browser). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
@@ -347,15 +347,15 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 51 of 68 closed · 1 in progress (P2-16, four-fifths) · 17 open**
+**Progress: 52 of 68 closed · 1 in progress (P2-16, four-fifths) · 16 open**
 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
 | P1 — fill gaps | 26 | 9 | 35 |
-| P2 — kits & suites | 9 | 7 | 16 |
+| P2 — kits & suites | 10 | 6 | 16 |
 | P3 — big bets | 3 | 1 | 4 |
-| **all** | **51** | **17** | **68** |
+| **all** | **52** | **16** | **68** |
 
 ### Phase 0 — easy wins
 
@@ -419,7 +419,7 @@ state; this table is the record of where each came from.
 - [x] **P2-04** sandbox-kit built — done 2026-12-16, `drsamonline/sandbox-kit` `f5de0ce` (repo created by the owner): the JavaScript implementation of the seven guarantees in Samhati's `EXEC-TIER.md`, and of its one rule — **a backend that cannot provide a guarantee says so, and the run is refused rather than quietly degraded.** `policy()` refuses the incoherent (relative cwd, `cwd: "/"`, a write path of `/`, a zero or hour-long timeout, a memory cap under 32 MB, a host allowlist no backend can honour); `plan()` builds the exact argv and names what is missing; `run()` returns `refused` and `exitCode !== 0` as different facts, with `result.sandbox` naming the backend; `probes()` is P1–P9 with a sentence each; the CLI exits 0/1/2/**3**, where 3 is "refused". **93 assertions** (71 library, 22 CLI). Four defects found by asserting the argv rather than that a chain existed: the wrapper chain was built outermost-first, so `bwrap` wrapped the scope instead of the scope containing the sandbox; `--tmpfs /tmp` was mounted **after** `--bind /tmp /tmp`, wiping the working directory the policy had just granted; `detect()` rows were used as descriptors; and a missing cwd surfaced as `ENOENT` on the command, which reads as a missing binary. **Probe baseline here: 3 pass · 3 fail · 2 inconclusive · 1 skipped** — and it differs from Samhati's recorded 4 pass on P8 only, deliberately, because "same as P1" read as "the same test" means both fail on `none`
 - [ ] **P2-05** app-terminal: decision recorded, work started if greenlit
 - [ ] **P2-06** app-data-workbench: decision recorded, work started if greenlit
-- [ ] **P2-07** Windows-care overlap mapped; one engine chosen
+- [x] **P2-07** Windows-care overlap mapped; one engine chosen — done 2026-12-19, trestle `d45b5cc`, UWO `e556d34`, GENTOOL `483fdb6`: **the premise was half right — two of the three overlap, and GENTOOL does not.** Read first: `trestle` is Rust with **12 tools / 49 commands** behind one grammar, machine-checked by `scripts/audit_claims.py` against `docs/CAPABILITY-MATRIX.md`; `ULTIMATE-WINDOWS-OPTIMIZER` is **25 PowerShell scripts**; `GENTOOL` applies profiles and recipes to an **application directory** and patches binaries — a different job that overlaps on nothing but the word "Windows". **Decided: `trestle` is the engine** — one binary with one grammar, the nine duplicated capabilities already sitting on its side, and a capability table that fails when it and the code disagree. **What UWO contributes is the one thing trestle lacks**: its rollback is *built* (`System-Rollback.ps1`, `Undo-All-Changes.ps1`) while trestle's undo journal is only *planned* (`docs/PLAN.md` E2), so the port runs UWO → E2 and **E2 is promoted to the first thing to build** — a Windows tweaker with no undo is the tool this consolidation exists to avoid shipping twice. Porting order recorded (undo → UWO rollback → `titan` absorbs the three optimise profiles → `vanish` takes the backup target list → UWO archived with a pointer). **Nothing was ported: every step is Rust and this sandbox has none** — a port that cannot be compiled is not a port
 - [ ] **P2-08** `weft8-hardware` USB bridging — **partly done 2026-12-17, weft8-hardware `b5e62c7`: the browser half is built and tested, the board half is specified.** Read first: the repo had no browser-to-USB path at all. `docs/play/link.js` is a WebUSB and a WebSerial transport with a length-prefixed **CRC-16/CCITT-FALSE** frame (so a half-read program is never executed), a timeout that actually fires, resynchronisation after a garbled frame, and a **fake device that runs the real VM** — so `test-link.js` (25 assertions) sends every corpus program over a simulated wire and compares registers, flags and output with the same program run in the page: **zero mismatches**. `docs/WIRE.md` specifies the board side (frame format, the CRC check vector, opcodes, the RESULT layout, a 1 s reply budget). **Not closed**: the sketch needs the Arduino toolchain and a board, neither of which exists here
 - [x] **P2-09** app-data-workbench design absorbs the round-2 data sources — done 2026-12-17 — no repo changed, the design is a document in this repository: `docs/DESIGN-app-data-workbench.md`. Each round-2 source is **absorbed as a shape or refused by name** — polars for its *semantics* (lazy plan, typed columns) and not its library (Python + Rust, and this app is a browser page); DuckLocal for the *shape* (file → table → query → grid); nushell for the *result model* (everything returns a table) and not its language, on the same reasoning pico recorded in `DECISION-STRUCTURED-DATA.md`; dbx for the connection list and not server connections. **The engine decision is left as a measurement, not an invention**: sql.js (SQL, one dialect the fleet already speaks) versus DuckDB-WASM (SQL *and* Parquet) — the rule is written down (compressed size and time-to-first-query on 50 MB CSV and Parquet, published) and **neither number is invented here**
 - [ ] **P2-10** microsoft/mxc evaluated for Samhati's Windows `exec` sandbox
