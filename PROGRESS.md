@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**52 of 68 complete.** Last updated 2026-12-19.
+**52 of 72 complete.** Last updated 2026-12-19.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -65,6 +65,42 @@ file is the history behind it.
 | P3-02 orchestration + approval gates | 3 | done | forge `003e72a`, Samhati `0a6c5aa` |
 | P3-03 lini, the hook and the measurement it needs | 3 | partly | markdown-kit `3cdee10` |
 | P2-07 Windows engine chosen | 2 | done | trestle `d45b5cc`, UWO `e556d34`, GENTOOL `483fdb6` |
+
+## 2026-12-19 — twelve new repositories, read against the open list
+
+Twelve repositories appeared after the 213-repo sweep: eight on 2026-12-18 (HybridKit, OMI,
+WinPERust, WinGetPro, WinForge, Homeopathy, DriveVault, ClinicDesk) and four kits on 2026-12-16
+(sw-kit, badge-kit, gate-kit, test-kit). Each was read for what it is, and asked the plan's own
+question: does this close an open task, change a decision already made, or belong here at all?
+
+**Two change a decision that was made yesterday.**
+
+| Repository | What it changes |
+|---|---|
+| **WinForge** | P2-07 concluded that trestle's missing half is an undo journal, and made building it the first thing to do. `winforge rollback --snapshot rollback_manifest.json` **restores exact pre-change registry values** — the capability, already built, in Rust. So trestle's E2 ports from WinForge as well as from UWO, and WinForge is the better source because it is the same language |
+| **HybridKit** | A **fourth** Windows-care implementation (debloat, registry optimisation, firstboot staging). `docs/WINDOWS-ENGINE.md` maps three; the engine choice stands but the table is incomplete until it has a fourth column |
+
+**Four become tasks.** `gate-kit` runs five self-checks a repository can run on itself, and its
+`claims` check — "the N passed a README states is the number the suite printed" — is the exact
+defect class this plan keeps finding: fourteen closed tasks were a document disagreeing with the
+code, and this session alone found a docstring citing a test file that does not exist, a README
+with an outgrown test count, and two progress lines claiming 45 closed when 43 were ticked. So
+P2-17 adopts it fleet-wide. P2-18 takes `sw-kit` and `test-kit` into the single-file apps, which
+each hand-roll a service worker and four tests. P2-19 replaces the READMEs' shields.io images with
+`badge-kit`'s local SVGs — an off-origin request in a fleet whose promise is that nothing phones
+home. P2-20 records `ClinicDesk` as a **third** clinic system (after HMS and HHMSPHARMA) and
+`Homeopathy` against the materia-medica family, each needing the sibling note P2-14 got.
+
+**Five are recorded with no task** — DriveVault, WinGetPro, WinPERust, OMI — so the next sweep
+does not rediscover them as news.
+
+**The denominator moved, and the checker had to learn that.** Four new tasks make the plan 72,
+not 68; `tools/check-progress.py` had `68` hard-coded in its regex. It now reads the total from
+the document and compares both numbers, and it needed a second fix the same hour: a scan of every
+"N of M" in the file read P1-32's "69 of 158" (webclaw entries) as a progress claim. Progress
+figures are now taken only from lines that say "closed" or "complete".
+
+---
 
 ## 2026-12-19 — P2-07 · two of the three overlap, and the engine is the one with the missing half
 

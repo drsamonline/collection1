@@ -44,7 +44,19 @@ NO_REPO = re.compile(r"no repo changed|see PROGRESS\.md|evidence below|evidence 
 #: P2-16 is deliberately four-fifths done and its row stays open. "partly done" is
 #: the phrase that keeps it honest, so it must not read as a completed task.
 PARTLY = re.compile(r"partly|partial|four-fifths|three-quarters", re.I)
-STATES = re.compile(r"(\d+) of 68")
+STATES = re.compile(r"(\d+) of (\d+)")
+#: A progress figure sits on a line that says "closed" or "complete". P1-32's row contains
+#: "69 of 158" about webclaw entries, and a scan that takes every "N of M" in the file reads
+#: that as a progress claim — which it is not.
+PROGRESS_WORDS = re.compile(r"\b(closed|complete)\b", re.I)
+
+
+def progress_figures(text: str) -> list[tuple[str, str]]:
+    out = []
+    for line in text.splitlines():
+        if PROGRESS_WORDS.search(line):
+            out.extend(STATES.findall(line))
+    return out
 
 
 def part4(text: str) -> str:
@@ -91,12 +103,14 @@ def check(plan: str, state: str, log: str) -> list[str]:
         bad.append(f"the phase sections hold {sum(d + o for d, o in counts.values())} rows but Part 4 holds {total}")
 
     # 2. every stated total must be the counted one
-    stated = [int(m) for m in STATES.findall(plan)]
+    stated = progress_figures(plan)
     if not stated:
-        bad.append("PLAN-INTEGRATION.md states no 'N of 68' progress line")
-    for value in stated:
-        if value != done:
+        bad.append("PLAN-INTEGRATION.md states no 'N of M' progress line")
+    for value, total_stated in stated:
+        if int(value) != done:
             bad.append(f"PLAN-INTEGRATION.md says {value} closed; the checkboxes say {done}")
+        if int(total_stated) != total:
+            bad.append(f"PLAN-INTEGRATION.md says {total_stated} tasks in total; Part 4 holds {total}")
 
     # 3. the phase table must match the sections
     table = re.search(r"\| P0 — easy wins \| (\d+) \| (\d+) \|", plan)
@@ -121,12 +135,14 @@ def check(plan: str, state: str, log: str) -> list[str]:
     #    Only the header block: the body of PROGRESS.md is history, and history is
     #    allowed to quote a number that was wrong when it records that it was.
     for name, text in (("SESSION-STATE.md", state), ("PROGRESS.md", log)):
-        found = [int(m) for m in STATES.findall("\n".join(text.splitlines()[:20]))]
+        found = progress_figures("\n".join(text.splitlines()[:20]))
         if not found:
-            bad.append(f"{name} states no 'N of 68' figure")
-        for value in found:
-            if value != done:
+            bad.append(f"{name} states no 'N of M' figure")
+        for value, total_stated in found:
+            if int(value) != done:
                 bad.append(f"{name} says {value} closed; the checkboxes say {done}")
+            if int(total_stated) != total:
+                bad.append(f"{name} says {total_stated} tasks in total; Part 4 holds {total}")
 
     # 6. a phase split in SESSION-STATE, when present, must match
     split = re.search(r"Phase split: \*\*(.+?)\*\*", state)
@@ -150,12 +166,12 @@ def self_test() -> int:
     cases = [
         # Derived from the real figure, so the case does not rot when the plan advances.
         ("a stated total that is two too high", "plan",
-         lambda t: re.sub(r"\*\*Progress: (\d+) of 68", lambda m: "**Progress: %d of 68" % (int(m.group(1)) + 2), t, count=1)),
+         lambda t: re.sub(r"\*\*Progress: (\d+) of (\d+)", lambda m: "**Progress: %d of %s" % (int(m.group(1)) + 2, m.group(2)), t, count=1)),
         ("an unticked row that says done", "plan", lambda t: t.replace("- [ ] **P1-03**", "- [ ] **P1-03** done 2026-01-01, x `abc1234`", 1)),
         ("a ticked row with no commit", "plan", lambda t: t.replace("- [x] **P1-05**", "- [x] **P1-05** finished, honest", 1).replace("- [ ] **P1-05**", "- [x] **P1-05** finished, honest", 1)),
         ("a phase table that disagrees", "plan", lambda t: re.sub(r"\| P1 — fill gaps \| \d+ \| \d+ \|", "| P1 — fill gaps | 28 | 7 |", t, count=1)),
         ("SESSION-STATE claiming another total", "state",
-         lambda t: re.sub(r"\| Tasks closed \| \*\*(\d+) of 68\*\*", lambda m: "| Tasks closed | **%d of 68**" % (int(m.group(1)) - 1), t, count=1)),
+         lambda t: re.sub(r"\| Tasks closed \| \*\*(\d+) of (\d+)\*\*", lambda m: "| Tasks closed | **%d of %s**" % (int(m.group(1)) - 1, m.group(2)), t, count=1)),
     ]
     failures = 0
     for name, which, mutate in cases:
