@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**53 of 72 complete.** Last updated 2026-12-19.
+**55 of 72 complete.** Last updated 2026-12-19.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -66,6 +66,8 @@ file is the history behind it.
 | P3-03 lini, the hook and the measurement it needs | 3 | partly | markdown-kit `3cdee10` |
 | P2-07 Windows engine chosen | 2 | done | trestle `d45b5cc`, UWO `e556d34`, GENTOOL `483fdb6` |
 | P2-20 ClinicDesk and Homeopathy siblings | 2 | done | ClinicDesk `ef2376c`, Homeopathy `f97cdbc` |
+| P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
+| P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
 ## 2026-12-19 — P2-17, second increment · the checks run across six repositories, and a defect in the check
 
