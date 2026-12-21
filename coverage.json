@@ -1,18 +1,25 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
- "checked": 85,
- "checked_all_green": 64,
+ "checked": 91,
+ "checked_all_green": 68,
  "exempt": 111,
- "pending": 39,
+ "pending": 33,
  "pending_blocked": 12,
- "pending_runnable": 27,
+ "pending_runnable": 21,
  "repos": [
   {
    "name": "APEX",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "15fc791",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "All4ONE",
@@ -52,9 +59,16 @@
   },
   {
    "name": "Cobble",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "a75113c",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "DayDoc",
@@ -954,9 +968,16 @@
   },
   {
    "name": "app-voice",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "59783fa",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "app-weft-puzzles",
@@ -1341,9 +1362,16 @@
   },
   {
    "name": "kinemorph",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "d56250f",
+   "why": "links: 14 references across 5 pages: the docs/play copy's relative links point at the repository root; recorded in docs/STALE-COPY-links.md; claims: the page the suite drives is one of those copies"
   },
   {
    "name": "kinemotif",
@@ -1411,9 +1439,16 @@
   },
   {
    "name": "lofi-studio-pro",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "d60b3de",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "lumen",
@@ -1674,9 +1709,16 @@
   },
   {
    "name": "smartnote-scheduler",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: the dependency tree cannot be installed from a clean checkout: `npm install` fails ERESOLVE, vite ^7.1.7 against @builder.io/vite-plugin-jsx-loc requiring vite ^4 or ^5, and there is no lockfile; the suite needs vitest"
   },
   {
    "name": "smlz",

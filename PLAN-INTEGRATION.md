@@ -349,7 +349,7 @@ state; this table is the record of where each came from.
 
 **Progress: 56 of 72 closed · 1 in progress (P2-16, four-fifths) · 16 open**
 
-**Coverage: 85 of 235 repositories checked · 111 exempt · 39 pending** — of the 39, **27 are
+**Coverage: 91 of 235 repositories checked · 111 exempt · 33 pending** — of the 33, **21 are
 runnable here and 12 wait for a toolchain this machine does not have**. Derived from
 [`coverage.json`](coverage.json) by `python3 tools/check-progress.py --coverage`, and the plain run
 fails when this line and the file disagree. Part 10.3 defines what finishing R1 means.
@@ -693,7 +693,7 @@ against the wrong denominator.
 
 ### The repositories not run, and why (generated from `coverage.json`)
 
-Part 10.3 asks for a line per repository saying why it was not run. There are 150 of them, so the
+Part 10.3 asks for a line per repository saying why it was not run. There are 144 of them, so the
 lines are generated from [`coverage.json`](coverage.json) rather than typed here, and
 `tools/check-progress.py` fails when this table and that file disagree. **Do not edit this table by
 hand** — change the repository's entry in the file and regenerate.
@@ -812,11 +812,8 @@ hand** — change the repository's entry in the file and regenerate.
 | **widgets-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **WinPERust** | exempt | no `.html` in the tree, so `links` has nothing to check |
 | **All4ONE** | pending | runnable here: a pytest suite; not yet reached |
-| **APEX** | pending | runnable here: a node suite; not yet reached |
 | **app-builder** | pending | runnable here: a pytest suite; not yet reached |
-| **app-voice** | pending | runnable here: a node suite; not yet reached |
 | **backup** | pending | the gate did not finish inside the sandbox's 200s limit; the run is recorded, not the result |
-| **Cobble** | pending | runnable here: a node suite; not yet reached |
 | **dailyforge** | pending | runnable here: a node suite; not yet reached |
 | **dashboard** | pending | runnable here: a node suite; not yet reached |
 | **forge** | pending | runnable here: a pytest suite; not yet reached |
@@ -825,12 +822,10 @@ hand** — change the repository's entry in the file and regenerate.
 | **HMS** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
 | **idle-city-ages-of-growth** | pending | runnable here: a node suite; not yet reached |
 | **KILN** | pending | runnable here: a pytest suite; not yet reached |
-| **kinemorph** | pending | runnable here: a node suite; not yet reached |
 | **knowledge** | pending | runnable here: a pytest suite; not yet reached |
 | **lexora** | pending | runnable here: a pytest suite; not yet reached |
 | **lm-kit** | pending | runnable here: a pytest suite; not yet reached |
 | **lockhtml** | pending | runnable here: a pytest suite; not yet reached |
-| **lofi-studio-pro** | pending | runnable here: a node suite; not yet reached |
 | **mnemosyne-companion** | pending | runnable here: a node suite; not yet reached |
 | **musicgen** | pending | runnable here: a node suite; not yet reached |
 | **NEO** | pending | blocked: a Rust suite, and this machine has no `cargo` |
@@ -844,7 +839,6 @@ hand** — change the repository's entry in the file and regenerate.
 | **read-live-transform-app** | pending | runnable here: a node suite; not yet reached |
 | **remedy-relationship-explorer** | pending | runnable here: a node suite; not yet reached |
 | **skills** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
-| **smartnote-scheduler** | pending | runnable here: a node suite; not yet reached |
 | **SmartNotes** | pending | runnable here: a node suite; not yet reached |
 | **The_Browser** | pending | blocked: a Rust suite, and this machine has no `cargo` |
 | **ULTIMATE-WINDOWS-OPTIMIZER** | pending | blocked: a Pester suite, and this machine has no `pwsh` |
@@ -961,8 +955,8 @@ repository, recorded as `blocker` in [`coverage.json`](coverage.json) and requir
    running more batches. They stay pending **with the blocker named**, so nobody re-runs them by mistake.
 3. **Thirty-three were genuinely runnable here** — twenty-five node, eight pytest — and that is the real
    remaining work of R1. At the yield of the last batches (roughly four fixes and two recorded reds per
-   six), that is **six or seven more batches**, not sixty-one. **Six of them were run the same day (batch fourteen): four
-fixed, two already green**, which leaves 27 runnable.
+   six), that is **six or seven more batches**, not sixty-one. **Twelve of them were run the same day (batches fourteen and
+fifteen): eight fixed, two already green, two red for reasons recorded**, which leaves 21 runnable.
 
 **What changed in the tooling, so this cannot drift again.** The first version of `coverage.json` was
 generated from a hand-written map of repository → commit. Inside two hours it was wrong: **five

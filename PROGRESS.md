@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 85 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 91 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **111** — no page, no README, or no suite of its own; the reason is recorded per repository |
-| Run this session | **85** — fourteen batches |
-| Green on all five gates | **64** |
+| Run this session | **91** — fifteen batches |
+| Green on all five gates | **68** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **39** — 27 runnable, 12 blocked on a toolchain |
+| Pending | **33** — 21 runnable, 12 blocked on a toolchain |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -332,6 +332,27 @@ unexamined while the plan reported a figure nobody could reproduce.
 in the batch's own run, and was green again with a clean tree a minute later: the gate had been run
 while `npm install` was still writing `node_modules`. A check that races a dependency install reports
 the machine, not the repository — the same lesson `claims` learned about typst in P2-17, one layer down.
+
+**Batch fifteen: five fixed, one install that cannot be reproduced.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| APEX | `15fc791` | `scripts/test-ts.sh` prints TAP (`# pass 105`); nothing read it |
+| Cobble | `a75113c` | `node --test tests/` prints TAP (`# pass 37`); nothing read it |
+| lofi-studio-pro | `d60b3de` | the browser suite prints `=== 139/139 passed ===` — **a fraction is not a count**, and the gate read it as no claim at all |
+| app-voice | `59783fa` | assets undeclared; Tests section stated no count |
+| kinemorph | `d56250f` | **14 references across 5 pages**: the `docs/play/` copy's relative links point at the repository root. Recorded, not rewritten |
+| smartnote-scheduler | — | **`npm install` fails ERESOLVE**: vite `^7.1.7` against `@builder.io/vite-plugin-jsx-loc` requiring vite `^4` or `^5`, and there is no lockfile. The suite cannot run for anyone from a clean checkout |
+
+**The finding worth keeping is `smartnote-scheduler`, and it is not a gate finding.** `claims` is red
+because the suite needs vitest, and vitest cannot be installed: the dependency tree does not resolve,
+there is no lockfile to fall back on, and `npm install` stops. That is a defect a clean clone
+reproduces and CI would hit on its first run — found only because the sweep tried to run the suite
+rather than reading the README's word for it.
+
+**And the hand-written runner failed again.** `APEX` is an ESM package and the runner was written as
+CommonJS: `require is not defined`. **Third time this session, third repository.** The generator reads
+`type` from `package.json` and does not make that mistake; every hand-written runner so far has.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
