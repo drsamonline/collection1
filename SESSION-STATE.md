@@ -11,8 +11,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | Phase split | P0 13/13 · P1 26/35 · P2 14/20 · P3 3/4 |
 | The count gate | `python3 tools/check-progress.py` — derives every count from Part 4's checkboxes and refuses to let the three documents disagree |
 | Fleet | **235 repositories** |
-| Checked with `gate-kit` | **102 (43%)** — counted from local git trees |
-| Untouched | **133** |
+| Checked by `gate-kit` | **43 (18%)** — derived from `coverage.json` |
+| Not run | **192** — 100 exempt with a reason, 92 pending |
 
 ## What this session did (2026-12-19 → 21)
 
@@ -21,7 +21,7 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | P2-05, P2-06 | `Terminal` `a5098e7` (pane tree + keymap, 48 assertions; the binary is Rust and not built), `data-workbench` `8d1b3d1` (CSV/TSV/JSON, documented SQL subset, SVG chart, 56 assertions) |
 | P2-19 | badges drawn locally in i18n-kit, dashboard, profile-kit, HMS, CLDR, The_Browser, open-materia-medica, MATERIA-MEDICA-BUILDER, neon-games, MyChrome, SmartNotes, TTB, aethelgard-games, UWO |
 | P2-20 | `ClinicDesk` `ef2376c` and `Homeopathy` `f97cdbc` recorded as siblings, with the content rule |
-| P2-17 | **29 increments**: `gate-kit` went from five checks to five checks that read the fleet's dialects — a worker's list name, a changelog's heading format, a suite's language and both Python test conventions, a dev dependency, four licence families and two grants written in prose, a template placeholder, a test corpus, an application's own URL scheme, `%sveltekit.assets%`, a GATE.json runner override, and `GATE.json` itself as a way for a repository to declare what is not a page |
+| P2-17 | **30 increments, the thirtieth R1's first six batches**: 43 repositories run, 38 fixed and pushed, 2 suites that had been red since the sponsor block, 1 README count in a shape no check could read, 1 broken self-test, and coverage moved out of the prose into `coverage.json` where the checker derives it. Before that, **29 increments**: `gate-kit` went from five checks to five checks that read the fleet's dialects — a worker's list name, a changelog's heading format, a suite's language and both Python test conventions, a dev dependency, four licence families and two grants written in prose, a template placeholder, a test corpus, an application's own URL scheme, `%sveltekit.assets%`, a GATE.json runner override, and `GATE.json` itself as a way for a repository to declare what is not a page |
 | P2-18 | `check-sw` in a2z, NIDHI, smlz, abhilekh; found `chce-wasm.js` uncached in a2z, five files uncached in NIDHI, `repertory-kit.js` and `licence-pubkey.js` uncached in all three abhilekh copies |
 | The biggest finds | `LARGE_GLOBE`: **20,680 internal links missing `.html`** across 1,056 pages. `smartbill-app`: an **offline-first** billing app loading Tailwind and Vue **from CDNs**. `HMS`: a tests badge **1,028 tests out of date** and four tests pinning a stale migration head. `open-materia-medica`: 15,140 broken refs, all in a stale root `remedies/` copy — nothing deleted, the question recorded instead |
 
@@ -29,7 +29,7 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 
 | # | Task | Blocker |
 |---|---|---|
-| R1 | **Coverage sweep, 133 repositories** — the highest-severity work in the fleet | none |
+| R1 | **Coverage sweep — 43 of 235 done, 92 pending** (100 exempt with a reason) — the highest-severity work in the fleet | none; it needs time, not a toolchain |
 | R2 | **P2-16 keygen**: a signing key inside a `workflow_dispatch` build artifact | **owner token** (branch protection is 403) |
 | R3 | P2-17 close-out against a definition of done | none |
 | R4 | P2-18 tail: four apps with no service worker | partly owner |
@@ -83,14 +83,18 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | | |
 |---|---|
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **102 (43%)** — counted from local git trees, not from a list of directory names |
-| Untouched | **133** |
-| The plan said | 118 (50%) — **overstated by 16**, because three working directories that are not repositories were counted as one |
+| Checked by `gate-kit` | **43 (18%)** — derived from `coverage.json` |
+| Not run | **192** — 100 exempt with a reason, 92 pending |
+| The plan said, twice | 118 (50%) and then 102 (43%) — both written down by hand, neither reproducible |
+| The record | [`coverage.json`](coverage.json) — one line per repository: what was run, or why it was not |
 
 **The rule, so it does not drift again:** a coverage figure is derived from the trees that were
-actually run, and `tools/check-progress.py` must be able to reproduce it. A number written down by
-hand drifts in the flattering direction — this plan has now done it twice (45 closed when Part 4 held
-43, and 118 checked when the tree held 102).
+actually run, and `tools/check-progress.py` must be able to reproduce it. That is now enforced rather
+than promised: `coverage.json` is the only place a repository's status lives, `python3
+tools/check-progress.py --coverage` prints the figure from it, and the plain run fails when the prose
+states anything else. A number written down by hand drifts in the flattering direction — this plan
+did it three times (45 closed when Part 4 held 43, 118 checked when the tree held 102, and 102
+checked when no run recorded which repositories those were).
 
 **The re-plan is Part 10** of `PLAN-INTEGRATION.md`: thirteen ordered items, eleven of them blocked
 on a toolchain, a board, a Windows machine or an owner token, and one — the coverage sweep — that is

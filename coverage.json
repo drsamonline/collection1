@@ -1,0 +1,1524 @@
+{
+ "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose.",
+ "fleet": 235,
+ "checked": 43,
+ "checked_all_green": 39,
+ "exempt": 100,
+ "pending": 92,
+ "repos": [
+  {
+   "name": "APEX",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "All4ONE",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "BLINKTRANSFER",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "CLDR",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "ClinicDesk",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "Rust: `claims` needs `cargo test`, and this machine has no Rust toolchain"
+  },
+  {
+   "name": "Cobble",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "DayDoc",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check"
+  },
+  {
+   "name": "DriveVault",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "Rust: `claims` needs `cargo test`, and this machine has no Rust toolchain"
+  },
+  {
+   "name": "GAMEASSETS",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "GAMEASSETS2",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "GENTOOL",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "HCS",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "HHMSPHARMA",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "HMS",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "Hellgate",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "Homeopathy",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "HybridKit",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check"
+  },
+  {
+   "name": "INDIA",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "KILN",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "LARGE_GLOBE",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "MATERIA-MEDICA-BUILDER",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "Matneo",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "MyChrome",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "NEO",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "NIDHI",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "Nived",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "OMI",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check"
+  },
+  {
+   "name": "Print-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "Repertorium-Publicum",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "Samhati",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check"
+  },
+  {
+   "name": "Scrap-and-Gun",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "Single-File-Web-Apps",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "SmartNotes",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "Sorta",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check"
+  },
+  {
+   "name": "TOOLWORKS",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "TTB",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "TaskMeet",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "Terminal",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "The_Browser",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "ULTIMATE-WINDOWS-OPTIMIZER",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "UniRep",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "Veldra",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "WinForge",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "Rust: `claims` needs `cargo test`, and this machine has no Rust toolchain"
+  },
+  {
+   "name": "WinGetPro",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "Rust: `claims` needs `cargo test`, and this machine has no Rust toolchain"
+  },
+  {
+   "name": "WinPERust",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check"
+  },
+  {
+   "name": "a2z",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "abhilekh",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "accent-oracle",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "aethelgard-games",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "aethelgard-rpg-engine",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "ai-bridge",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "ambient-sound-studio",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-argue",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "1709954",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-attention",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "1a1ccb3",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-babel",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "670e8cd",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-belief",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "bab81a0",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-builder",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "app-calm-room",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "6910948",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-carrier",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "8c9e27e",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-claim",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "de5544b",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-clip-loom",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "app-companion-forge",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-daily-doodle",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "c5013a1",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-decay",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "9832957",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-doc-diff",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "b975baf",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-encrypted-case-log",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "app-endpoints",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-esoteric",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "3441fce",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-field-kit",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "827947e",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-hearth",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "3143a7f",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-image-toolkit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-jacquard",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "app-lantern",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-ledger",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "24a7fc7",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-mail-merge",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "f0ef3b4",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-memory",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "528d519",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-memory-palace",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "35d7786",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-mind-kit",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "dfd55d1",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-minutes",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "975aba9",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-monitor",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "29c6d7a",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-nearby",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "a20fce9",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-nest",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "b632af5",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-opd-register",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "app-open-when-bad",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "5cf9af7",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-oracle",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "385b6d5",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-organon-reader",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-palimpsest",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "d3560d9",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-panchang",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-pantry",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "f3dbf47",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-paperwork",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "f8d9ab5",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-poets-studio",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-quorum",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "8fa3c4c",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-rally",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "63f112d",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-repair",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "8d0cdb6",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-rota",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "6af91a9",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-semaphore",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "16f2822",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-stethoscope",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "777bcba",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-story-engine",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-study",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "1d02773",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-sundial",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "8329ddf",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-symbiote",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "72c7c82",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "app-thermals",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "app-voice",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "app-weft-puzzles",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "art-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "astro-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "audio-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "audit",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "awesome-singlefile-tools",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "backup",
+   "status": "pending",
+   "why": "the gate did not finish inside the sandbox's 200s limit; the run is recorded, not the result"
+  },
+  {
+   "name": "badge-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "base-bench",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "blinkcode-ai",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "bmi-bmr-tdee-macros-fluid-calculator",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "boericke-repertory",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "book-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "canteen-lan",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "case-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "chalk-lan",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "code-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "collection1",
+   "status": "exempt",
+   "why": "no `README.md`"
+  },
+  {
+   "name": "compfactory",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "compress-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "conqueror-os",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "control-panel",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "corefit-md",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "corpus-extendum",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "corpus-extendum-vault-01",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "crypto-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "dailyforge",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "dance-fight",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "dashboard",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "data-workbench",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "diagram-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "drsamonline",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "drsamonline.github.io",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "drsohil-site",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check"
+  },
+  {
+   "name": "dumps",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "dumps-2",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "dumps-3",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "dumps-4",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "dumps-5",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "dumps-6",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "eldervale",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "eon-commando",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "export-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "faztest-fast-file-forge",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check"
+  },
+  {
+   "name": "feather",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "forge",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "form-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "frame-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "game-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "gate-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "gentle-pediatrics-companion",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "heavenzip",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "helioprism",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "holistic",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "homoeopathic-materia-medica-repertory-json",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "i18n-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "iamsingle-sfwa-directory",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "idle-city-ages-of-growth",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "keygen",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "kinemorph",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "kinemotif",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "kitbox",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "knowledge",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "kosh",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "lan-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "lexora",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "lm-kit",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "local-first-tools",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "lockhtml",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "lofi-studio-pro",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "lumen",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "markdown-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "ml-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "mnemosyne-companion",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "mood-mixer",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "motion-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "music",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "musicgen",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "neon-engine",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "neon-games",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "neon-runner",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "neon-velocity",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "neonboom",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "nodus",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "ntet-course-source",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "ntet-homoeopathy-cbt",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "offline-pdf-toolkit",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "open-materia-medica",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "optical-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "pico",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "planner-pro",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "profile-kit",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "raylib-starter",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "read-live-transform-app",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "registry",
+   "status": "exempt",
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "remedy-finder",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "remedy-relationship-explorer",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "repertory-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "repertory-reader",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "retro-strike",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "saga-vn-engine",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "sandbox-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "savehorse",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "seance",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "search-kit",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "e10a7d0",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "skills",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "skin-case-tracker",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "smartbill-app",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "smartnote-scheduler",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "smlz",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "sorex",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "srs-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "sui",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "sw-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "tessera",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "tessera-app",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "test-kit",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "b75f38d",
+   "why": "all five gates ok after the fix"
+  },
+  {
+   "name": "the-symphony-companion",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "today-card",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "tokens-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "trestle",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "ui-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "unstoppable-mind-companion",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "volumen",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "web-kit",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
+  },
+  {
+   "name": "weft8-classroom",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "weft8-compare",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "weft8-hardware",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "weft8-kit",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "whispering-body-first-aid",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  },
+  {
+   "name": "widgets-kit",
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
+  },
+  {
+   "name": "ziptastic",
+   "status": "pending",
+   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+  }
+ ]
+}

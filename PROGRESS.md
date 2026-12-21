@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**56 of 72 complete.** Last updated 2026-12-19.
+**56 of 72 complete.** Last updated 2026-12-21.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -68,6 +68,112 @@ file is the history behind it.
 | P2-20 ClinicDesk and Homeopathy siblings | 2 | done | ClinicDesk `ef2376c`, Homeopathy `f97cdbc` |
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
+
+## 2026-12-21 — R1, the coverage sweep · 43 repositories run, and the number that could not be checked
+
+Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
+right about the severity. It was wrong about the count, and so was everything else: **there was no
+record of which repositories had been run.** The 102 this plan had been quoting since yesterday
+morning could not be reproduced by anyone, including the session that wrote it, because it was a
+number rather than a list.
+
+So the sweep began by making the number checkable.
+
+| | |
+|---|---|
+| Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
+| Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
+| Exempt | **100** — no page, or no README, or no suite; the reason is recorded per repository |
+| Run this session | **43** — six batches of six, plus one |
+| Green on all five gates | **39** |
+| Red on `claims`, reason recorded | **4** — Rust, and no `cargo` on this machine |
+| Pending | **92** |
+
+**What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
+files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
+`licence: own`), a `test-node.js` that runs the suites and prints the total in the shape the fleet
+uses, and a Tests section that states the command and the number it prints. `links`, `meta` and `docs`
+were clean in every one of the thirty-eight. That is worth writing down: the defect class this plan
+keeps finding is **not** broken links — it is a number in a document that nothing was comparing
+against the code.
+
+**Two were not paperwork.** `app-mail-merge` and `app-paperwork` had a suite that had been **red
+since the sponsor block went into the page**. The assertion's own comment says "this project's own
+links are allowed - source, builds, sponsor; any other host still fails", and its allowlist named
+only `github.com/drsamonline` and the app's Pages URL. The page also carries the three sponsor links
+the README advertises, so the test failed on the page it was meant to protect — and because nothing
+ran it, it failed quietly. The allowlist now names those three hosts and nothing else, and the check
+keeps its teeth: a planted `<a href="https://example.gov/portal">` makes it fail again, verified
+before the commit and reverted after.
+
+**One claim that was a sentence rather than a claim.** `test-kit`'s README said "46 assertions" and
+its suite printed "46 passed, 0 failed" — the same number, in a shape `claims` cannot read, so nothing
+had ever compared them. One word changed.
+
+**One pre-existing broken self-test, found by running it.** `check-progress.py --self-test` had a case
+that mutated SESSION-STATE's task figure with the pattern `\| Tasks closed \|`, a row that had since
+been reworded to `| Tasks | **56 of 72 closed**`. The pattern matched nothing, so the case mutated
+nothing and reported a failure — and nobody had run it. It now fails loudly when a mutation does not
+apply, because a mutation that does not apply looks exactly like a check that cannot catch anything.
+
+**The coverage mode, which is the part that lasts.** `coverage.json` holds one line per repository —
+what was run and what the five gates said, or why it was not run. `python3 tools/check-progress.py
+--coverage` derives the figure from it; the plain run fails when SESSION-STATE or Part 4 states
+anything else, and when Part 9's not-run table and the file name different repositories. Part 9's
+table is generated from the file, so the 192 lines Part 10.3 asked for exist without anyone typing
+them. Eleven self-test cases prove the checker bites, five of them new.
+
+| Repository | Commit |
+|---|---|
+| app-repair | `8d0cdb6` |
+| app-stethoscope | `777bcba` |
+| app-esoteric | `3441fce` |
+| app-memory-palace | `35d7786` |
+| app-palimpsest | `d3560d9` |
+| app-monitor | `29c6d7a` |
+| app-symbiote | `72c7c82` |
+| app-rally | `63f112d` |
+| app-quorum | `8fa3c4c` |
+| app-mind-kit | `dfd55d1` |
+| app-sundial | `8329ddf` |
+| app-semaphore | `16f2822` |
+| app-nest | `b632af5` |
+| app-hearth | `3143a7f` |
+| app-carrier | `8c9e27e` |
+| app-attention | `1a1ccb3` |
+| app-daily-doodle | `c5013a1` |
+| app-babel | `670e8cd` |
+| app-rota | `6af91a9` |
+| app-ledger | `24a7fc7` |
+| app-memory | `528d519` |
+| app-minutes | `975aba9` |
+| app-nearby | `a20fce9` |
+| app-field-kit | `827947e` |
+| app-calm-room | `6910948` |
+| app-oracle | `385b6d5` |
+| app-pantry | `f3dbf47` |
+| app-open-when-bad | `5cf9af7` |
+| app-doc-diff | `b975baf` |
+| app-argue | `1709954` |
+| app-claim | `de5544b` |
+| app-mail-merge | `f0ef3b4` |
+| app-decay | `9832957` |
+| app-paperwork | `f8d9ab5` |
+| app-study | `1d02773` |
+| app-belief | `bab81a0` |
+| test-kit | `b75f38d` |
+| search-kit | `e10a7d0` |
+
+`web-kit` was already green on all five and nothing changed. `ClinicDesk`, `DriveVault`, `WinForge`
+and `WinGetPro` are Rust: `claims` needs `cargo test`, this machine has no Rust toolchain, and **their
+`claims` gate is left red rather than guessed green.** `backup` did not finish inside the sandbox's
+200-second limit; the attempt is recorded and the result is not.
+
+**What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
+been run. It says the count is now a list, the list is checked, and the next session can pick up at
+repository 44 without re-deriving anything.
+
+---
 
 ## 2026-12-19 — P2-17, second increment · the checks run across six repositories, and a defect in the check
 
