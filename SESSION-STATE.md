@@ -11,8 +11,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | Phase split | P0 13/13 · P1 26/35 · P2 14/20 · P3 3/4 |
 | The count gate | `python3 tools/check-progress.py` — derives every count from Part 4's checkboxes and refuses to let the three documents disagree |
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **43 (18%)** — derived from `coverage.json` |
-| Not run | **192** — 100 exempt with a reason, 92 pending |
+| Checked by `gate-kit` | **50 (21%)** — derived from `coverage.json` |
+| Not run | **185** — 99 exempt with a reason, 86 pending |
 
 ## What this session did (2026-12-19 → 21)
 
@@ -83,8 +83,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | | |
 |---|---|
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **43 (18%)** — derived from `coverage.json` |
-| Not run | **192** — 100 exempt with a reason, 92 pending |
+| Checked by `gate-kit` | **50 (21%)** — derived from `coverage.json` |
+| Not run | **185** — 99 exempt with a reason, 86 pending |
 | The plan said, twice | 118 (50%) and then 102 (43%) — both written down by hand, neither reproducible |
 | The record | [`coverage.json`](coverage.json) — one line per repository: what was run, or why it was not |
 

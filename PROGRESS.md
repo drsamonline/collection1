@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 43 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 50 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **100** — no page, or no README, or no suite; the reason is recorded per repository |
-| Run this session | **43** — six batches of six, plus one |
-| Green on all five gates | **39** |
-| Red on `claims`, reason recorded | **4** — Rust, and no `cargo` on this machine |
-| Pending | **92** |
+| Run this session | **50** — six batches of six, plus a seventh of seven |
+| Green on all five gates | **43** |
+| Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
+| Pending | **86** |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -168,6 +168,32 @@ them. Eleven self-test cases prove the checker bites, five of them new.
 and `WinGetPro` are Rust: `claims` needs `cargo test`, this machine has no Rust toolchain, and **their
 `claims` gate is left red rather than guessed green.** `backup` did not finish inside the sandbox's
 200-second limit; the attempt is recorded and the result is not.
+
+**A seventh batch, and a defect in the check itself.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| repertory-reader | `a5a6f28` | `VERSION` 1.0.0 against a changelog whose newest heading is 2.1.0 — eleven releases behind its own record |
+| weft8-compare | `35b18da` | the support portrait and the UPI QR were referenced and absent; copied in from `app-clip-loom` at the path the page already pointed at |
+| app-clip-loom | `c5a6d5e` | assets undeclared |
+| skin-case-tracker | `57f29b6` | six shields.io badges on an offline-first page. Four are claims it owns; two are counts GitHub owns, and a local badge for those would freeze a number. **Recorded in `docs/OFF-ORIGIN-BADGES.md`, `links` left red** |
+| gate-kit | `ba40f3a` | v1.2.0 — see below |
+
+`Homeopathy` (Rust) and `kosh` (its suite imports `fastapi`, and collection fails without the
+project's own dependencies) ran and carry `claims` red for reasons this machine owns.
+
+**The gate was wrong once, and that is the finding worth keeping.** `repertory-reader`'s LICENSE
+opens "CC0 1.0 Universal — public domain dedication" and `meta` reported it as "no licence this gate
+recognises". `licenceIn` knew CC BY-NC-SA, CC BY-NC, MIT, Apache, the PolyForm family, BSD, ISC, a
+proprietary grant and a free-for-personal-use grant — and returned nothing for CC0, **a licence its
+own allow list names as `CC0-1.0`**. That is the same defect the file already carries two fixes for,
+one line up: a check that only knows the licences it was written against.
+
+The first fix returned `"CC-BY-4.0"`, and the new test case caught it immediately — the name is
+compared against the README, and a repository writes "Creative Commons Attribution 4.0
+International", never the SPDX code. So the licence is recognisable and the README wrong. The names
+are returned in the words a README uses now. **Two new cases, 58 assertions → 60**, and the fix went
+into the gate rather than into the repository whose licence it misread.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at

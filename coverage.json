@@ -1,10 +1,10 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose.",
  "fleet": 235,
- "checked": 43,
- "checked_all_green": 39,
- "exempt": 100,
- "pending": 92,
+ "checked": 50,
+ "checked_all_green": 43,
+ "exempt": 99,
+ "pending": 86,
  "repos": [
   {
    "name": "APEX",
@@ -97,8 +97,15 @@
   },
   {
    "name": "Homeopathy",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "Rust: `claims` needs `cargo test`, and this machine has no Rust toolchain"
   },
   {
    "name": "HybridKit",
@@ -392,8 +399,16 @@
   },
   {
    "name": "app-clip-loom",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "c5a6d5e",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "app-companion-forge",
@@ -1084,8 +1099,16 @@
   },
   {
    "name": "gate-kit",
-   "status": "exempt",
-   "why": "no test suite, so `claims` has nothing to compare a count against"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "ba40f3a",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "gentle-pediatrics-companion",
@@ -1154,8 +1177,15 @@
   },
   {
    "name": "kosh",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "Python: the suite imports `fastapi`, and collecting it fails without the project's own dependencies installed; this sweep did not install them"
   },
   {
    "name": "lan-kit",
@@ -1329,8 +1359,16 @@
   },
   {
    "name": "repertory-reader",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "a5a6f28",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "retro-strike",
@@ -1377,8 +1415,16 @@
   },
   {
    "name": "skin-case-tracker",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "six badges load from img.shields.io on an offline-first page; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted"
   },
   {
    "name": "smartbill-app",
@@ -1492,8 +1538,16 @@
   },
   {
    "name": "weft8-compare",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "35b18da",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "weft8-hardware",
