@@ -1,12 +1,12 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
- "checked": 79,
- "checked_all_green": 58,
+ "checked": 85,
+ "checked_all_green": 64,
  "exempt": 111,
- "pending": 45,
+ "pending": 39,
  "pending_blocked": 12,
- "pending_runnable": 33,
+ "pending_runnable": 27,
  "repos": [
   {
    "name": "APEX",
@@ -22,9 +22,16 @@
   },
   {
    "name": "BLINKTRANSFER",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "525b29e",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "CLDR",
@@ -179,9 +186,16 @@
   },
   {
    "name": "Nived",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "1c3c359",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "OMI",
@@ -195,9 +209,15 @@
   },
   {
    "name": "Repertorium-Publicum",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
   },
   {
    "name": "Samhati",
@@ -237,9 +257,16 @@
   },
   {
    "name": "TaskMeet",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "4e70ab9",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "Terminal",
@@ -316,9 +343,15 @@
   },
   {
    "name": "accent-oracle",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
   },
   {
    "name": "aethelgard-games",
@@ -1676,9 +1709,16 @@
   },
   {
    "name": "sui",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "4b0ccca",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "sw-kit",

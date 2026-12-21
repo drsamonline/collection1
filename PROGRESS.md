@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 79 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 85 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **111** — no page, no README, or no suite of its own; the reason is recorded per repository |
-| Run this session | **79** — thirteen batches |
-| Green on all five gates | **59** |
+| Run this session | **85** — fourteen batches |
+| Green on all five gates | **64** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **45** — 33 runnable, 12 blocked on a toolchain |
+| Pending | **39** — 27 runnable, 12 blocked on a toolchain |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -307,6 +307,31 @@ level up. A repository's commit is now read from its own git tree, and only what
 declared. `coverage.json` also gained `blocker`, and **the checker now fails on a pending repository
 with no blocker recorded**: "pending" without a reason is the shape that let 133 repositories sit
 unexamined while the plan reported a figure nobody could reproduce.
+
+**Batch fourteen: the first six of the replanned list.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| BLINKTRANSFER | `525b29e` | assets undeclared; Tests section stated no count |
+| Nived | `1c3c359` | `node --test test/` prints TAP (`# pass 53`); nothing read it |
+| sui | `4b0ccca` | `scripts/test.mjs` prints TAP (`# pass 656`); nothing read it |
+| TaskMeet | `4e70ab9` | the suite already printed `144 passed`; GATE.json now names it as the runner instead of adding a wrapper whose only job is to call it |
+| accent-oracle, Repertorium-Publicum | — | already green; nothing changed |
+
+**Two tooling faults, both mine, both found in this batch.**
+
+1. **`fix_app.py` could not see a suite named `tests/test.mjs` or `scripts/test.mjs`** — its pattern
+   ended in `.js`. So three repositories with a real, passing suite were reported as "states no count"
+   and given no runner. The pattern takes `.js`, `.mjs` and `.cjs`, and `tests/`, `test/` or `scripts/`.
+2. **A runner written as CommonJS into an ESM package** — the second time this session. `sui` died on
+   `require is not defined` and had to be rewritten. `fix_app.py` already reads `type` from
+   `package.json`; what failed here was a runner written by hand rather than by the generator, which is
+   the argument for the generator.
+
+**One false red, and it is worth recording.** `Repertorium-Publicum` was green, went red on `claims`
+in the batch's own run, and was green again with a clean tree a minute later: the gate had been run
+while `npm install` was still writing `node_modules`. A check that races a dependency install reports
+the machine, not the repository — the same lesson `claims` learned about typst in P2-17, one layer down.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
