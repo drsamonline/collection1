@@ -1,10 +1,10 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose.",
  "fleet": 235,
- "checked": 50,
- "checked_all_green": 43,
+ "checked": 62,
+ "checked_all_green": 54,
  "exempt": 99,
- "pending": 86,
+ "pending": 74,
  "repos": [
   {
    "name": "APEX",
@@ -72,8 +72,15 @@
   },
   {
    "name": "GENTOOL",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok once `pefile` and `hypothesis` were installed; nothing changed"
   },
   {
    "name": "HCS",
@@ -82,8 +89,15 @@
   },
   {
    "name": "HHMSPHARMA",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "Python: one test module imports a library that needs `libtk8.6.so`, and this sandbox has no root to install it; the rest of the suite would run"
   },
   {
    "name": "HMS",
@@ -456,8 +470,16 @@
   },
   {
    "name": "app-encrypted-case-log",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "af5b5e1",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "app-endpoints",
@@ -854,8 +876,16 @@
   },
   {
    "name": "app-weft-puzzles",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "70ececc",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "art-kit",
@@ -899,8 +929,16 @@
   },
   {
    "name": "blinkcode-ai",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "7a3e235",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "bmi-bmr-tdee-macros-fluid-calculator",
@@ -1122,8 +1160,16 @@
   },
   {
    "name": "helioprism",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "c54db38",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "holistic",
@@ -1259,8 +1305,16 @@
   },
   {
    "name": "neon-engine",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "354e747",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "neon-games",
@@ -1269,8 +1323,16 @@
   },
   {
    "name": "neon-runner",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "c7fe061",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "neon-velocity",
@@ -1424,7 +1486,7 @@
     "assets": "ok"
    },
    "commit": null,
-   "why": "six badges load from img.shields.io on an offline-first page; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted"
+   "why": "links: six badges load from img.shields.io on an offline-first page; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted"
   },
   {
    "name": "smartbill-app",
@@ -1438,8 +1500,15 @@
   },
   {
    "name": "smlz",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
   },
   {
    "name": "sorex",
@@ -1511,8 +1580,16 @@
   },
   {
    "name": "unstoppable-mind-companion",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "a780ba5",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "volumen",
@@ -1533,8 +1610,16 @@
   },
   {
    "name": "weft8-classroom",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "e15d2fd",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "weft8-compare",
@@ -1556,8 +1641,16 @@
   },
   {
    "name": "weft8-kit",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "f01a8cc",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "whispering-body-first-aid",

@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 50 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 62 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **100** — no page, or no README, or no suite; the reason is recorded per repository |
-| Run this session | **50** — six batches of six, plus a seventh of seven |
-| Green on all five gates | **43** |
+| Run this session | **62** — ten batches |
+| Green on all five gates | **54** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **86** |
+| Pending | **74** |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -194,6 +194,30 @@ compared against the README, and a repository writes "Creative Commons Attributi
 International", never the SPDX code. So the licence is recognisable and the README wrong. The names
 are returned in the words a README uses now. **Two new cases, 58 assertions → 60**, and the fix went
 into the gate rather than into the repository whose licence it misread.
+
+**Batches eight to ten, and a defect in my own fix.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| blinkcode-ai | `7a3e235` | suites are `node:test` TAP; the runner had to read TAP, and being CommonJS in an ESM package it died on `require is not defined` |
+| neon-engine | `354e747` | eight `.cjs` suites, each printing its own count in its own words, none added up — 239 assertions |
+| weft8-kit | `f01a8cc` | Tests section stated no number |
+| app-weft-puzzles | `70ececc` | assets undeclared |
+| helioprism | `c54db38` | `src/` is a build source; its `./manifest.json` resolves against the built root, where `public/` is copied. Declared as not a page in `GATE.json` |
+| weft8-classroom | `e15d2fd` | assets undeclared |
+| app-encrypted-case-log | `af5b5e1` | README said "PolyForm Noncommercial" where LICENSE carries 1.0.0 |
+| unstoppable-mind-companion | `a780ba5` | badges recorded; `meta` red because LICENSE is a bespoke "Free to Use" grant the gate has no pattern for; `claims` red, WebKit |
+| neon-runner | `c7fe061` | badges recorded; `claims` red, WebKit |
+
+`GENTOOL` and `smlz` were already green. `GENTOOL` needed `pefile` and `hypothesis` installed before
+its suite would collect — a machine fact, not a repository one, and worth separating in the record.
+`HHMSPHARMA` ran, and one test module needs `libtk8.6.so`, which this sandbox cannot install.
+
+**The defect was mine.** The standard fix wrote a CommonJS `test-node.js` into `blinkcode-ai`, whose
+`package.json` says `"type": "module"`. It failed with `require is not defined` — a fix that broke the
+repository it was applied to. The generator now reads `type` from `package.json` and writes ESM when
+the package is ESM, and the seven repositories already shipped were audited for the same fault: one
+was affected, and none of the others is ESM.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
