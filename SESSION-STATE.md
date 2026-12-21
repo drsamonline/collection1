@@ -209,3 +209,21 @@ now), P2-12, P2-13 and P3-01–P3-04 — every one of them is in a repository th
 > `GH_TOKEN` needs no child process — and read the result back before calling it pushed.
 > Say so in the commit message, and reconcile the local branch with
 > `git fetch && git reset --hard origin/main` once the pod is healthy again.
+
+## Coverage, corrected 2026-12-21
+
+| | |
+|---|---|
+| Fleet | **235 repositories** |
+| Checked by `gate-kit` | **102 (43%)** — counted from local git trees, not from a list of directory names |
+| Untouched | **133** |
+| The plan said | 118 (50%) — **overstated by 16**, because three working directories that are not repositories were counted as one |
+
+**The rule, so it does not drift again:** a coverage figure is derived from the trees that were
+actually run, and `tools/check-progress.py` must be able to reproduce it. A number written down by
+hand drifts in the flattering direction — this plan has now done it twice (45 closed when Part 4 held
+43, and 118 checked when the tree held 102).
+
+**The re-plan is Part 10** of `PLAN-INTEGRATION.md`: thirteen ordered items, eleven of them blocked
+on a toolchain, a board, a Windows machine or an owner token, and one — the coverage sweep — that is
+the highest-severity work in the fleet and needs nothing but time.

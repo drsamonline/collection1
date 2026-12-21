@@ -685,3 +685,64 @@ Recorded here so the next sweep does not find it again.
 **The rule this pass adds:** a fleet count must be taken with an endpoint that can see private
 repositories, or thirteen of them disappear and every percentage in the plan is quietly computed
 against the wrong denominator.
+
+---
+
+## Part 10 — Re-plan, 2026-12-21: what is actually left, ordered by severity and ease
+
+**Written after an audit of this plan against the fleet, not against the plan's own notes.** Three
+things came out of it, and the first is a correction to this document.
+
+### 10.1 The audit's three findings
+
+**1. The coverage number in this plan was overstated, by this plan.** The progress entries of
+2026-12-20 and 21 say "111 of 235", then "115", then "118" repositories checked. **The real figure is
+102 of 235 (43%).** The count was taken by listing directories in the working copy and calling each
+one a repository; three of them (`bin`, `docs`, `preview`) are not repositories at all, and the
+increments were added to a number that had already drifted. **This is the same defect this plan has
+spent three weeks finding in other people's documents: a figure nobody re-derived.**
+
+**2. Most of what is open is not work. It is waiting.** Of the sixteen open tasks, **eleven are
+blocked on something this machine does not have** — a Rust toolchain (seven), a C/C++ toolchain
+(two), an Arduino board (one), a Windows machine (one) — and **one more is blocked on an owner
+token**. Two are genuinely workable, and one is blocked on a phase in another repository.
+
+**3. The highest-severity item in the fleet is not in Part 4 at all.** It is the **133 unchecked
+repositories**. `LARGE_GLOBE` sat in that set until yesterday with **every one of its 20,680 internal
+links broken** — a 1,056-page site that looked like a one-page site. Nothing in Part 4 could have
+found it, because nothing in Part 4 was looking.
+
+### 10.2 The re-plan, ordered by severity ÷ ease
+
+| # | Work | Severity | Ease | Blocker | Order |
+|---|---|---|---|---|---|
+| **R1** | **Coverage sweep: the 133 unchecked repositories, in batches of six** | **highest** — `LARGE_GLOBE` was here | **high** — a batch is ~10 minutes, no toolchain | none | **start now** |
+| **R2** | **P2-16 keygen: the private key in a `workflow_dispatch` build artifact** | **high** — a shipped exe contains a signing key | medium | **owner token** (branch protection is 403 for this token) | **ask the owner today** |
+| **R3** | **P2-17 close-out**: a definition of done, then tick it | medium | high | none | after R1 |
+| **R4** | **P2-18 tail**: the four apps with no service worker (`WinForge`, `DriveVault`, `registry`, `ntet-course-source`), and the owner's decision on adopting `SW.write` | medium | medium | partly owner | after R3 |
+| **R5** | **P1-16 remaining ports** — nodus, sorex, volumen, The_Browser (a2z is done) | medium | **low** — C/C++ toolchain | toolchain | when a toolchain exists |
+| **R6** | **P1-15** volumen vs webclaw on 20 real pages | medium | low — needs C/C++ and 20 pages | toolchain + corpus | after R5 |
+| **R7** | **P1-28 CLDR palette** (three of eight already exist) | medium | low — Rust | toolchain | after R5 |
+| **R8** | **P1-03, P1-04, P1-05, P1-06** — trestle and savehorse commands | medium | low — Rust | toolchain | after R7 |
+| **R9** | **P1-19, P1-20** — ziptastic codec ports, heavenzip scheduler | medium | low — Rust | toolchain | after R8 |
+| **R10** | **P3-03** lini: the size and compile-time measurement | low | low — Rust | toolchain | after R9 |
+| **R11** | **P2-08** weft8-hardware board half | low | very low — needs a board | hardware | unscheduled |
+| **R12** | **P2-10** microsoft/mxc on Windows | low | very low — needs Windows | machine | unscheduled |
+| **R13** | **P2-11** volumen's markdown serialiser | low | **none** — it is volumen's own P2 phase (Jan–Feb 2027) | upstream | waits |
+
+### 10.3 Definition of done for R1, so it can finish
+
+The sweep is not "every repository checked" — 133 repositories include corpora, backup dumps and
+vendored trees where four of the five checks mean nothing. **R1 is done when:**
+
+1. Every repository whose tree holds an `.html` file, a `README.md` and a test suite has been run
+   through `gate-kit links meta claims docs assets`.
+2. Every repository not run has **a line in Part 9 saying why** — a corpus, a dump, a vendored tree,
+   or nothing to check.
+3. `tools/check-progress.py` gains a **coverage mode** that reads that list and refuses to let the
+   number drift again, the way it already refuses to let the closed count drift.
+
+**Point 3 is the one that matters.** This plan has now been wrong twice about a number it was
+reporting about itself — 45 closed when Part 4 held 43, and 118 checked when the tree held 102. **A
+number that is written down rather than derived will drift, and it drifts in the flattering
+direction.**
