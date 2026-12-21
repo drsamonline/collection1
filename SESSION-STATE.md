@@ -11,8 +11,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | Phase split | P0 13/13 · P1 26/35 · P2 14/20 · P3 3/4 |
 | The count gate | `python3 tools/check-progress.py` — derives every count from Part 4's checkboxes and refuses to let the three documents disagree |
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **62 (26%)** — derived from `coverage.json` |
-| Not run | **173** — 99 exempt with a reason, 74 pending |
+| Checked by `gate-kit` | **68 (29%)** — derived from `coverage.json` |
+| Not run | **167** — 99 exempt with a reason, 68 pending |
 
 ## What this session did (2026-12-19 → 21)
 
@@ -29,7 +29,7 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 
 | # | Task | Blocker |
 |---|---|---|
-| R1 | **Coverage sweep — 62 of 235 done, 74 pending** (100 exempt with a reason) — the highest-severity work in the fleet | none; it needs time, not a toolchain |
+| R1 | **Coverage sweep — 68 of 235 done, 68 pending** (100 exempt with a reason) — the highest-severity work in the fleet | none; it needs time, not a toolchain |
 | R2 | **P2-16 keygen**: a signing key inside a `workflow_dispatch` build artifact | **owner token** (branch protection is 403) |
 | R3 | P2-17 close-out against a definition of done | none |
 | R4 | P2-18 tail: four apps with no service worker | partly owner |
@@ -83,8 +83,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | | |
 |---|---|
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **62 (26%)** — derived from `coverage.json` |
-| Not run | **173** — 99 exempt with a reason, 74 pending |
+| Checked by `gate-kit` | **68 (29%)** — derived from `coverage.json` |
+| Not run | **167** — 99 exempt with a reason, 68 pending |
 | The plan said, twice | 118 (50%) and then 102 (43%) — both written down by hand, neither reproducible |
 | The record | [`coverage.json`](coverage.json) — one line per repository: what was run, or why it was not |
 

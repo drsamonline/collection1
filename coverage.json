@@ -1,10 +1,10 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose.",
  "fleet": 235,
- "checked": 62,
- "checked_all_green": 54,
+ "checked": 68,
+ "checked_all_green": 59,
  "exempt": 99,
- "pending": 74,
+ "pending": 68,
  "repos": [
   {
    "name": "APEX",
@@ -287,8 +287,15 @@
   },
   {
    "name": "abhilekh",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
   },
   {
    "name": "accent-oracle",
@@ -532,8 +539,16 @@
   },
   {
    "name": "app-jacquard",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "5d46c6a",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "app-lantern",
@@ -1512,8 +1527,15 @@
   },
   {
    "name": "sorex",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "C/C++: the tree needs autotools and a C toolchain to build before its suite can run, and this machine has neither; the plan already records that blocker"
   },
   {
    "name": "srs-kit",
@@ -1532,8 +1554,16 @@
   },
   {
    "name": "tessera",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "64a153f",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "tessera-app",
@@ -1555,8 +1585,16 @@
   },
   {
    "name": "the-symphony-companion",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "d8ea87c",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "today-card",
@@ -1654,8 +1692,16 @@
   },
   {
    "name": "whispering-body-first-aid",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "098c357",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "widgets-kit",

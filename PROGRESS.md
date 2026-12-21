@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 62 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 68 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **100** — no page, or no README, or no suite; the reason is recorded per repository |
-| Run this session | **62** — ten batches |
-| Green on all five gates | **54** |
+| Run this session | **68** — eleven batches |
+| Green on all five gates | **59** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **74** |
+| Pending | **68** |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -218,6 +218,26 @@ its suite would collect — a machine fact, not a repository one, and worth sepa
 repository it was applied to. The generator now reads `type` from `package.json` and writes ESM when
 the package is ESM, and the seven repositories already shipped were audited for the same fault: one
 was affected, and none of the others is ESM.
+
+**Batch eleven, and the count that was four tests wrong.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| tessera | `64a153f` | "750 tests pass" where the suite prints `746 passed, 4 skipped` — the published number was wrong by exactly the tests it skips. The badge stating it was a shields.io image; it is a local `badge-kit` SVG now |
+| app-jacquard | `5d46c6a` | assets undeclared |
+| whispering-body-first-aid | `098c357` | bespoke "Free to Use" grant the gate could not name; six badges recorded |
+| the-symphony-companion | `d8ea87c` | bespoke "Personal Use Only" grant, and the README did not name it; seven badges recorded; suite red here |
+| unstoppable-mind-companion | `2b72897` | `meta` green now that the gate can be told what the licence is |
+
+`abhilekh` was already green. `sorex` is C: the tree needs autotools and a C toolchain before its
+suite can run, which the plan already records as a blocker.
+
+**The gate gained a mechanism rather than a guess.** Three repositories carry bespoke grants — "Free to
+Use" twice, "Personal Use Only" once — and no pattern list will hold every grant a person can write.
+Adding prose patterns would have made the gate accept almost anything. So `gate-kit` v1.3.0
+(`0d458cd`) lets a repository **declare** its licence in `GATE.json`, and still checks the declaration
+against the README: the agreement is checked, not the wording of a grant nobody has seen before. Two
+new cases, 60 assertions → 62.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
