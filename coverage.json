@@ -1,10 +1,10 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose.",
  "fleet": 235,
- "checked": 72,
+ "checked": 75,
  "checked_all_green": 59,
  "exempt": 99,
- "pending": 64,
+ "pending": 61,
  "repos": [
   {
    "name": "APEX",
@@ -965,8 +965,16 @@
   },
   {
    "name": "bmi-bmr-tdee-macros-fluid-calculator",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: the self-test drives the built page, the build output is not committed, and `npm run build` rewrites a tracked file; the count cannot be verified from a clean clone"
   },
   {
    "name": "boericke-repertory",
@@ -1176,7 +1184,7 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "ba40f3a",
+   "commit": "67be0ca",
    "why": "all five gates ok after the fix"
   },
   {
@@ -1204,8 +1212,16 @@
   },
   {
    "name": "holistic",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "links: docs/play and landing are copies whose relative links point at the repository root: 27 references across 3 pages, recorded in docs/STALE-COPY-links.md rather than rewritten, because whether they are built or hand-copied decides where the fix belongs"
   },
   {
    "name": "homoeopathic-materia-medica-repertory-json",
@@ -1219,8 +1235,16 @@
   },
   {
    "name": "iamsingle-sfwa-directory",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: no suite of its own: the tests the sweep's classifier found belong to a catalogued entry, so there is nothing to state a count about"
   },
   {
    "name": "idle-city-ages-of-growth",
