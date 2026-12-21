@@ -1,10 +1,10 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose.",
  "fleet": 235,
- "checked": 68,
+ "checked": 72,
  "checked_all_green": 59,
  "exempt": 99,
- "pending": 68,
+ "pending": 64,
  "repos": [
   {
    "name": "APEX",
@@ -314,8 +314,16 @@
   },
   {
    "name": "ai-bridge",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "links: docs/debate/index.html asks for badges/build.svg and the tree does not have it; the options are recorded in docs/MISSING-BADGE.md rather than a build status invented; claims: TypeScript: the suite has no runner on this machine"
   },
   {
    "name": "ambient-sound-studio",
@@ -1127,8 +1135,16 @@
   },
   {
    "name": "feather",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: Rust: the README states no count and there is no cargo here to produce one"
   },
   {
    "name": "forge",
@@ -1228,8 +1244,16 @@
   },
   {
    "name": "kitbox",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: the suite is not one this machine can run; no count is stated rather than guessed"
   },
   {
    "name": "knowledge",
@@ -1280,8 +1304,16 @@
   },
   {
    "name": "lumen",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: Dart: there is no Dart SDK on this machine, so the suite cannot run"
   },
   {
    "name": "markdown-kit",

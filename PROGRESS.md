@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 68 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 72 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **100** — no page, or no README, or no suite; the reason is recorded per repository |
-| Run this session | **68** — eleven batches |
+| Run this session | **72** — twelve batches |
 | Green on all five gates | **59** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **68** |
+| Pending | **64** |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -238,6 +238,24 @@ Adding prose patterns would have made the gate accept almost anything. So `gate-
 (`0d458cd`) lets a repository **declare** its licence in `GATE.json`, and still checks the declaration
 against the README: the agreement is checked, not the wording of a grant nobody has seen before. Two
 new cases, 60 assertions → 62.
+
+**Batch twelve, including a correction to this session's own history.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| conqueror-os | `a62470a` | assets undeclared; Tests section stated no count |
+| smartbill-app | `e703fb4` | Tests section stated no count |
+| lumen | `847d407` | the licence was named **only inside a badge's `alt` text** — nothing a reader or a check could read |
+| kitbox | `a5d9990` | a release link that climbed `../../../` out of the repository, to a path that cannot exist |
+| ai-bridge | `c9b347f` | `docs/debate/index.html` asks for `badges/build.svg`; the generator's list has seven badges and that is not one of them. Recorded in `docs/MISSING-BADGE.md` — adding `['build', 'passing']` would publish a build status nobody measured |
+| feather | `47388b3`, `94ba5ca` | assets undeclared, and then a correction |
+
+**The correction is the point.** The `47388b3` message ended "`claims` is green because this
+repository states its count in a shape the gate reads". The gate run in that same commit says
+`FAIL claims — README.md states no "N passed" count`. So the commit message was a claim nothing had
+checked, which is precisely the defect class this sweep is about. A pushed commit cannot be edited
+without rewriting history, so `94ba5ca` corrects it in the open. Leaving it would have been the one
+thing this repository is not allowed to do.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
