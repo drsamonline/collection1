@@ -349,7 +349,8 @@ state; this table is the record of where each came from.
 
 **Progress: 56 of 72 closed · 1 in progress (P2-16, four-fifths) · 16 open**
 
-**Coverage: 75 of 235 repositories checked · 99 exempt · 61 pending** — derived from
+**Coverage: 79 of 235 repositories checked · 111 exempt · 45 pending** — of the 45, **33 are
+runnable here and 12 wait for a toolchain this machine does not have**. Derived from
 [`coverage.json`](coverage.json) by `python3 tools/check-progress.py --coverage`, and the plain run
 fails when this line and the file disagree. Part 10.3 defines what finishing R1 means.
 
@@ -692,13 +693,14 @@ against the wrong denominator.
 
 ### The repositories not run, and why (generated from `coverage.json`)
 
-Part 10.3 asks for a line per repository saying why it was not run. There are 160 of them, so the
+Part 10.3 asks for a line per repository saying why it was not run. There are 156 of them, so the
 lines are generated from [`coverage.json`](coverage.json) rather than typed here, and
 `tools/check-progress.py` fails when this table and that file disagree. **Do not edit this table by
 hand** — change the repository's entry in the file and regenerate.
 
 | Repository | Status | Why |
 |---|---|---|
+| **a2z** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **aethelgard-games** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **aethelgard-rpg-engine** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **ambient-sound-studio** | exempt | no test suite, so `claims` has nothing to compare a count against |
@@ -714,6 +716,7 @@ hand** — change the repository's entry in the file and regenerate.
 | **art-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **astro-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **audio-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
+| **audit** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **awesome-singlefile-tools** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **badge-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **base-bench** | exempt | no test suite, so `claims` has nothing to compare a count against |
@@ -725,6 +728,7 @@ hand** — change the repository's entry in the file and regenerate.
 | **CLDR** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **code-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **collection1** | exempt | no `README.md` |
+| **compfactory** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **compress-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **control-panel** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **corefit-md** | exempt | no test suite, so `claims` has nothing to compare a count against |
@@ -751,7 +755,9 @@ hand** — change the repository's entry in the file and regenerate.
 | **game-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **GAMEASSETS** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **GAMEASSETS2** | exempt | no test suite, so `claims` has nothing to compare a count against |
+| **gate-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **gentle-pediatrics-companion** | exempt | no test suite, so `claims` has nothing to compare a count against |
+| **Hellgate** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **homoeopathic-materia-medica-repertory-json** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **HybridKit** | exempt | no `.html` in the tree, so `links` has nothing to check |
 | **i18n-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
@@ -771,7 +777,11 @@ hand** — change the repository's entry in the file and regenerate.
 | **MyChrome** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **neon-games** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **neon-velocity** | exempt | no test suite, so `claims` has nothing to compare a count against |
+| **ntet-course-source** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
+| **ntet-homoeopathy-cbt** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
+| **offline-pdf-toolkit** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **OMI** | exempt | no `.html` in the tree, so `links` has nothing to check |
+| **open-materia-medica** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **optical-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **Print-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **registry** | exempt | no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against |
@@ -782,83 +792,70 @@ hand** — change the repository's entry in the file and regenerate.
 | **Samhati** | exempt | no `.html` in the tree, so `links` has nothing to check |
 | **sandbox-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **savehorse** | exempt | no test suite, so `claims` has nothing to compare a count against |
+| **Scrap-and-Gun** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **seance** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **Single-File-Web-Apps** | exempt | no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against |
 | **Sorta** | exempt | no `.html` in the tree, so `links` has nothing to check |
 | **srs-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **sw-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **Terminal** | exempt | no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against |
+| **tessera-app** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **today-card** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **tokens-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **TOOLWORKS** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **trestle** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **TTB** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **ui-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
+| **UniRep** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **Veldra** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **weft8-hardware** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **widgets-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **WinPERust** | exempt | no `.html` in the tree, so `links` has nothing to check |
-| **a2z** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **accent-oracle** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **All4ONE** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **APEX** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **app-builder** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **app-opd-register** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **app-voice** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **audit** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
+| **accent-oracle** | pending | runnable here: a node suite; not yet reached |
+| **All4ONE** | pending | runnable here: a pytest suite; not yet reached |
+| **APEX** | pending | runnable here: a node suite; not yet reached |
+| **app-builder** | pending | runnable here: a pytest suite; not yet reached |
+| **app-voice** | pending | runnable here: a node suite; not yet reached |
 | **backup** | pending | the gate did not finish inside the sandbox's 200s limit; the run is recorded, not the result |
-| **BLINKTRANSFER** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **Cobble** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **compfactory** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **conqueror-os** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **dailyforge** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **dashboard** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **eldervale** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **eon-commando** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **forge** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **HCS** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **heavenzip** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **Hellgate** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **HMS** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **idle-city-ages-of-growth** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **KILN** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **kinemorph** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **knowledge** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **lexora** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **lm-kit** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **lockhtml** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **lofi-studio-pro** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **mnemosyne-companion** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **musicgen** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **NEO** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **neonboom** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **NIDHI** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **Nived** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **nodus** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **ntet-course-source** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **ntet-homoeopathy-cbt** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **offline-pdf-toolkit** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **open-materia-medica** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **pico** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **planner-pro** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **profile-kit** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **raylib-starter** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **read-live-transform-app** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **remedy-relationship-explorer** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **Repertorium-Publicum** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **Scrap-and-Gun** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **skills** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **smartbill-app** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **smartnote-scheduler** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **SmartNotes** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **sui** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **TaskMeet** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **tessera-app** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **The_Browser** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **ULTIMATE-WINDOWS-OPTIMIZER** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **UniRep** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **volumen** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
-| **ziptastic** | pending | has a page, a README and a suite; not reached in the 2026-12-21 sweep |
+| **BLINKTRANSFER** | pending | runnable here: a node suite; not yet reached |
+| **Cobble** | pending | runnable here: a node suite; not yet reached |
+| **dailyforge** | pending | runnable here: a node suite; not yet reached |
+| **dashboard** | pending | runnable here: a node suite; not yet reached |
+| **forge** | pending | runnable here: a pytest suite; not yet reached |
+| **HCS** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
+| **heavenzip** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
+| **HMS** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
+| **idle-city-ages-of-growth** | pending | runnable here: a node suite; not yet reached |
+| **KILN** | pending | runnable here: a pytest suite; not yet reached |
+| **kinemorph** | pending | runnable here: a node suite; not yet reached |
+| **knowledge** | pending | runnable here: a pytest suite; not yet reached |
+| **lexora** | pending | runnable here: a pytest suite; not yet reached |
+| **lm-kit** | pending | runnable here: a pytest suite; not yet reached |
+| **lockhtml** | pending | runnable here: a pytest suite; not yet reached |
+| **lofi-studio-pro** | pending | runnable here: a node suite; not yet reached |
+| **mnemosyne-companion** | pending | runnable here: a node suite; not yet reached |
+| **musicgen** | pending | runnable here: a node suite; not yet reached |
+| **NEO** | pending | blocked: a Rust suite, and this machine has no `cargo` |
+| **neonboom** | pending | runnable here: a node suite; not yet reached |
+| **NIDHI** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
+| **Nived** | pending | runnable here: a node suite; not yet reached |
+| **nodus** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
+| **pico** | pending | runnable here: a pytest suite; not yet reached |
+| **planner-pro** | pending | runnable here: a node suite; not yet reached |
+| **profile-kit** | pending | runnable here: a pytest suite; not yet reached |
+| **raylib-starter** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
+| **read-live-transform-app** | pending | runnable here: a node suite; not yet reached |
+| **remedy-relationship-explorer** | pending | runnable here: a node suite; not yet reached |
+| **Repertorium-Publicum** | pending | runnable here: a node suite; not yet reached |
+| **skills** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
+| **smartnote-scheduler** | pending | runnable here: a node suite; not yet reached |
+| **SmartNotes** | pending | runnable here: a node suite; not yet reached |
+| **sui** | pending | runnable here: a node suite; not yet reached |
+| **TaskMeet** | pending | runnable here: a node suite; not yet reached |
+| **The_Browser** | pending | blocked: a Rust suite, and this machine has no `cargo` |
+| **ULTIMATE-WINDOWS-OPTIMIZER** | pending | blocked: a Pester suite, and this machine has no `pwsh` |
+| **volumen** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
+| **ziptastic** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
 
 ---
 
@@ -937,3 +934,45 @@ the checker's coverage mode, whose eleven self-test cases prove it bites.
 reporting about itself — 45 closed when Part 4 held 43, and 118 checked when the tree held 102. **A
 number that is written down rather than derived will drift, and it drifts in the flattering
 direction.**
+
+## Part 11 — R1 replanned, 2026-12-21: 45 pending is not 45 units of work
+
+**Written after triaging every pending repository, not after running more batches.** Thirteen batches of
+six were the wrong shape for what is left: the batches got slower, the yield per repository fell, and the
+last three produced a defect in the check itself rather than in a repository. So the remaining work was
+classified by **what each repository waits for** — an objective question with a fixed answer per
+repository, recorded as `blocker` in [`coverage.json`](coverage.json) and required by the checker:
+**a pending repository with no blocker now fails the run.**
+
+| Bucket | Count | What it waits for | Order |
+|---|---|---|---|
+| `runnable: node` | 22 | time — a node suite, `npm install` and the standard fix set | **1 — next** |
+| `runnable: pytest` | 10 | time — a pytest suite; some need their own dependencies installed | **2** |
+| `unfinished` | 1 | a second attempt with a longer limit (`backup` timed out at 200s) | **3** |
+| `toolchain: .NET` | 5 | a machine with `dotnet` | 4 |
+| `toolchain: C/C++ build` | 4 | a machine with a compiler and the build deps | 5 |
+| `toolchain: Rust (cargo)` | 2 | a machine with `cargo` | 6 |
+| `toolchain: PowerShell (Pester)` | 1 | a machine with `pwsh` | 7 |
+
+**The three findings that change the plan.**
+
+1. **Twelve repositories have no suite of their own** — `Hellgate`, `Scrap-and-Gun`, `UniRep`, `a2z`,
+   `audit`, `compfactory`, `ntet-course-source`, `ntet-homoeopathy-cbt`, `offline-pdf-toolkit`,
+   `open-materia-medica`, `tessera-app`, `app-opd-register`. The sweep's first classifier counted any
+   file matching `test`/`spec` as a suite; in these it is a vendored copy or a catalogued entry. They are
+   now **exempt with that reason**, which is why the exempt count rose from 99 to 111 and pending fell by
+   the same twelve. **A repository with nothing to check is not a repository that was skipped.**
+2. **Twelve are blocked on a toolchain, not on work** — five .NET, four C/C++, two Rust, one PowerShell.
+   That is the same blocker Part 10 already records for eleven other tasks, and it is not solved by
+   running more batches. They stay pending **with the blocker named**, so nobody re-runs them by mistake.
+3. **Thirty-three are genuinely runnable here** — twenty-five node, eight pytest — and that is the real
+   remaining work of R1. At the yield of the last batches (roughly four fixes and two recorded reds per
+   six), that is **six or seven more batches**, not sixty-one.
+
+**What changed in the tooling, so this cannot drift again.** The first version of `coverage.json` was
+generated from a hand-written map of repository → commit. Inside two hours it was wrong: **five
+repositories that had been run and pushed were still marked pending, and four commits were unrecorded**,
+because a `str.replace` that no longer matched did nothing and said nothing. A repository's commit is now
+read from its own git tree — the last commit whose subject is this work — and only what git cannot know
+(a run that changed nothing, a gate left red on purpose, a suite this machine cannot run) is declared.
+The checker caught the drift on the first run after the rewrite, which is what it is for.

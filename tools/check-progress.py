@@ -157,6 +157,11 @@ def coverage_check(data: dict, plan: str, state: str) -> list[str]:
             continue
         if not r.get("why"):
             bad.append(f"{name} is {status} and records no reason")
+        # A pending repository must say what it waits for: time, or a machine. "Pending" without a
+        # blocker is the shape that let 133 repositories sit unexamined while the plan reported a
+        # coverage figure nobody could reproduce.
+        if status == "pending" and not r.get("blocker"):
+            bad.append(f"{name} is pending with no blocker recorded: is it waiting for time or for a machine?")
         if status == "checked":
             gates = r.get("gates") or {}
             for gate in GATES:
@@ -367,6 +372,8 @@ def self_test() -> int:
          lambda d: next(r for r in d["repos"] if r.get("status") == "checked").update(gates={})),
         ("a repository with no status and no reason",
          lambda d: d["repos"].append({"name": "ZZZ-not-a-repo"})),
+        ("a pending repository with no blocker recorded",
+         lambda d: d["repos"].append({"name": "ZZZ-no-blocker", "status": "pending", "why": "test"})),
         ("a Part 9 table with a repository missing from it",
          lambda d: d["repos"].append({"name": "ZZZ-absent", "status": "exempt", "why": "test"})),
         ("a stated figure the manifest cannot reproduce",
@@ -404,8 +411,14 @@ def report_coverage() -> int:
         print(f"      {r['name']:<28} {', '.join(why)} — {r.get('why', '')}")
     print(f"  exempt, with a reason      {counts['exempt']}")
     print(f"  pending                    {counts['pending']}")
+    buckets: dict[str, list[dict]] = {}
     for r in by_status["pending"]:
-        print(f"      {r['name']:<28} {r.get('why', '')}")
+        buckets.setdefault(str(r.get("blocker", "unrecorded")), []).append(r)
+    for blocker in sorted(buckets, key=lambda b: (-len(buckets[b]), b)):
+        rows = buckets[blocker]
+        print(f"      {blocker:<30} {len(rows):>3}  {rows[0].get('why', '')}")
+        if blocker.startswith(("runnable", "unfinished", "untriaged")):
+            print(f"          {' '.join(sorted(x['name'] for x in rows))}")
     if bad:
         print()
         for b in bad:

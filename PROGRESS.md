@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 75 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 79 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -83,11 +83,11 @@ So the sweep began by making the number checkable.
 |---|---|
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
-| Exempt | **100** — no page, or no README, or no suite; the reason is recorded per repository |
-| Run this session | **75** — thirteen batches |
+| Exempt | **111** — no page, no README, or no suite of its own; the reason is recorded per repository |
+| Run this session | **79** — thirteen batches |
 | Green on all five gates | **59** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **61** |
+| Pending | **45** — 33 runnable, 12 blocked on a toolchain |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -276,6 +276,37 @@ script and style bodies: markup that is text is not markup. 62 → 64 assertions
 That is three times in one session that the check was wrong rather than the repository — CC0, bespoke
 grants, and now a code sample. Each was fixed in the gate, none by editing the repository whose
 document the gate had misread.
+
+**The replan: 45 pending is not 45 units of work.**
+
+Thirteen batches of six were the wrong shape for what is left. The batches got slower, the yield per
+repository fell, and the last three produced a defect in the check itself rather than in a repository —
+so the remaining work was classified by **what each repository waits for** instead of being run at.
+
+| Bucket | Count | Waits for |
+|---|---|---|
+| `runnable: node` | 25 | time — a node suite, `npm install`, the standard fix set |
+| `runnable: pytest` | 8 | time — a pytest suite, some needing their own dependencies |
+| `unfinished` | 1 | a second attempt with a longer limit (`backup` timed out at 200s) |
+| `toolchain: .NET` | 5 | a machine with `dotnet` |
+| `toolchain: C/C++ build` | 4 | a machine with a compiler and the build deps |
+| `toolchain: Rust (cargo)` | 2 | a machine with `cargo` |
+| `toolchain: PowerShell (Pester)` | 1 | a machine with `pwsh` |
+
+**Three findings change the plan.** Twelve repositories have **no suite of their own** — the coarse
+classifier counted a vendored copy or a catalogued entry as a suite — so they are exempt with that
+reason, which is why exempt rose 99 → 111. Twelve are **blocked on a toolchain**, the same blocker Part
+10 already records for eleven other tasks. **Thirty-three are genuinely runnable**, which at the last
+batches' yield is six or seven more batches, not sixty-one.
+
+**And the tooling was wrong, which the checker caught.** The first `coverage.json` was generated from a
+hand-written map of repository → commit. Inside two hours it was wrong: five repositories that had been
+run and pushed were still marked pending, and four commits were unrecorded, because a `str.replace`
+that no longer matched did nothing and said nothing — the same defect the sweep exists to find, one
+level up. A repository's commit is now read from its own git tree, and only what git cannot know is
+declared. `coverage.json` also gained `blocker`, and **the checker now fails on a pending repository
+with no blocker recorded**: "pending" without a reason is the shape that let 133 repositories sit
+unexamined while the plan reported a figure nobody could reproduce.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at

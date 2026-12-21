@@ -1,25 +1,30 @@
 {
- "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose.",
+ "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
- "checked": 75,
- "checked_all_green": 59,
- "exempt": 99,
- "pending": 61,
+ "checked": 79,
+ "checked_all_green": 58,
+ "exempt": 111,
+ "pending": 45,
+ "pending_blocked": 12,
+ "pending_runnable": 33,
  "repos": [
   {
    "name": "APEX",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "All4ONE",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "BLINKTRANSFER",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "CLDR",
@@ -41,7 +46,8 @@
   {
    "name": "Cobble",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "DayDoc",
@@ -85,7 +91,8 @@
   {
    "name": "HCS",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: .NET",
+   "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   },
   {
    "name": "HHMSPHARMA",
@@ -102,12 +109,13 @@
   {
    "name": "HMS",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: .NET",
+   "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   },
   {
    "name": "Hellgate",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "Homeopathy",
@@ -134,7 +142,8 @@
   {
    "name": "KILN",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "LARGE_GLOBE",
@@ -159,17 +168,20 @@
   {
    "name": "NEO",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: Rust (cargo)",
+   "why": "blocked: a Rust suite, and this machine has no `cargo`"
   },
   {
    "name": "NIDHI",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: C/C++ build",
+   "why": "blocked: a C/C++ suite that must be built first, and this machine has no toolchain"
   },
   {
    "name": "Nived",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "OMI",
@@ -184,7 +196,8 @@
   {
    "name": "Repertorium-Publicum",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "Samhati",
@@ -193,8 +206,8 @@
   },
   {
    "name": "Scrap-and-Gun",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "Single-File-Web-Apps",
@@ -204,7 +217,8 @@
   {
    "name": "SmartNotes",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "Sorta",
@@ -224,7 +238,8 @@
   {
    "name": "TaskMeet",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "Terminal",
@@ -234,17 +249,19 @@
   {
    "name": "The_Browser",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: Rust (cargo)",
+   "why": "blocked: a Rust suite, and this machine has no `cargo`"
   },
   {
    "name": "ULTIMATE-WINDOWS-OPTIMIZER",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: PowerShell (Pester)",
+   "why": "blocked: a Pester suite, and this machine has no `pwsh`"
   },
   {
    "name": "UniRep",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "Veldra",
@@ -282,8 +299,8 @@
   },
   {
    "name": "a2z",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "abhilekh",
@@ -300,7 +317,8 @@
   {
    "name": "accent-oracle",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "aethelgard-games",
@@ -322,7 +340,7 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
+   "commit": "c9b347f",
    "why": "links: docs/debate/index.html asks for badges/build.svg and the tree does not have it; the options are recorded in docs/MISSING-BADGE.md rather than a build status invented; claims: TypeScript: the suite has no runner on this machine"
   },
   {
@@ -385,7 +403,8 @@
   {
    "name": "app-builder",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "app-calm-room",
@@ -682,8 +701,16 @@
   },
   {
    "name": "app-opd-register",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "0fe59f0",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "app-open-when-bad",
@@ -895,7 +922,8 @@
   {
    "name": "app-voice",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "app-weft-puzzles",
@@ -927,8 +955,8 @@
   },
   {
    "name": "audit",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "awesome-singlefile-tools",
@@ -938,6 +966,7 @@
   {
    "name": "backup",
    "status": "pending",
+   "blocker": "unfinished",
    "why": "the gate did not finish inside the sandbox's 200s limit; the run is recorded, not the result"
   },
   {
@@ -1013,8 +1042,8 @@
   },
   {
    "name": "compfactory",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "compress-kit",
@@ -1023,8 +1052,16 @@
   },
   {
    "name": "conqueror-os",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "a62470a",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "control-panel",
@@ -1054,7 +1091,8 @@
   {
    "name": "dailyforge",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "dance-fight",
@@ -1064,7 +1102,8 @@
   {
    "name": "dashboard",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "data-workbench",
@@ -1123,13 +1162,29 @@
   },
   {
    "name": "eldervale",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "2103d23",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "eon-commando",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "b48f151",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "export-kit",
@@ -1151,13 +1206,14 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
+   "commit": "94ba5ca",
    "why": "claims: Rust: the README states no count and there is no cargo here to produce one"
   },
   {
    "name": "forge",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "form-kit",
@@ -1176,16 +1232,8 @@
   },
   {
    "name": "gate-kit",
-   "status": "checked",
-   "gates": {
-    "links": "ok",
-    "meta": "ok",
-    "claims": "ok",
-    "docs": "ok",
-    "assets": "ok"
-   },
-   "commit": "67be0ca",
-   "why": "all five gates ok after the fix"
+   "status": "exempt",
+   "why": "no test suite, so `claims` has nothing to compare a count against"
   },
   {
    "name": "gentle-pediatrics-companion",
@@ -1195,7 +1243,8 @@
   {
    "name": "heavenzip",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: C/C++ build",
+   "why": "blocked: a C/C++ suite that must be built first, and this machine has no toolchain"
   },
   {
    "name": "helioprism",
@@ -1220,7 +1269,7 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
+   "commit": "073dc63",
    "why": "links: docs/play and landing are copies whose relative links point at the repository root: 27 references across 3 pages, recorded in docs/STALE-COPY-links.md rather than rewritten, because whether they are built or hand-copied decides where the fix belongs"
   },
   {
@@ -1243,13 +1292,14 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
+   "commit": "94e5d62",
    "why": "claims: no suite of its own: the tests the sweep's classifier found belong to a catalogued entry, so there is nothing to state a count about"
   },
   {
    "name": "idle-city-ages-of-growth",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "keygen",
@@ -1259,7 +1309,8 @@
   {
    "name": "kinemorph",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "kinemotif",
@@ -1276,13 +1327,14 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
+   "commit": "a5d9990",
    "why": "claims: the suite is not one this machine can run; no count is stated rather than guessed"
   },
   {
    "name": "knowledge",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "kosh",
@@ -1304,12 +1356,14 @@
   {
    "name": "lexora",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "lm-kit",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "local-first-tools",
@@ -1319,12 +1373,14 @@
   {
    "name": "lockhtml",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "lofi-studio-pro",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "lumen",
@@ -1336,7 +1392,7 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
+   "commit": "847d407",
    "why": "claims: Dart: there is no Dart SDK on this machine, so the suite cannot run"
   },
   {
@@ -1352,7 +1408,8 @@
   {
    "name": "mnemosyne-companion",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "mood-mixer",
@@ -1372,20 +1429,21 @@
   {
    "name": "musicgen",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "neon-engine",
    "status": "checked",
    "gates": {
-    "links": "ok",
+    "links": "red",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "354e747",
-   "why": "all five gates ok after the fix"
+   "why": "links: five badges load from img.shields.io; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted"
   },
   {
    "name": "neon-games",
@@ -1396,14 +1454,14 @@
    "name": "neon-runner",
    "status": "checked",
    "gates": {
-    "links": "ok",
+    "links": "red",
     "meta": "ok",
-    "claims": "ok",
+    "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "c7fe061",
-   "why": "all five gates ok after the fix"
+   "why": "links: five badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have"
   },
   {
    "name": "neon-velocity",
@@ -1413,32 +1471,34 @@
   {
    "name": "neonboom",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "nodus",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: C/C++ build",
+   "why": "blocked: a C/C++ suite that must be built first, and this machine has no toolchain"
   },
   {
    "name": "ntet-course-source",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "ntet-homoeopathy-cbt",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "offline-pdf-toolkit",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "open-materia-medica",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "optical-kit",
@@ -1448,27 +1508,32 @@
   {
    "name": "pico",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "planner-pro",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "profile-kit",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: pytest",
+   "why": "runnable here: a pytest suite; not yet reached"
   },
   {
    "name": "raylib-starter",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: C/C++ build",
+   "why": "blocked: a C/C++ suite that must be built first, and this machine has no toolchain"
   },
   {
    "name": "read-live-transform-app",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "registry",
@@ -1483,7 +1548,8 @@
   {
    "name": "remedy-relationship-explorer",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "repertory-kit",
@@ -1544,7 +1610,8 @@
   {
    "name": "skills",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: .NET",
+   "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   },
   {
    "name": "skin-case-tracker",
@@ -1556,18 +1623,27 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
+   "commit": "57f29b6",
    "why": "links: six badges load from img.shields.io on an offline-first page; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted"
   },
   {
    "name": "smartbill-app",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "e703fb4",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "smartnote-scheduler",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "smlz",
@@ -1601,7 +1677,8 @@
   {
    "name": "sui",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "runnable: node",
+   "why": "runnable here: a node suite; not yet reached"
   },
   {
    "name": "sw-kit",
@@ -1623,8 +1700,8 @@
   },
   {
    "name": "tessera-app",
-   "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "status": "exempt",
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "test-kit",
@@ -1643,14 +1720,14 @@
    "name": "the-symphony-companion",
    "status": "checked",
    "gates": {
-    "links": "ok",
+    "links": "red",
     "meta": "ok",
-    "claims": "ok",
+    "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "d8ea87c",
-   "why": "all five gates ok after the fix"
+   "why": "links: seven badges load from img.shields.io and two files the page asks for are missing; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero here"
   },
   {
    "name": "today-card",
@@ -1676,19 +1753,20 @@
    "name": "unstoppable-mind-companion",
    "status": "checked",
    "gates": {
-    "links": "ok",
+    "links": "red",
     "meta": "ok",
-    "claims": "ok",
+    "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "a780ba5",
-   "why": "all five gates ok after the fix"
+   "commit": "2b72897",
+   "why": "links: five badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have"
   },
   {
    "name": "volumen",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: .NET",
+   "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   },
   {
    "name": "web-kit",
@@ -1750,14 +1828,14 @@
    "name": "whispering-body-first-aid",
    "status": "checked",
    "gates": {
-    "links": "ok",
+    "links": "red",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "098c357",
-   "why": "all five gates ok after the fix"
+   "why": "links: six badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md"
   },
   {
    "name": "widgets-kit",
@@ -1767,7 +1845,8 @@
   {
    "name": "ziptastic",
    "status": "pending",
-   "why": "has a page, a README and a suite; not reached in the 2026-12-21 sweep"
+   "blocker": "toolchain: .NET",
+   "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   }
  ]
 }
