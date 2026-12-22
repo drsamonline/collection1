@@ -1,12 +1,12 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
- "checked": 111,
+ "checked": 112,
  "checked_all_green": 77,
  "exempt": 111,
- "pending": 13,
+ "pending": 12,
  "pending_blocked": 12,
- "pending_runnable": 1,
+ "pending_runnable": 0,
  "repos": [
   {
    "name": "APEX",
@@ -1048,9 +1048,16 @@
   },
   {
    "name": "backup",
-   "status": "pending",
-   "blocker": "unfinished",
-   "why": "the suite prints 19 passing assertions and then stops producing output; the run does not terminate inside five minutes, so no total is recorded rather than a guessed one"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "80b0970",
+   "why": "the suite prints 19 passing assertions and then stops at `_run_all(set())`; the location is recorded in docs/SUITE-HANGS-AT-CHECK-20.md and no total is recorded rather than a guessed one"
   },
   {
    "name": "badge-kit",

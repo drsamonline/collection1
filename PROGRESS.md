@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 111 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 112 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **111** — no page, no README, or no suite of its own; the reason is recorded per repository |
-| Run this session | **111** — nineteen batches |
+| Run this session | **112** — twenty batches |
 | Green on all five gates | **77** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **13** — 1 runnable, 12 blocked on a toolchain |
+| Pending | **12** — none runnable, all blocked on a toolchain |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -432,6 +432,32 @@ unbuffered it reaches **19 assertions, all passing**, and then stops — so the 
 not in the import and not in the retention logic. **A better reason is the whole value of a second
 attempt**: "unfinished" tells the next session nothing, "19 assertions then silence" tells it where to
 look.
+
+**Batch twenty: the runnable queue is empty.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| backup | `80b0970` | links (5 checked), meta, docs and assets (12 checked) clean. `claims` **stops at assertion 20** — 19 pass, then no output, killed at 250s and 290s in the same place |
+
+**A location instead of "unfinished".** Yesterday this repository was recorded as "did not finish inside
+200s", which is true and tells the next session nothing. Run unbuffered, the suite prints 19 passing
+assertions and stops at
+
+```python
+rc, out = _run_all(set())
+```
+
+`_run_all` stubs four functions — `all_repos`, `dump_one`, `pick_dumps_repo`, `write_manifest` — and the
+first nineteen assertions go through the same helper and pass. The twentieth differs only in passing an
+empty `failing` set, and it is the one that blocks. So either `main()` reaches something the four stubs do
+not cover on the all-succeed path, or a stub is called with arguments it does not match and the real
+function runs. `docs/SUITE-HANGS-AT-CHECK-20.md` records the last three passing lines and the two ways the
+fix could go — a fifth stub, or a network call removed from that path.
+
+**R1's runnable work is finished.** Every repository this machine can check has been checked: **112 of
+235 (48%)**, 77 of them green on all five gates, 111 exempt with a reason, and the **12 that remain all
+wait for a toolchain** — five .NET, four C/C++, two Rust, one PowerShell. That is the same blocker Part 10
+already records for eleven other tasks, and no amount of batch-running changes it.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
