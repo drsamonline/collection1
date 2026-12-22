@@ -1,12 +1,12 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
- "checked": 97,
- "checked_all_green": 69,
+ "checked": 100,
+ "checked_all_green": 71,
  "exempt": 111,
- "pending": 27,
+ "pending": 24,
  "pending_blocked": 12,
- "pending_runnable": 15,
+ "pending_runnable": 12,
  "repos": [
   {
    "name": "APEX",
@@ -23,9 +23,16 @@
   },
   {
    "name": "All4ONE",
-   "status": "pending",
-   "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached",
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "red",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "ddaac59",
+   "why": "meta: VERSION is 4.3.0 and the changelog's newest heading is 4.1.0; two releases are described nowhere, and only the owner can say what shipped",
    "question": "what shipped in 4.2.0 and 4.3.0? VERSION is 4.3.0 and the changelog's newest heading is 4.1.0"
   },
   {
@@ -458,9 +465,16 @@
   },
   {
    "name": "app-builder",
-   "status": "pending",
-   "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "145345e",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "app-calm-room",
@@ -1431,9 +1445,16 @@
   },
   {
    "name": "lexora",
-   "status": "pending",
-   "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "ceb93fd",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "lm-kit",

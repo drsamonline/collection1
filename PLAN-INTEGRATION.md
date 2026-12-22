@@ -349,7 +349,7 @@ state; this table is the record of where each came from.
 
 **Progress: 56 of 72 closed · 1 in progress (P2-16, four-fifths) · 16 open**
 
-**Coverage: 97 of 235 repositories checked · 111 exempt · 27 pending** — of the 27, **15 are
+**Coverage: 100 of 235 repositories checked · 111 exempt · 24 pending** — of the 24, **12 are
 runnable here and 12 wait for a toolchain this machine does not have**. Derived from
 [`coverage.json`](coverage.json) by `python3 tools/check-progress.py --coverage`, and the plain run
 fails when this line and the file disagree. Part 10.3 defines what finishing R1 means.
@@ -693,7 +693,7 @@ against the wrong denominator.
 
 ### The repositories not run, and why (generated from `coverage.json`)
 
-Part 10.3 asks for a line per repository saying why it was not run. There are 138 of them, so the
+Part 10.3 asks for a line per repository saying why it was not run. There are 135 of them, so the
 lines are generated from [`coverage.json`](coverage.json) rather than typed here, and
 `tools/check-progress.py` fails when this table and that file disagree. **Do not edit this table by
 hand** — change the repository's entry in the file and regenerate.
@@ -811,8 +811,6 @@ hand** — change the repository's entry in the file and regenerate.
 | **weft8-hardware** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **widgets-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **WinPERust** | exempt | no `.html` in the tree, so `links` has nothing to check |
-| **All4ONE** | pending | runnable here: a pytest suite; not yet reached |
-| **app-builder** | pending | runnable here: a pytest suite; not yet reached |
 | **backup** | pending | the gate did not finish inside the sandbox's 200s limit; the run is recorded, not the result |
 | **dailyforge** | pending | runnable here: a node suite; not yet reached |
 | **dashboard** | pending | runnable here: a node suite; not yet reached |
@@ -823,7 +821,6 @@ hand** — change the repository's entry in the file and regenerate.
 | **idle-city-ages-of-growth** | pending | runnable here: a node suite; not yet reached |
 | **KILN** | pending | runnable here: a pytest suite; not yet reached |
 | **knowledge** | pending | runnable here: a pytest suite; not yet reached |
-| **lexora** | pending | runnable here: a pytest suite; not yet reached |
 | **lm-kit** | pending | runnable here: a pytest suite; not yet reached |
 | **lockhtml** | pending | runnable here: a pytest suite; not yet reached |
 | **mnemosyne-companion** | pending | runnable here: a node suite; not yet reached |
