@@ -459,6 +459,31 @@ fix could go — a fifth stub, or a network call removed from that path.
 wait for a toolchain** — five .NET, four C/C++, two Rust, one PowerShell. That is the same blocker Part 10
 already records for eleven other tasks, and no amount of batch-running changes it.
 
+**R3: P2-17's definition of done, measured — and the one point that is not met.**
+
+"Adopted fleet-wide" is a phrase that means whatever the person writing it needs it to mean, which is why
+Part 10 asked for a definition before the box could be ticked. Four points, each measurable:
+
+| # | Done means | Measured | Verdict |
+|---|---|---|---|
+| 1 | every repository that can run the checks has been run, fixed, or recorded with a reason | 112 checked, 77 green, 35 with a named gate red, 111 exempt with a reason, 12 pending all blocked | **met** |
+| 2 | the checks run where the code changes — in CI — not when somebody remembers | **111 of 112 checked repositories have CI; 0 ran gate-kit** | **not met** |
+| 3 | the check has its own tests, and they bite | 64 assertions, every gate run against a deliberately broken repository | **met** |
+| 4 | no gate is green for a reason nobody checked | `coverage.json` requires a blocker on every pending entry and a reason on every red one; the checker fails when the prose disagrees | **met** |
+
+**Criterion 2 is the whole remainder, and it is the one that decides whether any of this survives the next
+commit.** A check run by a sweep is a check that runs once. It is not a coverage problem — coverage is 100%
+of what this machine can check — it is plumbing.
+
+**First tranche shipped.** `gate-kit` `b7c890b` and `badge-kit` `bdf4b0d` run the five checks in
+`test.yml`, pinned to gate-kit's canonical commit like every other cross-repository use. Verified locally
+against a fresh clone at that commit before pushing: 5 of 5 ok in both.
+
+**Why not all 109 at once.** The step is three lines, but `claims` runs the repository's own suite, and a
+suite that cannot install turns a green repository red in CI for a reason nobody can fix from the workflow.
+Three such suites are already recorded. So the order is the kits, then the single-file apps whose suite is
+`node test-node.js` with no install, then the rest as their suites are made runnable.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

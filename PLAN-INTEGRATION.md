@@ -946,3 +946,43 @@ because a `str.replace` that no longer matched did nothing and said nothing. A r
 read from its own git tree — the last commit whose subject is this work — and only what git cannot know
 (a run that changed nothing, a gate left red on purpose, a suite this machine cannot run) is declared.
 The checker caught the drift on the first run after the rewrite, which is what it is for.
+
+---
+
+## Part 12 — R3, P2-17's close-out: a definition of done, measured
+
+Part 10 asked for a definition of done before the box could be ticked, on the grounds that "adopted
+fleet-wide" is the kind of phrase that means whatever the person writing it needs it to mean. Here is the
+definition, and the measurement against it.
+
+| # | Done means | Measured 2026-12-22 | Verdict |
+|---|---|---|---|
+| 1 | Every repository that can run the five checks has been run, fixed, or recorded with a reason | **112 of 235 checked**, 77 green, 35 with a named gate red; **111 exempt** each with a reason; **12 pending, every one blocked on a toolchain** | **met** |
+| 2 | The checks run where the code changes — in CI — not when somebody remembers | **111 of the 112 checked repositories have CI workflows; 0 of them ran gate-kit** | **not met** |
+| 3 | The check has its own tests, and they bite | `node test-node.js` — 64 assertions, every gate run against a deliberately broken repository | **met** |
+| 4 | No gate is green for a reason nobody checked | `coverage.json` requires a blocker on every pending repository, a reason on every red one, and the checker fails when the prose disagrees | **met** |
+
+**P2-17 stays open, and the remainder is now one line instead of "in progress".** Criterion 2 is the
+whole gap: a check run by a sweep is a check that runs once. It is not a coverage problem — the coverage is
+48% of the fleet and 100% of what this machine can check — it is a plumbing problem, and it is the one
+thing that decides whether any of this survives the next commit.
+
+**The first tranche is shipped.** `gate-kit` `b7c890b` and `badge-kit` `bdf4b0d` now run the five checks in
+`test.yml`, pinned to gate-kit's canonical commit like every other cross-repository use in the fleet:
+
+```yaml
+      - name: gate-kit's five checks, on this repository
+        run: |
+          git clone --quiet https://github.com/drsamonline/gate-kit /tmp/gate-kit
+          git -C /tmp/gate-kit checkout --quiet 67be0cae27e2a9bfcc18ffc3583103eb1673131e
+          node /tmp/gate-kit/gate-kit.js links meta claims docs assets
+```
+
+Verified locally against a fresh clone at that commit before either was pushed: 5 of 5 ok in both.
+
+**What the remaining 109 need, and why it is not done in one pass.** The step is three lines, but the
+`claims` gate runs the repository's own suite, and a suite that cannot install (three known: a peer
+conflict with no lockfile, a pnpm workspace, a smoke script with no count) turns a green repository red in
+CI. Adding the step to a repository whose suite cannot run would make CI red for a reason nobody can fix
+from the workflow. So the order is: the kits first (done), then the single-file apps whose suite is
+`node test-node.js` with no install, then the rest as their suites are made runnable.
