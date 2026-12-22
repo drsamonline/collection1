@@ -607,7 +607,8 @@
     "assets": "ok"
    },
    "commit": "3441fce",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": "92f8a23"
   },
   {
    "name": "app-field-kit",
@@ -708,7 +709,8 @@
     "assets": "ok"
    },
    "commit": "35d7786",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": "32119d1"
   },
   {
    "name": "app-mind-kit",
@@ -747,7 +749,8 @@
     "assets": "ok"
    },
    "commit": "29c6d7a",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": "f38492e"
   },
   {
    "name": "app-nearby",
@@ -830,7 +833,8 @@
     "assets": "ok"
    },
    "commit": "d3560d9",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": "cfaacc9"
   },
   {
    "name": "app-panchang",
@@ -905,7 +909,8 @@
     "assets": "ok"
    },
    "commit": "8d0cdb6",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": "5fc9d73"
   },
   {
    "name": "app-rota",
@@ -944,7 +949,8 @@
     "assets": "ok"
    },
    "commit": "777bcba",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": "d101e81"
   },
   {
    "name": "app-story-engine",
@@ -1062,7 +1068,8 @@
   {
    "name": "badge-kit",
    "status": "exempt",
-   "why": "no test suite, so `claims` has nothing to compare a count against"
+   "why": "no test suite, so `claims` has nothing to compare a count against",
+   "ci_gate": "bdf4b0d"
   },
   {
    "name": "base-bench",
@@ -1346,7 +1353,8 @@
   {
    "name": "gate-kit",
    "status": "exempt",
-   "why": "no test suite, so `claims` has nothing to compare a count against"
+   "why": "no test suite, so `claims` has nothing to compare a count against",
+   "ci_gate": "b7c890b"
   },
   {
    "name": "gentle-pediatrics-companion",
@@ -2092,5 +2100,6 @@
    "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   }
  ],
- "owner_questions": 19
+ "owner_questions": 19,
+ "ci_adopted": 8
 }

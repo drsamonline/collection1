@@ -55,6 +55,7 @@ def counted(data: dict) -> dict[str, int]:
         "pending_blocked": len(blocked),
         "pending_runnable": len(pending) - len(blocked),
         "owner_questions": sum(1 for r in repos if r.get("question")),
+        "ci_adopted": sum(1 for r in repos if r.get("ci_gate")),
     }
 
 
@@ -130,7 +131,8 @@ def main(argv: list[str]) -> int:
     print(f"build-coverage: {real['fleet']} repositories, {real['checked']} checked "
           f"({real['checked_all_green']} all green), {real['exempt']} exempt, "
           f"{real['pending']} pending ({real['pending_runnable']} runnable, "
-          f"{real['pending_blocked']} blocked), {real['owner_questions']} questions")
+          f"{real['pending_blocked']} blocked), {real['owner_questions']} questions, "
+          f"{real['ci_adopted']} running the checks in CI")
     if "--check" in argv:
         return 0
     QUESTIONS.write_text(render(data), encoding="utf-8")

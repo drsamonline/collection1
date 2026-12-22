@@ -484,6 +484,32 @@ suite that cannot install turns a green repository red in CI for a reason nobody
 Three such suites are already recorded. So the order is the kits, then the single-file apps whose suite is
 `node test-node.js` with no install, then the rest as their suites are made runnable.
 
+**R3's remainder, first tranche: 8 of 112 run the checks in CI.**
+
+| Repository | Commit | Shape |
+|---|---|---|
+| gate-kit | `b7c890b` | a step appended to the existing test job — its own suite needs no install |
+| badge-kit | `bdf4b0d` | same |
+| app-repair | `5fc9d73` | a **self-contained job**: own checkout, own `npm install`, gate-kit cloned and pinned at `67be0ca` |
+| app-stethoscope | `d101e81` | same |
+| app-esoteric | `92f8a23` | same |
+| app-memory-palace | `32119d1` | same |
+| app-palimpsest | `cfaacc9` | same |
+| app-monitor | `f38492e` | same |
+
+**The job is additive on purpose.** Appending a step to the existing test job would have been three lines,
+but it would have put the gate's fate in the hands of whatever that job's environment happens to be. A
+separate job with its own install cannot be broken by a change to the test job, and cannot break it.
+
+**Every one was verified by running exactly what the job runs**, locally, before it was pushed: `npm
+install --no-audit --no-fund` then `node gate-kit.js links meta claims docs assets` — exit 0, 5 of 5 ok in
+all six.
+
+**And the figure is now derived.** `coverage.json` carries `ci_gate` on each adopter, and
+`tools/build-coverage.py` prints *8 running the checks in CI* beside the coverage numbers. The next session
+reads it off the record rather than counting workflows by hand — which is the whole reason the coverage
+figure was moved into that file in the first place.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

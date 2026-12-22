@@ -958,7 +958,7 @@ definition, and the measurement against it.
 | # | Done means | Measured 2026-12-22 | Verdict |
 |---|---|---|---|
 | 1 | Every repository that can run the five checks has been run, fixed, or recorded with a reason | **112 of 235 checked**, 77 green, 35 with a named gate red; **111 exempt** each with a reason; **12 pending, every one blocked on a toolchain** | **met** |
-| 2 | The checks run where the code changes — in CI — not when somebody remembers | **111 of the 112 checked repositories have CI workflows; 0 of them ran gate-kit** | **not met** |
+| 2 | The checks run where the code changes — in CI — not when somebody remembers | **111 of the 112 checked repositories have CI workflows; 8 of the 112 now run gate-kit** (0 when this was measured) | **not met — 8 of 112** |
 | 3 | The check has its own tests, and they bite | `node test-node.js` — 64 assertions, every gate run against a deliberately broken repository | **met** |
 | 4 | No gate is green for a reason nobody checked | `coverage.json` requires a blocker on every pending repository, a reason on every red one, and the checker fails when the prose disagrees | **met** |
 
@@ -967,7 +967,10 @@ whole gap: a check run by a sweep is a check that runs once. It is not a coverag
 48% of the fleet and 100% of what this machine can check — it is a plumbing problem, and it is the one
 thing that decides whether any of this survives the next commit.
 
-**The first tranche is shipped.** `gate-kit` `b7c890b` and `badge-kit` `bdf4b0d` now run the five checks in
+**The first tranche is shipped: 8 of 112.** `gate-kit` `b7c890b`, `badge-kit` `bdf4b0d`, and the six
+single-file apps whose suite is a plain `node test-node.js` — `app-repair` `5fc9d73`,
+`app-stethoscope` `d101e81`, `app-esoteric` `92f8a23`, `app-memory-palace` `32119d1`,
+`app-palimpsest` `cfaacc9`, `app-monitor` `f38492e`. The kits run the five checks in
 `test.yml`, pinned to gate-kit's canonical commit like every other cross-repository use in the fleet:
 
 ```yaml
@@ -980,7 +983,11 @@ thing that decides whether any of this survives the next commit.
 
 Verified locally against a fresh clone at that commit before either was pushed: 5 of 5 ok in both.
 
-**What the remaining 109 need, and why it is not done in one pass.** The step is three lines, but the
+**The count is derived, not written down.** `coverage.json` carries `ci_gate` on every adopter and
+`python3 tools/build-coverage.py` prints the figure — *8 running the checks in CI* — so the next session
+reads the number off the record instead of re-counting workflows by hand.
+
+**What the remaining 104 need, and why it is not done in one pass.** The step is three lines, but the
 `claims` gate runs the repository's own suite, and a suite that cannot install (three known: a peer
 conflict with no lockfile, a pnpm workspace, a smoke script with no count) turns a green repository red in
 CI. Adding the step to a repository whose suite cannot run would make CI red for a reason nobody can fix
