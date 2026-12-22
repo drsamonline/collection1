@@ -33,7 +33,7 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 |---|---|---|
 | R1 | **Coverage sweep — done as far as this machine allows**: 112 checked, 111 exempt with a reason, 12 blocked on a toolchain, **0 runnable** | none — see Part 12 |
 | R2 | **P2-16 keygen**: a signing key inside a `workflow_dispatch` build artifact | **owner token** (branch protection is 403) |
-| R3 | **P2-17 close-out — done**: a four-point definition of done, measured; **one point is not met** and it is the whole remainder (Part 12) | none |
+| R3 | **P2-17 close-out — done**: a four-point definition of done, measured; **one point is not met** — the checks run in **39 of the 112** checked repositories plus both kits, against 0 when it was measured (Part 12) | none |
 | R4 | P2-18 tail: four apps with no service worker | partly owner |
 | R5 | P1-16 remaining ports (nodus, sorex, volumen, The_Browser) | C/C++ toolchain |
 | R6 | P1-15 volumen vs webclaw | C/C++ + 20 pages |

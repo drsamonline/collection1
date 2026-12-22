@@ -510,6 +510,26 @@ all six.
 reads it off the record rather than counting workflows by hand — which is the whole reason the coverage
 figure was moved into that file in the first place.
 
+**CI tranches two, three and four: 39 of the 112, plus both kits.**
+
+| Tranche | Repositories | Verification |
+|---|---|---|
+| 1 | `gate-kit` `b7c890b`, `badge-kit` `bdf4b0d`, and six apps (`app-repair` … `app-monitor`) | local run of exactly what the job runs |
+| 2 | twelve apps, `app-argue` `16dc9f5` … `app-hearth` `658e459` | same |
+| 3 | twelve more, `app-ledger` `4e0ea73` … `app-quorum` `b912b6a` | same |
+| 4 | nine, `app-rally` `86487ad` … `Nived` `591de7d` | same |
+
+**Every one verified before it was pushed**, by running the job's own two commands locally: `npm install
+--no-audit --no-fund` then `node gate-kit.js links meta claims docs assets`. All exit 0, 5 of 5 ok. That
+is not the same as seeing the job run on GitHub, and it is not claimed to be — but it is the same commands
+on the same tree.
+
+**The figure is now read from the workflow files, not from a list.** `tools/build-coverage.py` looks for
+`gate-kit` in each repository's `.github/workflows/`, so adoption is derived the way coverage is. It is
+**conservative by construction**: a repository whose tree is not present locally counts as not adopted, so
+the number can understate and never overstate. That is why it reads 39 rather than 41 — `gate-kit` and
+`badge-kit` themselves live outside the fleet directory.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

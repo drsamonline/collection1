@@ -46,7 +46,8 @@
     "assets": "ok"
    },
    "commit": "525b29e",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "CLDR",
@@ -223,7 +224,8 @@
     "assets": "ok"
    },
    "commit": "1c3c359",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "OMI",
@@ -428,7 +430,8 @@
     "assets": "ok"
    },
    "commit": "1709954",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-attention",
@@ -441,7 +444,8 @@
     "assets": "ok"
    },
    "commit": "1a1ccb3",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-babel",
@@ -454,7 +458,8 @@
     "assets": "ok"
    },
    "commit": "670e8cd",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-belief",
@@ -467,7 +472,8 @@
     "assets": "ok"
    },
    "commit": "bab81a0",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-builder",
@@ -493,7 +499,8 @@
     "assets": "ok"
    },
    "commit": "6910948",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-carrier",
@@ -506,7 +513,8 @@
     "assets": "ok"
    },
    "commit": "8c9e27e",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-claim",
@@ -519,7 +527,8 @@
     "assets": "ok"
    },
    "commit": "de5544b",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-clip-loom",
@@ -550,7 +559,8 @@
     "assets": "ok"
    },
    "commit": "c5013a1",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-decay",
@@ -563,7 +573,8 @@
     "assets": "ok"
    },
    "commit": "9832957",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-doc-diff",
@@ -576,7 +587,8 @@
     "assets": "ok"
    },
    "commit": "b975baf",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-encrypted-case-log",
@@ -608,7 +620,7 @@
    },
    "commit": "3441fce",
    "why": "all five gates ok after the fix",
-   "ci_gate": "92f8a23"
+   "ci_gate": true
   },
   {
    "name": "app-field-kit",
@@ -621,7 +633,8 @@
     "assets": "ok"
    },
    "commit": "827947e",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-hearth",
@@ -634,7 +647,8 @@
     "assets": "ok"
    },
    "commit": "3143a7f",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-image-toolkit",
@@ -670,7 +684,8 @@
     "assets": "ok"
    },
    "commit": "24a7fc7",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-mail-merge",
@@ -683,7 +698,8 @@
     "assets": "ok"
    },
    "commit": "f0ef3b4",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-memory",
@@ -696,7 +712,8 @@
     "assets": "ok"
    },
    "commit": "528d519",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-memory-palace",
@@ -710,7 +727,7 @@
    },
    "commit": "35d7786",
    "why": "all five gates ok after the fix",
-   "ci_gate": "32119d1"
+   "ci_gate": true
   },
   {
    "name": "app-mind-kit",
@@ -723,7 +740,8 @@
     "assets": "ok"
    },
    "commit": "dfd55d1",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-minutes",
@@ -736,7 +754,8 @@
     "assets": "ok"
    },
    "commit": "975aba9",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-monitor",
@@ -750,7 +769,7 @@
    },
    "commit": "29c6d7a",
    "why": "all five gates ok after the fix",
-   "ci_gate": "f38492e"
+   "ci_gate": true
   },
   {
    "name": "app-nearby",
@@ -763,7 +782,8 @@
     "assets": "ok"
    },
    "commit": "a20fce9",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-nest",
@@ -776,7 +796,8 @@
     "assets": "ok"
    },
    "commit": "b632af5",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-opd-register",
@@ -802,7 +823,8 @@
     "assets": "ok"
    },
    "commit": "5cf9af7",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-oracle",
@@ -815,7 +837,8 @@
     "assets": "ok"
    },
    "commit": "385b6d5",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-organon-reader",
@@ -834,7 +857,7 @@
    },
    "commit": "d3560d9",
    "why": "all five gates ok after the fix",
-   "ci_gate": "cfaacc9"
+   "ci_gate": true
   },
   {
    "name": "app-panchang",
@@ -852,7 +875,8 @@
     "assets": "ok"
    },
    "commit": "f3dbf47",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-paperwork",
@@ -865,7 +889,8 @@
     "assets": "ok"
    },
    "commit": "f8d9ab5",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-poets-studio",
@@ -883,7 +908,8 @@
     "assets": "ok"
    },
    "commit": "8fa3c4c",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-rally",
@@ -896,7 +922,8 @@
     "assets": "ok"
    },
    "commit": "63f112d",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-repair",
@@ -910,7 +937,7 @@
    },
    "commit": "8d0cdb6",
    "why": "all five gates ok after the fix",
-   "ci_gate": "5fc9d73"
+   "ci_gate": true
   },
   {
    "name": "app-rota",
@@ -923,7 +950,8 @@
     "assets": "ok"
    },
    "commit": "6af91a9",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-semaphore",
@@ -936,7 +964,8 @@
     "assets": "ok"
    },
    "commit": "16f2822",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-stethoscope",
@@ -950,7 +979,7 @@
    },
    "commit": "777bcba",
    "why": "all five gates ok after the fix",
-   "ci_gate": "d101e81"
+   "ci_gate": true
   },
   {
    "name": "app-story-engine",
@@ -968,7 +997,8 @@
     "assets": "ok"
    },
    "commit": "1d02773",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-sundial",
@@ -981,7 +1011,8 @@
     "assets": "ok"
    },
    "commit": "8329ddf",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-symbiote",
@@ -994,7 +1025,8 @@
     "assets": "ok"
    },
    "commit": "72c7c82",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-thermals",
@@ -1012,7 +1044,8 @@
     "assets": "ok"
    },
    "commit": "59783fa",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-weft-puzzles",
@@ -1068,8 +1101,7 @@
   {
    "name": "badge-kit",
    "status": "exempt",
-   "why": "no test suite, so `claims` has nothing to compare a count against",
-   "ci_gate": "bdf4b0d"
+   "why": "no test suite, so `claims` has nothing to compare a count against"
   },
   {
    "name": "base-bench",
@@ -1353,8 +1385,7 @@
   {
    "name": "gate-kit",
    "status": "exempt",
-   "why": "no test suite, so `claims` has nothing to compare a count against",
-   "ci_gate": "b7c890b"
+   "why": "no test suite, so `claims` has nothing to compare a count against"
   },
   {
    "name": "gentle-pediatrics-companion",
@@ -2101,5 +2132,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 8
+ "ci_adopted": 39
 }
