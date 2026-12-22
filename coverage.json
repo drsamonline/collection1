@@ -1,12 +1,12 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
- "checked": 100,
- "checked_all_green": 71,
+ "checked": 109,
+ "checked_all_green": 76,
  "exempt": 111,
- "pending": 24,
+ "pending": 15,
  "pending_blocked": 12,
- "pending_runnable": 12,
+ "pending_runnable": 3,
  "repos": [
   {
    "name": "APEX",
@@ -170,9 +170,15 @@
   },
   {
    "name": "KILN",
-   "status": "pending",
-   "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
   },
   {
    "name": "LARGE_GLOBE",
@@ -1169,9 +1175,16 @@
   },
   {
    "name": "dailyforge",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: a pnpm workspace: `npm install` refuses `workspace:*` with EUNSUPPORTEDPROTOCOL, and this sandbox has no pnpm; the suite needs vitest"
   },
   {
    "name": "dance-fight",
@@ -1180,9 +1193,16 @@
   },
   {
    "name": "dashboard",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "721efdf",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "data-workbench",
@@ -1291,9 +1311,15 @@
   },
   {
    "name": "forge",
-   "status": "pending",
-   "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
   },
   {
    "name": "form-kit",
@@ -1378,9 +1404,16 @@
   },
   {
    "name": "idle-city-ages-of-growth",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "65f1ad1",
+   "why": "links: seven badges off-origin; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here"
   },
   {
    "name": "keygen",
@@ -1422,9 +1455,15 @@
   },
   {
    "name": "knowledge",
-   "status": "pending",
-   "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
   },
   {
    "name": "kosh",
@@ -1458,9 +1497,16 @@
   },
   {
    "name": "lm-kit",
-   "status": "pending",
-   "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: `tests/test_tools.py` is a smoke script that prints `all checks passed` and no count, and exits 2 when a check is skipped because torch is absent"
   },
   {
    "name": "local-first-tools",
@@ -1511,9 +1557,16 @@
   },
   {
    "name": "mnemosyne-companion",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "9869b48",
+   "why": "links: five badges off-origin; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here"
   },
   {
    "name": "mood-mixer",
@@ -1629,9 +1682,15 @@
   },
   {
    "name": "pico",
-   "status": "pending",
-   "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "why": "all five gates already ok; nothing changed"
   },
   {
    "name": "planner-pro",

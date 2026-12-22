@@ -349,7 +349,7 @@ state; this table is the record of where each came from.
 
 **Progress: 56 of 72 closed · 1 in progress (P2-16, four-fifths) · 16 open**
 
-**Coverage: 100 of 235 repositories checked · 111 exempt · 24 pending** — of the 24, **12 are
+**Coverage: 109 of 235 repositories checked · 111 exempt · 15 pending** — of the 15, **3 are
 runnable here and 12 wait for a toolchain this machine does not have**. Derived from
 [`coverage.json`](coverage.json) by `python3 tools/check-progress.py --coverage`, and the plain run
 fails when this line and the file disagree. Part 10.3 defines what finishing R1 means.
@@ -693,7 +693,7 @@ against the wrong denominator.
 
 ### The repositories not run, and why (generated from `coverage.json`)
 
-Part 10.3 asks for a line per repository saying why it was not run. There are 135 of them, so the
+Part 10.3 asks for a line per repository saying why it was not run. There are 126 of them, so the
 lines are generated from [`coverage.json`](coverage.json) rather than typed here, and
 `tools/check-progress.py` fails when this table and that file disagree. **Do not edit this table by
 hand** — change the repository's entry in the file and regenerate.
@@ -812,22 +812,13 @@ hand** — change the repository's entry in the file and regenerate.
 | **widgets-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **WinPERust** | exempt | no `.html` in the tree, so `links` has nothing to check |
 | **backup** | pending | the gate did not finish inside the sandbox's 200s limit; the run is recorded, not the result |
-| **dailyforge** | pending | runnable here: a node suite; not yet reached |
-| **dashboard** | pending | runnable here: a node suite; not yet reached |
-| **forge** | pending | runnable here: a pytest suite; not yet reached |
 | **HCS** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
 | **heavenzip** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
 | **HMS** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
-| **idle-city-ages-of-growth** | pending | runnable here: a node suite; not yet reached |
-| **KILN** | pending | runnable here: a pytest suite; not yet reached |
-| **knowledge** | pending | runnable here: a pytest suite; not yet reached |
-| **lm-kit** | pending | runnable here: a pytest suite; not yet reached |
 | **lockhtml** | pending | runnable here: a pytest suite; not yet reached |
-| **mnemosyne-companion** | pending | runnable here: a node suite; not yet reached |
 | **NEO** | pending | blocked: a Rust suite, and this machine has no `cargo` |
 | **NIDHI** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
 | **nodus** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
-| **pico** | pending | runnable here: a pytest suite; not yet reached |
 | **profile-kit** | pending | runnable here: a pytest suite; not yet reached |
 | **raylib-starter** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
 | **skills** | pending | blocked: a .NET suite, and this machine has no `dotnet` |

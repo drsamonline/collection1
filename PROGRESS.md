@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 100 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 109 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **111** — no page, no README, or no suite of its own; the reason is recorded per repository |
-| Run this session | **100** — seventeen batches |
-| Green on all five gates | **71** |
+| Run this session | **109** — eighteen batches |
+| Green on all five gates | **76** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **24** — 12 runnable, 12 blocked on a toolchain |
+| Pending | **15** — 3 runnable, 12 blocked on a toolchain |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -391,6 +391,27 @@ nothing in the repository was changed to make the failures go away.**
 **And `All4ONE` is the first repository where the gate is red on a fact only the owner has.** Two
 releases are described nowhere. Writing changelog entries for work I cannot see would be inventing a
 record; bumping `VERSION` down would be deleting one. The question is in `OWNER-QUESTIONS.md`.
+
+**Batch eighteen: two repositories whose suite cannot start at all.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| dashboard | `721efdf` | the Tests section stated no count |
+| idle-city-ages-of-growth | `65f1ad1` | seven badges off-origin; `claims` red, `test-node.js` exits non-zero |
+| mnemosyne-companion | `9869b48` | five badges off-origin; `claims` red, same |
+| dailyforge | — | **a pnpm workspace**: `npm install` refuses `workspace:*` with EUNSUPPORTEDPROTOCOL, and this sandbox has no pnpm, so vitest cannot be installed |
+| lm-kit | — | `tests/test_tools.py` is a **smoke script, not a pytest suite**: it prints `all checks passed` and no count, and exits **2** when a check is skipped because torch is absent |
+| pico, KILN, forge, knowledge | — | already green; nothing changed |
+
+**Two of these are the same defect as `smartnote-scheduler`, and it is worth naming as a class.** Three
+repositories now cannot run their own suite from a clean checkout, each for a different reason — a peer
+conflict with no lockfile, a pnpm workspace npm cannot read, and a smoke script that reports "all checks
+passed" in words no checker can count. **A suite nobody can run is a claim nobody can check**, which is
+the whole subject of this plan.
+
+`lm-kit`'s exit code deserves its own line: the script exits **2** when it skips a check because torch is
+not installed, so on a machine without torch the suite reports a failure it did not have. That is the
+environment being reported as the repository — the same mistake `claims` made about typst in P2-17.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
