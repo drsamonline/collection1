@@ -1699,7 +1699,8 @@
     "assets": "ok"
    },
    "commit": "73aef52",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "nodus",
@@ -1868,7 +1869,8 @@
     "assets": "ok"
    },
    "commit": "e10a7d0",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "skills",
@@ -1927,7 +1929,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "sorex",
@@ -1993,7 +1996,8 @@
     "assets": "ok"
    },
    "commit": "b75f38d",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "the-symphony-companion",
@@ -2059,7 +2063,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "weft8-classroom",
@@ -2072,7 +2077,8 @@
     "assets": "ok"
    },
    "commit": "e15d2fd",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "weft8-compare",
@@ -2085,7 +2091,8 @@
     "assets": "ok"
    },
    "commit": "35b18da",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "weft8-hardware",
@@ -2103,7 +2110,8 @@
     "assets": "ok"
    },
    "commit": "f01a8cc",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "whispering-body-first-aid",
@@ -2132,5 +2140,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 39
+ "ci_adopted": 47
 }

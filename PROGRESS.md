@@ -530,6 +530,30 @@ on the same tree.
 the number can understate and never overstate. That is why it reads 39 rather than 41 — `gate-kit` and
 `badge-kit` themselves live outside the fleet directory.
 
+**CI tranche five: eight repositories, three of them with no install at all.**
+
+| Repository | Commit | Job shape |
+|---|---|---|
+| smlz | `c074bf4` | install + checks, in `test.yml` — not in `build-apps.yml`, `codeql.yml`, `pages.yml` or `release.yml` |
+| weft8-kit | `4fe82ea` | same |
+| weft8-compare | `867dc2d` | same |
+| weft8-classroom | `b51f0cc` | same |
+| neonboom | `a4741cf` | same |
+| web-kit | `d51b54c` | **no install step** |
+| test-kit | `c3d92ec` | **no install step** |
+| search-kit | `a733e08` | **no install step** |
+
+**Two decisions in this tranche, both worth naming.**
+
+*Which workflow.* Five of these have seven workflows each. The job went into `test.yml` — the one that runs
+the suite — and not into `build-apps.yml`, `codeql.yml`, `pages.yml` or `release.yml`, because a gate that
+fails inside a release job would block a release for a documentation reason.
+
+*Whether to install.* Three of them need nothing: their suite is a plain `node test-node.js`. That was
+**proved rather than assumed** — the five checks were run with `node_modules` moved out of the way first,
+and only the three that passed were given a job with no install step. The other five failed that test and
+got the install, which is the honest order: measure, then choose.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
