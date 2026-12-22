@@ -10,6 +10,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | Tasks | **56 of 72 closed** (55 shipped + 1 cancelled), 16 open |
 | Phase split | P0 13/13 · P1 26/35 · P2 14/20 · P3 3/4 |
 | The count gate | `python3 tools/check-progress.py` — derives every count from Part 4's checkboxes and refuses to let the three documents disagree |
+| Coverage | `coverage.json` — one line per repository; `python3 tools/build-coverage.py` renders and verifies it |
+| Waiting on you | [`OWNER-QUESTIONS.md`](OWNER-QUESTIONS.md) — **19 open**, rendered from the `question` field, never typed |
 | Fleet | **235 repositories** |
 | Checked by `gate-kit` | **97 (41%)** — derived from `coverage.json` |
 | Not run | **138** — 111 exempt with a reason, 27 pending (15 runnable, 12 blocked) |

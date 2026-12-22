@@ -210,6 +210,36 @@ def coverage_check(data: dict, plan: str, state: str) -> list[str]:
     #    same repositories. A table that drifts from the record is the defect this whole
     #    exercise is about, one level up.
     bad.extend(_not_run_table(plan, repos))
+
+    # 5. OWNER-QUESTIONS.md is rendered from the `question` field, so the two must name the same
+    #    repositories. A list of what is waiting on the owner that drifts from the record is worse than
+    #    no list: it tells him the queue is shorter than it is.
+    bad.extend(_questions_file(repos))
+    return bad
+
+
+QUESTIONS = ROOT / "OWNER-QUESTIONS.md"
+QUESTION_ROW = re.compile(r"^\| \d+ \| \*\*(?P<name>[^*]+)\*\* \|")
+
+
+def _questions_file(repos: list[dict]) -> list[str]:
+    expected = {r["name"] for r in repos if r.get("question")}
+    if not QUESTIONS.exists():
+        return ["OWNER-QUESTIONS.md is missing; run `python3 tools/build-coverage.py`"]
+    listed = set()
+    for line in QUESTIONS.read_text(encoding="utf-8").splitlines():
+        m = QUESTION_ROW.match(line)
+        if m:
+            listed.add(m["name"])
+    bad: list[str] = []
+    missing = sorted(expected - listed)
+    extra = sorted(listed - expected)
+    if missing:
+        bad.append(f"OWNER-QUESTIONS.md omits {len(missing)} question(s) coverage.json holds "
+                   f"(first: {', '.join(missing[:3])}) — run `python3 tools/build-coverage.py`")
+    if extra:
+        bad.append(f"OWNER-QUESTIONS.md names {len(extra)} repository(ies) with no question in "
+                   f"coverage.json (first: {', '.join(extra[:3])})")
     return bad
 
 
@@ -386,6 +416,23 @@ def self_test() -> int:
         ok = bool(broke)
         print(("PASS  " if ok else "FAIL  ") + "coverage: " + name + ("" if ok else "  (the checker did not notice)"))
         failures += 0 if ok else 1
+
+    # The owner-questions list is a file, not a string, so this case mutates the file itself. A case
+    # that only mutates a string it was handed is the mutation-that-does-nothing this file already
+    # carries a fix for: it looks exactly like a check that cannot catch anything.
+    real = globals()["QUESTIONS"]
+    tmp = Path(str(real) + ".selftest")
+    tmp.write_text(real.read_text(encoding="utf-8").split("| 1 |")[0], encoding="utf-8")
+    globals()["QUESTIONS"] = tmp
+    try:
+        broke = coverage_check(coverage(), plan, state)
+        ok = any("OWNER-QUESTIONS.md omits" in b for b in broke)
+    finally:
+        globals()["QUESTIONS"] = real
+        tmp.unlink(missing_ok=True)
+    print(("PASS  " if ok else "FAIL  ") + "coverage: an owner-questions list that lost a row"
+          + ("" if ok else "  (the checker did not notice)"))
+    failures += 0 if ok else 1
 
     print("\nself-test ok — the checker bites" if not failures else f"\n{failures} case(s) failed")
     return 1 if failures else 0

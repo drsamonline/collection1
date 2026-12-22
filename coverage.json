@@ -25,7 +25,8 @@
    "name": "All4ONE",
    "status": "pending",
    "blocker": "runnable: pytest",
-   "why": "runnable here: a pytest suite; not yet reached"
+   "why": "runnable here: a pytest suite; not yet reached",
+   "question": "what shipped in 4.2.0 and 4.3.0? VERSION is 4.3.0 and the changelog's newest heading is 4.1.0"
   },
   {
    "name": "BLINKTRANSFER",
@@ -395,7 +396,8 @@
     "assets": "ok"
    },
    "commit": "c9b347f",
-   "why": "links: docs/debate/index.html asks for badges/build.svg and the tree does not have it; the options are recorded in docs/MISSING-BADGE.md rather than a build status invented; claims: TypeScript: the suite has no runner on this machine"
+   "why": "links: docs/debate/index.html asks for badges/build.svg and the tree does not have it; the options are recorded in docs/MISSING-BADGE.md rather than a build status invented; claims: TypeScript: the suite has no runner on this machine",
+   "question": "what should step 1 of the debate diagram say, given that no build status was measured?"
   },
   {
    "name": "ambient-sound-studio",
@@ -1064,7 +1066,8 @@
     "assets": "ok"
    },
    "commit": null,
-   "why": "claims: the self-test drives the built page, the build output is not committed, and `npm run build` rewrites a tracked file; the count cannot be verified from a clean clone"
+   "why": "claims: the self-test drives the built page, the build output is not committed, and `npm run build` rewrites a tracked file; the count cannot be verified from a clean clone",
+   "question": "build the page in CI before the self-test, or commit the built page? The build also rewrites a tracked file"
   },
   {
    "name": "boericke-repertory",
@@ -1074,7 +1077,8 @@
   {
    "name": "book-kit",
    "status": "exempt",
-   "why": "no test suite, so `claims` has nothing to compare a count against"
+   "why": "no test suite, so `claims` has nothing to compare a count against",
+   "question": "what are `concept.svg`, `support-portrait.jpg` and `upi-qr.svg`, and under what licence? They are declared `unverified`, which the assets gate refuses"
   },
   {
    "name": "canteen-lan",
@@ -1189,7 +1193,8 @@
   {
    "name": "drsohil-site",
    "status": "exempt",
-   "why": "no `.html` in the tree, so `links` has nothing to check"
+   "why": "no `.html` in the tree, so `links` has nothing to check",
+   "question": "which LICENSE, and which TypeScript runner? The repository carries no licence file and its `.test.ts` files have no runner"
   },
   {
    "name": "dumps",
@@ -1331,7 +1336,8 @@
     "assets": "ok"
    },
    "commit": "073dc63",
-   "why": "links: docs/play and landing are copies whose relative links point at the repository root: 27 references across 3 pages, recorded in docs/STALE-COPY-links.md rather than rewritten, because whether they are built or hand-copied decides where the fix belongs"
+   "why": "links: docs/play and landing are copies whose relative links point at the repository root: 27 references across 3 pages, recorded in docs/STALE-COPY-links.md rather than rewritten, because whether they are built or hand-copied decides where the fix belongs",
+   "question": "is `docs/play/` and `landing/` built from a source or hand-copied? It decides where the 27-reference link fix belongs"
   },
   {
    "name": "homoeopathic-materia-medica-repertory-json",
@@ -1365,7 +1371,8 @@
   {
    "name": "keygen",
    "status": "exempt",
-   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against",
+   "question": "an admin token for branch protection \u2014 this token gets 403 on the protection API"
   },
   {
    "name": "kinemorph",
@@ -1378,7 +1385,8 @@
     "assets": "ok"
    },
    "commit": "d56250f",
-   "why": "links: 14 references across 5 pages: the docs/play copy's relative links point at the repository root; recorded in docs/STALE-COPY-links.md; claims: the page the suite drives is one of those copies"
+   "why": "links: 14 references across 5 pages: the docs/play copy's relative links point at the repository root; recorded in docs/STALE-COPY-links.md; claims: the page the suite drives is one of those copies",
+   "question": "is `docs/play/` built from a source or hand-copied? It decides where the 14-reference link fix belongs"
   },
   {
    "name": "kinemotif",
@@ -1512,7 +1520,8 @@
     "assets": "ok"
    },
    "commit": "e4c8844",
-   "why": "links: 7 references across 2 pages: the docs/play copy's relative links point at the repository root; recorded in docs/OFF-ORIGIN-BADGES.md"
+   "why": "links: 7 references across 2 pages: the docs/play copy's relative links point at the repository root; recorded in docs/OFF-ORIGIN-BADGES.md",
+   "question": "is `docs/play/` built from a source or hand-copied? It decides where the 7-reference link fix belongs"
   },
   {
    "name": "neon-engine",
@@ -1525,7 +1534,8 @@
     "assets": "ok"
    },
    "commit": "354e747",
-   "why": "links: five badges load from img.shields.io; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted"
+   "why": "links: five badges load from img.shields.io; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted",
+   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
   },
   {
    "name": "neon-games",
@@ -1543,7 +1553,8 @@
     "assets": "ok"
    },
    "commit": "c7fe061",
-   "why": "links: five badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have"
+   "why": "links: five badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have",
+   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
   },
   {
    "name": "neon-velocity",
@@ -1587,7 +1598,8 @@
   {
    "name": "open-materia-medica",
    "status": "exempt",
-   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check",
+   "question": "is the root `remedies/` a leftover or the source of a build? `docs/STALE-COPY-remedies.md` sets out both readings, and 15,140 references depend on the answer"
   },
   {
    "name": "optical-kit",
@@ -1611,7 +1623,8 @@
     "assets": "ok"
    },
    "commit": "e1a3fac",
-   "why": "links: 15 references across 2 pages: the docs/play copy's relative links point at the repository root; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here"
+   "why": "links: 15 references across 2 pages: the docs/play copy's relative links point at the repository root; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here",
+   "question": "is `docs/play/` built from a source or hand-copied? It decides where the 15-reference link fix belongs"
   },
   {
    "name": "profile-kit",
@@ -1659,7 +1672,8 @@
     "assets": "ok"
    },
    "commit": "61ff6d6",
-   "why": "links: five badges off-origin and two files the page asks for are missing; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here"
+   "why": "links: five badges off-origin and two files the page asks for are missing; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here",
+   "question": "which two files does `docs/index.html` mean, and should the five badges be drawn locally?"
   },
   {
    "name": "repertory-kit",
@@ -1734,7 +1748,8 @@
     "assets": "ok"
    },
    "commit": "57f29b6",
-   "why": "links: six badges load from img.shields.io on an offline-first page; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted"
+   "why": "links: six badges load from img.shields.io on an offline-first page; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted",
+   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
   },
   {
    "name": "smartbill-app",
@@ -1760,7 +1775,8 @@
     "assets": "ok"
    },
    "commit": null,
-   "why": "claims: the dependency tree cannot be installed from a clean checkout: `npm install` fails ERESOLVE, vite ^7.1.7 against @builder.io/vite-plugin-jsx-loc requiring vite ^4 or ^5, and there is no lockfile; the suite needs vitest"
+   "why": "claims: the dependency tree cannot be installed from a clean checkout: `npm install` fails ERESOLVE, vite ^7.1.7 against @builder.io/vite-plugin-jsx-loc requiring vite ^4 or ^5, and there is no lockfile; the suite needs vitest",
+   "question": "pin vite to 5, add `legacy-peer-deps`, or commit a lockfile? The suite cannot install without one of the three"
   },
   {
    "name": "smlz",
@@ -1851,7 +1867,8 @@
     "assets": "ok"
    },
    "commit": "d8ea87c",
-   "why": "links: seven badges load from img.shields.io and two files the page asks for are missing; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero here"
+   "why": "links: seven badges load from img.shields.io and two files the page asks for are missing; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero here",
+   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json \u2014 and say what the two files the page asks for should be"
   },
   {
    "name": "today-card",
@@ -1884,7 +1901,8 @@
     "assets": "ok"
    },
    "commit": "2b72897",
-   "why": "links: five badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have"
+   "why": "links: five badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have",
+   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
   },
   {
    "name": "volumen",
@@ -1959,7 +1977,8 @@
     "assets": "ok"
    },
    "commit": "098c357",
-   "why": "links: six badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md"
+   "why": "links: six badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md",
+   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
   },
   {
    "name": "widgets-kit",
@@ -1972,5 +1991,6 @@
    "blocker": "toolchain: .NET",
    "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   }
- ]
+ ],
+ "owner_questions": 19
 }
