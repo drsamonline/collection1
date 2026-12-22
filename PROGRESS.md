@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 109 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 111 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **111** — no page, no README, or no suite of its own; the reason is recorded per repository |
-| Run this session | **109** — eighteen batches |
-| Green on all five gates | **76** |
+| Run this session | **111** — nineteen batches |
+| Green on all five gates | **77** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **15** — 3 runnable, 12 blocked on a toolchain |
+| Pending | **13** — 1 runnable, 12 blocked on a toolchain |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -412,6 +412,26 @@ the whole subject of this plan.
 `lm-kit`'s exit code deserves its own line: the script exits **2** when it skips a check because torch is
 not installed, so on a machine without torch the suite reports a failure it did not have. That is the
 environment being reported as the repository — the same mistake `claims` made about typst in P2-17.
+
+**Batch nineteen: a pytest so quiet it printed no count, and a suite that stops mid-run.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| lockhtml | `00a2a89` | `pyproject.toml` sets `addopts = "-q"`, so every pytest run is already quiet; the gate's own `-q` on top suppressed the summary line entirely and the suite printed **dots and no count**. `GATE.json` names an invocation that prints one — **111 passed** — and `links` stays red on five badges |
+| profile-kit | — | already green; nothing changed |
+| backup | — | **the suite prints 19 passing assertions and then stops producing output**; the run does not terminate inside five minutes, so no total is recorded rather than a guessed one |
+
+**Two things worth keeping from this batch.**
+
+`lockhtml` is a fourth shape of "the suite cannot be read": a repository whose test config silences the
+summary that every checker reads. The fix is not to remove `-q` — the owner chose it — but to name the
+invocation that still prints a total, which is what `GATE.json`'s runner is for.
+
+`backup` was recorded yesterday as "did not finish inside 200s". That was true and useless. Run
+unbuffered it reaches **19 assertions, all passing**, and then stops — so the hang is in a later check,
+not in the import and not in the retention logic. **A better reason is the whole value of a second
+attempt**: "unfinished" tells the next session nothing, "19 assertions then silence" tells it where to
+look.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at

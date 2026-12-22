@@ -13,8 +13,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | Coverage | `coverage.json` — one line per repository; `python3 tools/build-coverage.py` renders and verifies it |
 | Waiting on you | [`OWNER-QUESTIONS.md`](OWNER-QUESTIONS.md) — **19 open**, rendered from the `question` field, never typed |
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **109 (46%)** — derived from `coverage.json` |
-| Not run | **126** — 111 exempt with a reason, 15 pending (3 runnable, 12 blocked) |
+| Checked by `gate-kit` | **111 (47%)** — derived from `coverage.json` |
+| Not run | **124** — 111 exempt with a reason, 13 pending (1 runnable, 12 blocked) |
 
 ## What this session did (2026-12-19 → 21)
 
@@ -85,8 +85,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | | |
 |---|---|
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **109 (46%)** — derived from `coverage.json` |
-| Not run | **126** — 111 exempt with a reason, 15 pending (3 runnable, 12 blocked) |
+| Checked by `gate-kit` | **111 (47%)** — derived from `coverage.json` |
+| Not run | **124** — 111 exempt with a reason, 13 pending (1 runnable, 12 blocked) |
 | The plan said, twice | 118 (50%) and then 102 (43%) — both written down by hand, neither reproducible |
 | The record | [`coverage.json`](coverage.json) — one line per repository: what was run, or why it was not |
 
