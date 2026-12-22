@@ -349,7 +349,7 @@ state; this table is the record of where each came from.
 
 **Progress: 56 of 72 closed · 1 in progress (P2-16, four-fifths) · 16 open**
 
-**Coverage: 91 of 235 repositories checked · 111 exempt · 33 pending** — of the 33, **21 are
+**Coverage: 97 of 235 repositories checked · 111 exempt · 27 pending** — of the 27, **15 are
 runnable here and 12 wait for a toolchain this machine does not have**. Derived from
 [`coverage.json`](coverage.json) by `python3 tools/check-progress.py --coverage`, and the plain run
 fails when this line and the file disagree. Part 10.3 defines what finishing R1 means.
@@ -693,7 +693,7 @@ against the wrong denominator.
 
 ### The repositories not run, and why (generated from `coverage.json`)
 
-Part 10.3 asks for a line per repository saying why it was not run. There are 144 of them, so the
+Part 10.3 asks for a line per repository saying why it was not run. There are 138 of them, so the
 lines are generated from [`coverage.json`](coverage.json) rather than typed here, and
 `tools/check-progress.py` fails when this table and that file disagree. **Do not edit this table by
 hand** — change the repository's entry in the file and regenerate.
@@ -827,19 +827,13 @@ hand** — change the repository's entry in the file and regenerate.
 | **lm-kit** | pending | runnable here: a pytest suite; not yet reached |
 | **lockhtml** | pending | runnable here: a pytest suite; not yet reached |
 | **mnemosyne-companion** | pending | runnable here: a node suite; not yet reached |
-| **musicgen** | pending | runnable here: a node suite; not yet reached |
 | **NEO** | pending | blocked: a Rust suite, and this machine has no `cargo` |
-| **neonboom** | pending | runnable here: a node suite; not yet reached |
 | **NIDHI** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
 | **nodus** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
 | **pico** | pending | runnable here: a pytest suite; not yet reached |
-| **planner-pro** | pending | runnable here: a node suite; not yet reached |
 | **profile-kit** | pending | runnable here: a pytest suite; not yet reached |
 | **raylib-starter** | pending | blocked: a C/C++ suite that must be built first, and this machine has no toolchain |
-| **read-live-transform-app** | pending | runnable here: a node suite; not yet reached |
-| **remedy-relationship-explorer** | pending | runnable here: a node suite; not yet reached |
 | **skills** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
-| **SmartNotes** | pending | runnable here: a node suite; not yet reached |
 | **The_Browser** | pending | blocked: a Rust suite, and this machine has no `cargo` |
 | **ULTIMATE-WINDOWS-OPTIMIZER** | pending | blocked: a Pester suite, and this machine has no `pwsh` |
 | **volumen** | pending | blocked: a .NET suite, and this machine has no `dotnet` |
@@ -957,6 +951,8 @@ repository, recorded as `blocker` in [`coverage.json`](coverage.json) and requir
    remaining work of R1. At the yield of the last batches (roughly four fixes and two recorded reds per
    six), that is **six or seven more batches**, not sixty-one. **Twelve of them were run the same day (batches fourteen and
 fifteen): eight fixed, two already green, two red for reasons recorded**, which leaves 21 runnable.
+**Batch sixteen ran six more: one fixed, one already green on claims, four with a gate left red and the
+reason recorded**, which leaves 15.
 
 **What changed in the tooling, so this cannot drift again.** The first version of `coverage.json` was
 generated from a hand-written map of repository → commit. Inside two hours it was wrong: **five

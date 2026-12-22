@@ -69,7 +69,7 @@ file is the history behind it.
 | P2-05 Terminal: workspace model | 2 | done | Terminal `a5098e7` |
 | P2-06 data-workbench | 2 | done | data-workbench `8d1b3d1` |
 
-## 2026-12-21 — R1, the coverage sweep · 91 repositories run, and the number that could not be checked
+## 2026-12-21 — R1, the coverage sweep · 97 repositories run, and the number that could not be checked
 
 Part 10 called the 133 unchecked repositories the highest-severity item in the fleet, and it was
 right about the severity. It was wrong about the count, and so was everything else: **there was no
@@ -84,10 +84,10 @@ So the sweep began by making the number checkable.
 | Fleet | **235** — taken with the authenticated endpoint, which is the only one that sees the thirteen private repositories |
 | Qualify for R1 | **135** — a `.html` file, a `README.md` and a test suite, all three, in the tree |
 | Exempt | **111** — no page, no README, or no suite of its own; the reason is recorded per repository |
-| Run this session | **91** — fifteen batches |
-| Green on all five gates | **68** |
+| Run this session | **97** — sixteen batches |
+| Green on all five gates | **69** |
 | Red with the reason recorded | **7** — 5 on `claims` (Rust, or a suite whose dependencies are not installed here), 1 on `links` (a decision recorded, not taken), 1 unfinished run |
-| Pending | **33** — 21 runnable, 12 blocked on a toolchain |
+| Pending | **27** — 15 runnable, 12 blocked on a toolchain |
 
 **What the standard fix set turned out to be.** Thirty-eight of the forty-three needed the same two
 files and one sentence: an `ASSETS.json` declaring the card and the two app icons (`source: own`,
@@ -353,6 +353,24 @@ rather than reading the README's word for it.
 **And the hand-written runner failed again.** `APEX` is an ESM package and the runner was written as
 CommonJS: `require is not defined`. **Third time this session, third repository.** The generator reads
 `type` from `package.json` and does not make that mistake; every hand-written runner so far has.
+
+**Batch sixteen: one fix, and a manifest generator that skipped committed source.**
+
+| Repository | Commit | What the gate found |
+|---|---|---|
+| neonboom | `73aef52` | **nine undeclared Electron icons** under `electron/build/` — the app icon and the eight sizes the desktop build reads |
+| musicgen | `e4c8844` | 7 references across 2 pages: the `docs/play` copy's relative links point at the root |
+| planner-pro | `e1a3fac` | 15 such references, and `claims` red because `test-node.js` exits non-zero |
+| remedy-relationship-explorer | `61ff6d6` | five badges off-origin and two files the page asks for are missing |
+| SmartNotes | — | `claims` red: vitest, and its dependency tree is not installed here |
+| read-live-transform-app | — | `claims` red: `tests/webkit-smoke.test.js` needs a WebKit build |
+
+**The generator was skipping committed source.** `fix_app.py` skips `build/` and `dist/` as output
+directories — right for most repositories, wrong for `neonboom`, where `electron/build/` is committed
+source the packager consumes. Nine icons were therefore invisible to the manifest it wrote. The nine
+were declared from `git ls-files` rather than from the filesystem, so a generated file cannot be
+declared by mistake, and the gap is recorded here rather than patched silently: **a skip list is a
+claim about the tree, and this one was wrong about one tree in sixteen.**
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at

@@ -1,12 +1,12 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
- "checked": 91,
- "checked_all_green": 68,
+ "checked": 97,
+ "checked_all_green": 69,
  "exempt": 111,
- "pending": 33,
+ "pending": 27,
  "pending_blocked": 12,
- "pending_runnable": 21,
+ "pending_runnable": 15,
  "repos": [
   {
    "name": "APEX",
@@ -250,9 +250,16 @@
   },
   {
    "name": "SmartNotes",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: the suite is vitest and its dependency tree is not installed here; no count is stated rather than guessed"
   },
   {
    "name": "Sorta",
@@ -1496,9 +1503,16 @@
   },
   {
    "name": "musicgen",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "e4c8844",
+   "why": "links: 7 references across 2 pages: the docs/play copy's relative links point at the repository root; recorded in docs/OFF-ORIGIN-BADGES.md"
   },
   {
    "name": "neon-engine",
@@ -1538,9 +1552,16 @@
   },
   {
    "name": "neonboom",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "ok",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "73aef52",
+   "why": "all five gates ok after the fix"
   },
   {
    "name": "nodus",
@@ -1581,9 +1602,16 @@
   },
   {
    "name": "planner-pro",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "e1a3fac",
+   "why": "links: 15 references across 2 pages: the docs/play copy's relative links point at the repository root; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here"
   },
   {
    "name": "profile-kit",
@@ -1599,9 +1627,16 @@
   },
   {
    "name": "read-live-transform-app",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "ok",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": null,
+   "why": "claims: the suite is `node tests/webkit-smoke.test.js && node tests/sw.test.js`, and the first needs a WebKit build this sandbox does not have"
   },
   {
    "name": "registry",
@@ -1615,9 +1650,16 @@
   },
   {
    "name": "remedy-relationship-explorer",
-   "status": "pending",
-   "blocker": "runnable: node",
-   "why": "runnable here: a node suite; not yet reached"
+   "status": "checked",
+   "gates": {
+    "links": "red",
+    "meta": "ok",
+    "claims": "red",
+    "docs": "ok",
+    "assets": "ok"
+   },
+   "commit": "61ff6d6",
+   "why": "links: five badges off-origin and two files the page asks for are missing; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here"
   },
   {
    "name": "repertory-kit",
