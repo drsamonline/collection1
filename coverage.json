@@ -117,7 +117,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok once `pefile` and `hypothesis` were installed; nothing changed"
+   "why": "all five gates already ok once `pefile` and `hypothesis` were installed; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "HCS",
@@ -490,7 +491,8 @@
     "assets": "ok"
    },
    "commit": "145345e",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-calm-room",
@@ -1553,7 +1555,8 @@
     "assets": "ok"
    },
    "commit": "ceb93fd",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "lm-kit",
@@ -1997,7 +2000,8 @@
     "assets": "ok"
    },
    "commit": "64a153f",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "tessera-app",
@@ -2159,5 +2163,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 66
+ "ci_adopted": 70
 }

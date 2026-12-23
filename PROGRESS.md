@@ -624,6 +624,25 @@ after the measurement.
 made a documentation check able to block a release, so it got **its own `test.yml`** — additive, on push and
 pull request, and incapable of stopping a build.
 
+**CI tranche nine: four Python repositories, and a count that depended on an install.**
+
+| Repository | Commit | Install before the gate |
+|---|---|---|
+| lexora | `f7f998c` | `pip install -e .` — the CLI tests invoke the console script, which only exists once installed. Without it the same tree reports 39 failures that are not failures |
+| GENTOOL | `7a780ce` | `pip install -e .` |
+| tessera | `188c374` | `pip install -r requirements-dev.txt` |
+| app-builder | `eed3ff6` | `pytest` and nothing else |
+
+**The finding is `tessera`, and it is the reason this tranche was worth doing carefully.** With the standard
+library alone the suite prints `746 passed, 4 skipped`; with the dev requirements installed it prints `749
+passed, 1 skipped`, because three of those tests reach a path only the extras open. **The README stated one
+number as though there were only one.** It now states both, each with its condition attached — the same shape
+`book-kit` and `Print-kit` already use for a count that depends on an optional toolchain, and the shape
+`claims` was taught to read in P2-17's second increment.
+
+That is a defect that only appears when you try to run a repository the way its own CI will: install the dev
+requirements, then check the number. Reading the README would never have found it.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
