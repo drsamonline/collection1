@@ -248,7 +248,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "Samhati",
@@ -390,7 +391,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "aethelgard-games",
@@ -543,7 +545,8 @@
     "assets": "ok"
    },
    "commit": "c5a6d5e",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-companion-forge",
@@ -603,7 +606,8 @@
     "assets": "ok"
    },
    "commit": "af5b5e1",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-endpoints",
@@ -668,7 +672,8 @@
     "assets": "ok"
    },
    "commit": "5d46c6a",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-lantern",
@@ -812,7 +817,8 @@
     "assets": "ok"
    },
    "commit": "0fe59f0",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "app-open-when-bad",
@@ -1060,7 +1066,8 @@
     "assets": "ok"
    },
    "commit": "70ececc",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "art-kit",
@@ -1252,7 +1259,8 @@
     "assets": "ok"
    },
    "commit": "721efdf",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "data-workbench",
@@ -2147,5 +2155,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 54
+ "ci_adopted": 62
 }

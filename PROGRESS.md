@@ -578,6 +578,32 @@ workflow had pushed — so the first push was rejected. The commit was rebased o
 history was rewritten, and the local `package-lock.json` that `npm install` had touched was discarded rather
 than committed.
 
+**CI tranche seven: eight more, and the rule that chose them.**
+
+| Repository | Commit | Job |
+|---|---|---|
+| app-clip-loom | `1ae1501` | install + checks, in `test.yml` |
+| app-encrypted-case-log | `827cf23` | same |
+| app-jacquard | `e2a011d` | same |
+| app-weft-puzzles | `358fe04` | same |
+| dashboard | `b59edb3` | same — pushed after a rebase, the remote having moved |
+| app-opd-register | `968305a` | **no install step** |
+| accent-oracle | `278b08c` | **no install step** |
+| Repertorium-Publicum | `8e93230` | **no install step** |
+
+**The rule that chose these eight, and not the other fifteen green-gate candidates.** A job was added only
+where the five checks pass *from the state the job will be in*: `npm install` then the gate, or the gate
+alone when the suite needs nothing. Twenty-three checked repositories have all five gates green and no job
+yet; eight of them survived that test today.
+
+**A second rejected candidate class.** Fifteen repositories were left out for the opposite reason from
+`neon-runner` yesterday: they are green locally but their workflow does not have a `test.yml` to attach to,
+or the install step is a language this job does not know (`pip`, `cargo`, `pnpm`). Adding a job that installs
+the wrong thing would fail in CI for a reason that has nothing to do with the repository.
+
+**`dashboard` needed a rebase too** — its own `refresh.yml` had pushed since the clone. Rebased, pushed, no
+history rewritten.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
