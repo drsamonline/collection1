@@ -19,7 +19,8 @@
     "assets": "ok"
    },
    "commit": "15fc791",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "All4ONE",
@@ -376,7 +377,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "accent-oracle",
@@ -1119,7 +1121,8 @@
     "assets": "ok"
    },
    "commit": "7a3e235",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "bmi-bmr-tdee-macros-fluid-calculator",
@@ -1192,7 +1195,8 @@
     "assets": "ok"
    },
    "commit": "a62470a",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "control-panel",
@@ -1317,7 +1321,8 @@
     "assets": "ok"
    },
    "commit": "2103d23",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "eon-commando",
@@ -1409,7 +1414,8 @@
     "assets": "ok"
    },
    "commit": "c54db38",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "holistic",
@@ -1960,7 +1966,8 @@
     "assets": "ok"
    },
    "commit": "4b0ccca",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "sw-kit",
@@ -2140,5 +2147,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 47
+ "ci_adopted": 54
 }

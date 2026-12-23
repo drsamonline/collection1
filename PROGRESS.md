@@ -554,6 +554,30 @@ fails inside a release job would block a release for a documentation reason.
 and only the three that passed were given a job with no install step. The other five failed that test and
 got the install, which is the honest order: measure, then choose.
 
+**CI tranche six: seven more, and one deliberately left out.**
+
+| Repository | Commit | Job shape |
+|---|---|---|
+| APEX | `4caa0c3` | install + checks |
+| blinkcode-ai | `22d75a7` | install + checks |
+| conqueror-os | `2ab11bb` | install + checks — pushed second time after a rebase, the remote having moved |
+| eldervale | `aee2db0` | install + checks |
+| helioprism | `5af2262` | install + checks |
+| sui | `f1895ca` | install + checks |
+| abhilekh | `953d892` | **no install step** — proved by running the checks with `node_modules` moved aside |
+| neon-runner | — | **left out on purpose** |
+
+**`neon-runner` is the interesting one.** It was in the candidate list and it is not in the commit, because
+its `claims` gate is red for a reason that would be red in CI too — `webkit-smoke.test.js` needs a WebKit
+build. Adding the job there would have put a permanently failing check into a repository whose owner has not
+yet decided what to do about the badges. **A gate added where it cannot pass is a red light nobody can
+switch off**, and it would have taught everyone to ignore the job.
+
+**`conqueror-os` needed a rebase.** The remote had moved since the clone — the repository's own screenshot
+workflow had pushed — so the first push was rejected. The commit was rebased onto the remote and pushed; no
+history was rewritten, and the local `package-lock.json` that `npm install` had touched was discarded rather
+than committed.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
