@@ -1758,7 +1758,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "planner-pro",
@@ -1784,7 +1785,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "raylib-starter",
@@ -1845,7 +1847,8 @@
     "assets": "ok"
    },
    "commit": "a5a6f28",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "retro-strike",
@@ -1917,7 +1920,8 @@
     "assets": "ok"
    },
    "commit": "e703fb4",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "smartnote-scheduler",
@@ -2155,5 +2159,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 62
+ "ci_adopted": 66
 }

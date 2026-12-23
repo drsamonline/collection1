@@ -604,6 +604,26 @@ the wrong thing would fail in CI for a reason that has nothing to do with the re
 **`dashboard` needed a rebase too** — its own `refresh.yml` had pushed since the clone. Rebased, pushed, no
 history rewritten.
 
+**CI tranche eight: four more, and two shapes that are not the family template.**
+
+| Repository | Commit | Job shape |
+|---|---|---|
+| repertory-reader | `af8dfd0` | Node, **no install** — proved with `node_modules` moved aside |
+| profile-kit | `17b04d2` | **Python 3.12 + `pytest` and nothing else** — the suite imports no more than that |
+| pico | `8da83ab` | Python, **no pytest either**: its suite is a script, not a pytest module, so the job runs the gate with `python3` alone |
+| smartbill-app | `a2030d4` | **its own `test.yml`**, not a job in `build-apps.yml` |
+
+**Two decisions, both about not breaking something that works.**
+
+`pico` nearly got a `pytest` step it did not need. `python3 -m pytest tests -q` there reports *no tests ran*
+— its suite is `tests/smoke_test.py`, a script the gate runs directly. A job that installs pytest for a
+repository with no pytest tests is a job that pays for a dependency to run nothing, so the step was removed
+after the measurement.
+
+`smartbill-app`'s only workflow builds and publishes the apps. Adding the gate as a job there would have
+made a documentation check able to block a release, so it got **its own `test.yml`** — additive, on push and
+pull request, and incapable of stopping a build.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
