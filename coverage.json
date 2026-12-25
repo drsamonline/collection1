@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 77,
+ "checked_all_green": 78,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -280,7 +280,7 @@
     "assets": "ok"
    },
    "commit": null,
-   "why": "claims: the suite is vitest and its dependency tree is not installed here; no count is stated rather than guessed"
+   "why": "claims: `npm ci` fails ERESOLVE: vite ^7.1.7 in the lockfile against @builder.io/vite-plugin-jsx-loc@0.1.1 requiring vite ^4 or ^5. The suite is vitest, and it cannot install from a clean checkout"
   },
   {
    "name": "Sorta",
@@ -1539,11 +1539,13 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "Python: the suite imports `fastapi`, and collecting it fails without the project's own dependencies installed; this sweep did not install them"
+   "commit": "893c17f",
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "lan-kit",
@@ -2170,5 +2172,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 77
+ "ci_adopted": 78
 }

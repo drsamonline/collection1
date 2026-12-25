@@ -659,6 +659,20 @@ requirements, then check the number. Reading the README would never have found i
 work: it is the repositories whose gate is red — a decision the owner has not made, or a suite this machine
 cannot run — and a job added there would be a red light nobody can switch off.
 
+**`kosh` green — the last red this machine could clear.**
+
+| What was red | Why, and what it turned out to be |
+|---|---|
+| `claims` | collecting the suite failed on `fastapi`, then `python-multipart`, then `typer` — **every one a declared dependency in `pyproject.toml`**. With `pip install -e ".[dev]"` the suite runs: **132 passed** |
+| `claims`, second reason | `pyproject.toml` sets `addopts = "-q"`, so the gate's own `-q` suppressed the summary line entirely — dots and no count. `GATE.json` now names an invocation that prints one |
+| The README | its badge already said "tests: 132 passed" — **the count was right and nothing could read it** |
+| CI | a `gate-kit` job in `ci.yml`, installing `.[dev]` because that is what the suite imports |
+
+**`SmartNotes` is the one left, and it is now measured rather than guessed.** Its record said "vitest and
+its dependency tree is not installed here". Tried: `npm ci` fails **ERESOLVE** — vite `^7.1.7` in the lockfile
+against `@builder.io/vite-plugin-jsx-loc@0.1.1` requiring vite `^4` or `^5`. Same conflict as
+`smartnote-scheduler`, in a second repository, and a decision for the owner either way.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
