@@ -673,6 +673,20 @@ its dependency tree is not installed here". Tried: `npm ci` fails **ERESOLVE** �
 against `@builder.io/vite-plugin-jsx-loc@0.1.1` requiring vite `^4` or `^5`. Same conflict as
 `smartnote-scheduler`, in a second repository, and a decision for the owner either way.
 
+**Two more green: `lm-kit` and `dailyforge`, both on a count nothing could read.**
+
+| Repository | Commit | What was wrong |
+|---|---|---|
+| lm-kit | `4afc62e` | its suite is a **smoke script** — one `ok` line per check, "all checks passed", no total. `test-node.js` counts them: **29 passed, 0 failed, 1 skipped**. The skip (torch absent) is reported, not turned into a failure — the script itself exits 0 |
+| dailyforge | `1ea4d2c` | vitest over a **pnpm workspace**: `npm install` refuses `workspace:*`; with `pnpm install` the suite runs **108 passed**. The runner strips vitest's ANSI colour codes — `Tests  \u001b[1m\u001b[32m108 passed` reads as 0 without that — and `--reporter=basic` is not passed, because vitest 5 has no such reporter and naming it fails before a single test |
+
+**Both got a CI job too** — `lm-kit` with Python and Node and no install (the smoke suite imports nothing
+beyond the standard library), `dailyforge` with `pnpm/action-setup` and `pnpm install --frozen-lockfile`.
+
+**The lesson repeats in both.** Neither repository's suite was broken; both printed a result in words no
+checker could count — a smoke script's "all checks passed", and a vitest summary behind colour escapes. The
+fix is a runner, not a rewrite.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
