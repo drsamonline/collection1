@@ -643,6 +643,22 @@ number as though there were only one.** It now states both, each with its condit
 That is a defect that only appears when you try to run a repository the way its own CI will: install the dev
 requirements, then check the number. Reading the README would never have found it.
 
+**CI tranche ten: the last seven green-gate repositories.**
+
+| Repository | Commit | Job shape |
+|---|---|---|
+| TaskMeet | `849b949` | Node, no install |
+| Cobble | `04de928` | Node, no install |
+| eon-commando | `66e239c` | Python, **no install** — its suite is one script the gate runs with `python3` |
+| KILN | `97fafd1` | Python + `pytest` and nothing else |
+| forge | `2c6acf1` | Python + `pytest`, pushed after a rebase |
+| knowledge | `0e07229` | Python + `pytest`, pushed after a rebase |
+| lofi-studio-pro | `906a31f` | Python + `websocket-client` — the suite drives a real browser over DevTools, and a GitHub runner has Chrome |
+
+**Every green-gate repository now has the job.** 77 of 112, plus the two kits. The remaining gap is not
+work: it is the repositories whose gate is red — a decision the owner has not made, or a suite this machine
+cannot run — and a job added there would be a red light nobody can switch off.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

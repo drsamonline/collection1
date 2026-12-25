@@ -78,7 +78,8 @@
     "assets": "ok"
    },
    "commit": "a75113c",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "DayDoc",
@@ -181,7 +182,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "LARGE_GLOBE",
@@ -306,7 +308,8 @@
     "assets": "ok"
    },
    "commit": "4e70ab9",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "Terminal",
@@ -1345,7 +1348,8 @@
     "assets": "ok"
    },
    "commit": "b48f151",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "export-kit",
@@ -1380,7 +1384,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "form-kit",
@@ -1525,7 +1530,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed"
+   "why": "all five gates already ok; nothing changed",
+   "ci_gate": true
   },
   {
    "name": "kosh",
@@ -1600,7 +1606,8 @@
     "assets": "ok"
    },
    "commit": "d60b3de",
-   "why": "all five gates ok after the fix"
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "lumen",
@@ -2163,5 +2170,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 70
+ "ci_adopted": 77
 }
