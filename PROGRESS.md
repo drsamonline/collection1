@@ -834,6 +834,20 @@ when the job existed and had failed. Asking per workflow instead found `smlz` an
 documentation, or allow one stated count in the README so gate-kit's claims check can read it? That is 20
 open questions.
 
+**The four that were still failing on GitHub, and the two the App cannot see.**
+
+| Repository | Commit | What GitHub said | What it was |
+|---|---|---|---|
+| lexora | `6f91824` | `states 933 or 716 or 773 passed, the suite printed 1003` | with `-e ".[dev,pdf,gui,ocr]"` the suite prints **1003**; the README's 773 was the CI figure from before the extras. 1003 now stated, from the gate-kit job's own log line |
+| app-builder | `0f83dd3` | `states 49 passed, the suite printed 41` and exited 1 | its `unit` job installs **pillow**; the gate-kit job installed only pytest, so the image tests raised on import. Clean venv with pytest + pillow: **48 passed, 1 skipped** (the skip wants `cairosvg`). Both counts stated, pillow installed |
+| eldervale | `aa16a5f` | `states 148 passed, the suite printed 0` and exited 1 | the runner named `--reporter=basic`, which exists in vitest 1.x and is gone in 5.x — the run fails before a test and no count prints. Flag removed; fresh clone: **148 passed, 0 failed** |
+| Repertorium-Publicum | `a97c62c` | `node test-node.js — exited 1` | the gate-kit job had **no install step at all**. Fresh clone with `npm install`: **14 passed, 0 failed** |
+
+**`forge` and `knowledge` cannot be read.** Every Actions endpoint on those two answers 403
+"Resource not accessible by integration" — while `repos/...` itself answers fine, with admin. So the App
+sees the repository and not its workflows; their CI result is unknown, not green. That is an installation
+question, not a code one.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
