@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 84,
+ "checked_all_green": 83,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -1961,12 +1961,13 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "ok",
+    "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "all five gates already ok; nothing changed",
-   "ci_gate": true
+   "commit": null,
+   "why": "claims: `tools/check_docs.py` forbids a test count in the documentation (\"counts live in the badge and docs/STATUS.md\"), and the badge reads \"tests: in CI\" with no number. gate-kit's claims needs a stated \"N passed\"; the two rules cannot both hold. The job was removed on 2026-12-29 rather than left red",
+   "question": "counts stay out of the documentation (check_docs.py forbids one) or one stated count is allowed in the README so gate-kit's claims check can read it?"
   },
   {
    "name": "sorex",
@@ -2177,6 +2178,6 @@
    "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   }
  ],
- "owner_questions": 19,
- "ci_adopted": 84
+ "owner_questions": 20,
+ "ci_adopted": 83
 }

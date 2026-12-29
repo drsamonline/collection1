@@ -817,6 +817,23 @@ reproduced in a clean environment.
 repository's own test job and leaving behind the lines around it — the apt step, the env var, the build,
 the extra. The runner is the only thing that reads all of them.
 
+**Re-probed on GitHub: 74 of 84 green. The four that were not, and why.**
+
+| Repository | Commit | What was wrong |
+|---|---|---|
+| tessera | `422f23d` | the gate-kit job installed `requirements-dev.txt` and **not pytest**, which is the runner the gate calls — so `python3 -m pytest` exited 1 with no count. No requirements file in the repository names pytest |
+| smlz | `85a409b` | `tools/check_docs.py` **forbids a test count in the documentation** ("counts live in the badge and docs/STATUS.md") and the sweep's own README fix had added one — its `engine` job failed on `states a count ("50 passed")`. The two rules cannot both hold: gate-kit's claims needs a stated count, this repository forbids stating it. The count block is removed, `check_docs.py` passes again, and **the gate-kit job is removed with it** — a job that cannot pass is a red light nobody can switch off |
+| APEX | `49047d6` | the gate job sat in `ci.yml`, which triggers on `pull_request` and on `push` with **`branches-ignore: [main]`** — so it never ran after a merge. Moved to its own `gate.yml` on push to main |
+| backup | `76de216` | its job sat in `backup.yml`, which is `workflow_dispatch` and `workflow_call` only — a snapshot taken on request, never on a push. Moved to its own `gate.yml` |
+
+**And the probe itself was wrong once.** It looked at the eight most recent runs of each repository; a
+repository whose gate-kit job is in a workflow that has not run for a week came back "no gate-kit job yet"
+when the job existed and had failed. Asking per workflow instead found `smlz` and the two trigger gaps.
+
+**One question added, one answer found.** `smlz` now has the question: keep counts out of the
+documentation, or allow one stated count in the README so gate-kit's claims check can read it? That is 20
+open questions.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
