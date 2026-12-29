@@ -961,6 +961,17 @@ recorded; the gate-kit job is in `ci.yml` and the first run on GitHub will say w
 **Every green-gate repository runs the checks on every push: 91 of 91.** The one repository that left the
 green set did so because its suite does not pass on the runner, which is the check doing its job.
 
+**All4ONE: the timeout was the whole of it — the job is back.**
+
+| Step | What happened |
+|---|---|
+| The suite printed 218 on the runner | the sweep runs every runnable tool and **`cleanup-report` timed out**. Timed directly here: **40.7 seconds** — it walks every file in the home directory's caches and Downloads to size them |
+| The fix | `cleanup-report` added to the sweep's `SKIP_TOOLS` with that reason: it needs a machine's own caches to mean anything. The tool itself is unchanged. Commit `25030d1` |
+| Result | **263 passed, 0 failed**, which is the number the README states; 5 of 5 gates ok |
+| The job | back in `ci.yml`, commit `d510496` |
+
+**Green 91 → 92, CI 91 → 92 of 112 — 92 of 92 green-gate repositories run the checks on every push.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
