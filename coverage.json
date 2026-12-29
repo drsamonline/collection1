@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 82,
+ "checked_all_green": 83,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -1816,12 +1816,13 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
-   "why": "claims: the suite is `node tests/webkit-smoke.test.js && node tests/sw.test.js`, and the first needs a WebKit build this sandbox does not have"
+   "commit": "4632bdf",
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "registry",
@@ -2176,5 +2177,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 82
+ "ci_adopted": 83
 }

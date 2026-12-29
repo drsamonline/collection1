@@ -713,6 +713,17 @@ nothing but Node.
 | Result | **57 passed, 0 failed**, and the README said **50** — seven assertions behind, invisible while the suite never finished |
 | Also | a `gate-kit` job in `backup.yml`, Python and Node, no install — the suite is standard library only |
 
+**`read-live-transform-app`: three defects deep, and one of them was a stale cache name.**
+
+| # | What was wrong |
+|---|---|
+| 1 | **the root `index.html` did not exist.** `npm test` runs the page suite with no argument and it defaults to `../index.html` — ENOENT. The README says "open `index.html` in any browser" and lists `├── index.html  the entire app` at the root; `sw.js`, `web-kit.js` and `test-node.js` are all there. Restored from `docs/play/index.html`, the copy the tests compare byte for byte |
+| 2 | **the service worker's cache name was stale.** `FAIL the cache name is derived from docs/play/index.html = "rlt-98393618" <- got "rlt-48833fd3"`. `sw.js`'s own header says the name must be `'rlt-' + sha256(app)[:8]` — the assertion exists so that "a deploy that changes the app without bumping this line FAILS THE SUITE instead of leaving every returning visitor on the old build". The app had changed; the name had not. Bumped in both copies of the worker |
+| 3 | **the runner counted nothing.** `test-node.js` looked for `N/M assertions passed`; both suites print `N passed, M failed` — so a green run printed `0 passed, 0 failed`, and the README had been edited to `0 passed, 2 failed`. The regex now reads the shape the suites print |
+
+**28 passed, 0 failed** (15 page + 13 worker). The README states it. The repository has no test workflow —
+only `build-apps.yml` — so the five checks got their own `test.yml`.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
