@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 92,
+ "checked_all_green": 96,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -1470,14 +1470,14 @@
    "name": "idle-city-ages-of-growth",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "65f1ad1",
-   "why": "links: seven badges off-origin; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here"
+   "why": "seven badges drawn locally; the runner reads test/ and 331 passed",
+   "ci_gate": true
   },
   {
    "name": "keygen",
@@ -1585,14 +1585,14 @@
    "name": "lockhtml",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "00a2a89",
-   "why": "links: five badges off-origin; recorded in docs/OFF-ORIGIN-BADGES.md"
+   "why": "two badges drawn locally, three live GitHub counters dropped",
+   "ci_gate": true
   },
   {
    "name": "lofi-studio-pro",
@@ -1635,14 +1635,14 @@
    "name": "mnemosyne-companion",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "9869b48",
-   "why": "links: five badges off-origin; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here"
+   "why": "two badges drawn locally; the runner passes docs/play/index.html and reads 8/8",
+   "ci_gate": true
   },
   {
    "name": "mood-mixer",
@@ -1905,12 +1905,12 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "57f29b6",
-   "why": "claims: tests/self-tests.js reads index.html at the repository root and this repository has no index.html there"
+   "why": "four badges drawn locally; the runner passes docs/play/index.html and reads 23/23",
+   "ci_gate": true
   },
   {
    "name": "smartbill-app",
@@ -2159,5 +2159,5 @@
   }
  ],
  "owner_questions": 0,
- "ci_adopted": 92
+ "ci_adopted": 96
 }

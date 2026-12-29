@@ -1007,6 +1007,18 @@ the checks in CI: 92 of 112.
 
 **0 open questions. The box is ticked, the figures updated (57 of 72), and the checker agrees.**
 
+**Four more red gates cleared after the close-out: 92 → 96 green, 96 of 96 in CI.**
+
+| Repository | Commit | What was red, and what it was |
+|---|---|---|
+| skin-case-tracker | `1ab5f3a` + `86df822` | `claims`: the runner called `tests/self-tests.js` with no path — it defaults to `index.html` at the repository root, which this repository does not have (its page is `docs/play/index.html`) — and its regex read `N/M assertions passed` where the suite prints `23/23 passed`. **23 passed, 0 failed** |
+| lockhtml | `ec827a0` + `721325a` | `links`: two badges drawn locally (licence, PyPI), three live GitHub counters (stars, release, last commit) dropped |
+| idle-city-ages-of-growth | `a18730f` + `c94157c` | `links`: seven badges drawn locally. `claims`: the runner looked in `tests/` where this repository's directory is **`test/`**, and for `N/M assertions passed` where the suites print `60 passed, 0 failed` — **331 passed, 0 failed**. And its own content suite caught the badge change: it matched the shields.io version URL; it now accepts the local badge with the version in its alt text |
+| mnemosyne-companion | `9a65a63` + `a67999b` | `links`: two badges drawn locally, three GitHub counters dropped. `claims`: the smoke suite takes a page path and defaults to a root `index.html` that does not exist — with `docs/play/index.html` it reads **8/8 passed** |
+
+**Each got its gate-kit job the same day.** Green 92 → 96, CI 92 → **96 of 112** — 96 of 96 green-gate
+repositories run the checks on every push.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
