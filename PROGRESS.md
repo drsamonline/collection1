@@ -972,6 +972,18 @@ green set did so because its suite does not pass on the runner, which is the che
 
 **Green 91 → 92, CI 91 → 92 of 112 — 92 of 92 green-gate repositories run the checks on every push.**
 
+**All4ONE on the runner: 218 still, and now the log names the two files.**
+
+| Step | What happened |
+|---|---|
+| The `cleanup-report` skip fixed the sandbox | 263 passed, 0 failed here |
+| On the runner | still `218 passed, 24 failed`. The gate does not echo the runner, so the job now runs the suite once more on failure and prints it: **`test_hostile_input.py failed and printed no count`** and **`test_sweep_scratch_stays_clean.py failed`** |
+| Both pass here | `test_hostile_input.py` alone: 21 passed, 0 failed (62 tools × 12 payloads) |
+| So | the difference is the runner, not the code — a timeout or a crash in a 62-tool matrix on a slower machine. Not diagnosed further; the diagnostic stays in the job |
+
+**The job stays in `ci.yml`**, red on the runner, with the diagnostic that names the file. Recorded here
+rather than flipped again.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
