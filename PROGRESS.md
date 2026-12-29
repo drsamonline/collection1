@@ -687,6 +687,21 @@ beyond the standard library), `dailyforge` with `pnpm/action-setup` and `pnpm in
 checker could count — a smoke script's "all checks passed", and a vitest summary behind colour escapes. The
 fix is a runner, not a rewrite.
 
+**`kitbox`: a failing test that was a real defect, and a comment fixed in the wrong file.**
+
+| Step | What happened |
+|---|---|
+| The gate | `claims` red: the README stated no count |
+| Running the suite | `node test/smoke.js` reported **199 passed, 1 failed** — `FAIL  app/index.html is the same bytes as kitbox.html` |
+| The drift | the packaged copy and the root page differed by one comment block. The committed `kitbox.html` carried a measured explanation (the contrast ratios); `src/index.template.html`, which the build reads, carried a shorter placeholder note |
+| So | **the comment had been written into the built file, not into the template** — the next build would have thrown it away |
+| The fix | in the source, not the output: the measured wording now lives in `src/index.template.html`, and `python3 tools/build.py` regenerates both files from it. **200 passed, 0 failed** |
+| Also | `test-node.js` passes the suite's own total through unchanged; the README states **200 passed**; a `gate-kit` job in `test.yml`, with Node and Python because `npm run build` is a Python script |
+
+**A failing test in a repository the sweep had recorded as "the suite is not one this machine can run".**
+That was the record's error, not the repository's: the suite runs with `node test/smoke.js` and needed
+nothing but Node.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
