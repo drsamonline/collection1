@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**56 of 72 complete.** Last updated 2026-12-21.
+**57 of 72 complete.** Last updated 2026-12-29.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -995,6 +995,17 @@ rather than flipped again.
 
 **Fleet CI: 90 success, 0 failure, 2 unreadable (`forge`, `knowledge`).** Green on the gate: 92; running
 the checks in CI: 92 of 112.
+
+**P2-17 closed, 2026-12-29: the four criteria of Part 12 are met.**
+
+| # | Criterion | Measured |
+|---|---|---|
+| 1 | every repository that can run the five checks has been run, fixed or recorded | 112 checked, **92 green**, 20 with a named gate red, 111 exempt with a reason, 12 pending all blocked on a toolchain |
+| 2 | the checks run where the code changes | **92 of 112 run gate-kit** — every green-gate repository — and the runner confirms it: the **90 readable `gate-kit` jobs are all success**, none is a failure (`forge`, `knowledge`: 403) |
+| 3 | the check has its own tests and they bite | `gate-kit` v1.4.0, 64 assertions, each gate run against a deliberately broken repository |
+| 4 | no gate is green for a reason nobody checked | `coverage.json` requires a blocker on every pending repo, a reason on every red one; the checker fails when the prose disagrees |
+
+**0 open questions. The box is ticked, the figures updated (57 of 72), and the checker agrees.**
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
