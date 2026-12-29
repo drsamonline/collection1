@@ -862,6 +862,19 @@ sends you looking in the wrong place twice; the `|| { echo; node test-node.js; e
 step is now in `eldervale` and `Repertorium-Publicum`. And a local run without colour is not a local run
 of what CI runs: `FORCE_COLOR` is the difference between a passing suite and `0 passed`.
 
+**Final probe of the fleet: 81 of 83 readable jobs are green on the runner.**
+
+| Result | Count |
+|---|---|
+| `gate-kit` job success on GitHub | **81** |
+| Failure | **0** |
+| Unreadable — the App answers 403 on Actions for these two | 2 — `forge`, `knowledge` |
+| Job removed, gate cannot pass | 1 — `smlz` |
+
+`pico` came back "no gate-kit job in any latest run" from the probe and its job is **success** — the
+probe looks at the latest run of each workflow and `pico`'s `ci` workflow has several; that is the probe's
+blind spot, not the repository's state. Counted from the run's job list instead: success.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
