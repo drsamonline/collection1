@@ -422,10 +422,18 @@ def self_test() -> int:
     # carries a fix for: it looks exactly like a check that cannot catch anything.
     real = globals()["QUESTIONS"]
     tmp = Path(str(real) + ".selftest")
-    tmp.write_text(real.read_text(encoding="utf-8").split("| 1 |")[0], encoding="utf-8")
+    # Drop every question row from the rendered file, whatever its number. Splitting on "| 1 |"
+    # stopped working the day the list became empty — there was no first row to split on, and the
+    # case passed by mutating nothing. It now removes the rows by pattern and gives coverage.json a
+    # question of its own, so the check has something to miss with the list at any length.
+    kept = [l for l in real.read_text(encoding="utf-8").splitlines() if not QUESTION_ROW.match(l)]
+    tmp.write_text("\n".join(kept) + "\n", encoding="utf-8")
     globals()["QUESTIONS"] = tmp
     try:
-        broke = coverage_check(coverage(), plan, state)
+        data = coverage()
+        data["repos"].append({"name": "ZZZ-question", "status": "checked", "gates": {},
+                              "question": "a question the list does not carry"})
+        broke = coverage_check(data, plan, state)
         ok = any("OWNER-QUESTIONS.md omits" in b for b in broke)
     finally:
         globals()["QUESTIONS"] = real
