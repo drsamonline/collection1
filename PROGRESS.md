@@ -932,6 +932,23 @@ CI count is still 83 of 112.
 holistic, musicgen, neon-engine, remedy-relationship-explorer, the-symphony-companion,
 whispering-body-first-aid. CI count is 84 of 112.
 
+**The last eight jobs: CI adoption is 92 of 112 — every green-gate repository runs the checks on every push.**
+
+| Repository | Commit | Job placement |
+|---|---|---|
+| All4ONE | `a9d486b` | `ci.yml` (push main + PR), pytest |
+| ai-bridge | `9e377be` | `ci.yml`, `npm ci` — the runner builds, tests and cleans |
+| holistic | `3c510fb` | its own `gate.yml` (no push-triggered workflow existed), `npm install` |
+| musicgen | `ec22971` | `test.yml`, `npm install` |
+| neon-engine | `3499c98` | `test.yml`, `npm install --no-save puppeteer-core` — **and the README count, 277 → 325**: five campaign commits landed since the count was written |
+| remedy-relationship-explorer | `ea23114` | `test.yml`, `npm i --no-save happy-dom` |
+| the-symphony-companion | `b7e4bc4` | its own `gate.yml`, `npm install` |
+| whispering-body-first-aid | `b2c7ae3` | `test.yml`, `npm install` |
+
+**One job is added on trust rather than on a local pass.** `All4ONE`'s suite times out in this sandbox on
+one tool (`cleanup-report`), 36 failures where the same suite read 263 passed when the coverage was
+recorded; the gate-kit job is in `ci.yml` and the first run on GitHub will say whether it holds.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

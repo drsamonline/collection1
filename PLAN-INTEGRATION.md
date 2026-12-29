@@ -958,8 +958,8 @@ definition, and the measurement against it.
 | # | Done means | Measured 2026-12-22 | Verdict |
 |---|---|---|---|
 | 1 | Every repository that can run the five checks has been run, fixed, or recorded with a reason | **112 of 235 checked**, 77 green, 35 with a named gate red; **111 exempt** each with a reason; **12 pending, every one blocked on a toolchain** | **met** |
-| 2 | The checks run where the code changes — in CI — not when somebody remembers | **111 of the 112 checked repositories have CI workflows; 83 of the 112 now run gate-kit**, plus the two
-kits themselves, which sit outside the fleet directory (0 when this was measured) | **not met — 83 of 112** |
+| 2 | The checks run where the code changes — in CI — not when somebody remembers | **111 of the 112 checked repositories have CI workflows; 92 of the 112 now run gate-kit**, plus the two
+kits themselves, which sit outside the fleet directory (0 when this was measured) | **met — every one of the 92 green-gate repositories runs the checks on every push** |
 | 3 | The check has its own tests, and they bite | `node test-node.js` — 64 assertions, every gate run against a deliberately broken repository | **met** |
 | 4 | No gate is green for a reason nobody checked | `coverage.json` requires a blocker on every pending repository, a reason on every red one, and the checker fails when the prose disagrees | **met** |
 

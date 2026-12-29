@@ -32,7 +32,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "the changelog heading is 4.3.0, and the note says 4.2.0 has no entry of its own"
+   "why": "the changelog heading is 4.3.0, and the note says 4.2.0 has no entry of its own",
+   "ci_gate": true
   },
   {
    "name": "BLINKTRANSFER",
@@ -416,7 +417,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "the build badge became plain text and the handshake suite prints 18 passed"
+   "why": "the build badge became plain text and the handshake suite prints 18 passed",
+   "ci_gate": true
   },
   {
    "name": "ambient-sound-studio",
@@ -1438,7 +1440,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "27 links re-based in the copies (hand-copied, no build writes them)"
+   "why": "27 links re-based in the copies (hand-copied, no build writes them)",
+   "ci_gate": true
   },
   {
    "name": "homoeopathic-materia-medica-repertory-json",
@@ -1666,7 +1669,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "8 links re-based to ../app/ and ../../app/"
+   "why": "8 links re-based to ../app/ and ../../app/",
+   "ci_gate": true
   },
   {
    "name": "neon-engine",
@@ -1678,7 +1682,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "the five shields.io badges are off the page and stated in the README"
+   "why": "the five shields.io badges are off the page and stated in the README",
+   "ci_gate": true
   },
   {
    "name": "neon-games",
@@ -1827,7 +1832,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "five counters drawn locally by badge-kit; alts corrected"
+   "why": "five counters drawn locally by badge-kit; alts corrected",
+   "ci_gate": true
   },
   {
    "name": "repertory-kit",
@@ -2025,7 +2031,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "seven badges drawn locally; the portrait and UPI QR restored"
+   "why": "seven badges drawn locally; the portrait and UPI QR restored",
+   "ci_gate": true
   },
   {
    "name": "today-card",
@@ -2136,7 +2143,8 @@
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "five badges drawn locally, the star counter dropped"
+   "why": "five badges drawn locally, the star counter dropped",
+   "ci_gate": true
   },
   {
    "name": "widgets-kit",
@@ -2151,5 +2159,5 @@
   }
  ],
  "owner_questions": 0,
- "ci_adopted": 84
+ "ci_adopted": 92
 }
