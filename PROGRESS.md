@@ -702,6 +702,17 @@ fix is a runner, not a rewrite.
 That was the record's error, not the repository's: the suite runs with `node test/smoke.js` and needed
 nothing but Node.
 
+**`backup`: the hang has a line now, and the harness was the defect.**
+
+| Step | What happened |
+|---|---|
+| The hang | `faulthandler.dump_traceback_later` gave it in one run: `backup.py:981 git` ← `write_via_git` ← `write_state` ← `main` ← `tests/test_backup.py:130 _run_all` |
+| The defect | `_run_all`'s docstring says it runs `main()` **"against a fake GitHub"** and stubs four things — `all_repos`, `dump_one`, `pick_dumps_repo`, `write_manifest`. It does **not** stub `write_state`, which reaches the network through `write_via_git` → `git clone` → a real GitHub URL |
+| Why only the all-succeed path hung | with a failing repo `main()` returns before `write_state`, so the first two assertions passed. The third — `_run_all(set())` — went on to write the state and blocked |
+| The fix | one stub in each of the two harnesses, which is what they already say they are. `write_state` returns `True` on success — the first attempt returned `0` and made an assertion fail, which is how the truthiness was found rather than guessed |
+| Result | **57 passed, 0 failed**, and the README said **50** — seven assertions behind, invisible while the suite never finished |
+| Also | a `gate-kit` job in `backup.yml`, Python and Node, no install — the suite is standard library only |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

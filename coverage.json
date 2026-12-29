@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 81,
+ "checked_all_green": 82,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -1105,12 +1105,13 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "80b0970",
-   "why": "the suite prints 19 passing assertions and then stops at `_run_all(set())`; the location is recorded in docs/SUITE-HANGS-AT-CHECK-20.md and no total is recorded rather than a guessed one"
+   "commit": "dd5d7cd",
+   "why": "all five gates ok after the fix",
+   "ci_gate": true
   },
   {
    "name": "badge-kit",
@@ -2175,5 +2176,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 81
+ "ci_adopted": 82
 }
