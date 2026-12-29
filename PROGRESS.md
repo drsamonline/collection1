@@ -848,6 +848,20 @@ open questions.
 sees the repository and not its workflows; their CI result is unknown, not green. That is an installation
 question, not a code one.
 
+**All four now green on the runner — and two needed the suite's own output to find out why.**
+
+| Repository | Commit | What the runner showed | The fix |
+|---|---|---|---|
+| lexora | `6f91824` | `states 933 or 716 or 773 passed, the suite printed 1003` | 1003 stated for the CI environment |
+| app-builder | `0f83dd3` | `states 49 passed, the suite printed 41` | job installs `pillow`; both counts stated (48 + 1 skip without cairosvg) |
+| eldervale | `0108eb1` | **still `printed 0`** after the reporter flag went | the gate does not echo the runner, so the job now prints the suite's output on failure — which showed vitest **running** and the count unreadable: GitHub Actions sets `FORCE_COLOR`, so the line is `Tests  \u001b[1m\u001b[32m148 passed`. The escapes are stripped before the match, as `dailyforge`'s runner already does |
+| Repertorium-Publicum | `b1916ca` | the diagnostic showed **`14 passed, 1 failed`** | one suite drives a real Chromium through `puppeteer-core` and reads `CHROME`. The job installs a Chrome, installs `puppeteer-core --no-save` (there is no package.json here — `npm install` fails on its absence) and passes the path |
+
+**Two lessons that cost the most time today.** A gate that says "the suite failed" and not what it printed
+sends you looking in the wrong place twice; the `|| { echo; node test-node.js; exit 1; }` line on the gate
+step is now in `eldervale` and `Repertorium-Publicum`. And a local run without colour is not a local run
+of what CI runs: `FORCE_COLOR` is the difference between a passing suite and `0 passed`.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
