@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 88,
+ "checked_all_green": 89,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -1689,15 +1689,14 @@
    "name": "neon-runner",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "c7fe061",
-   "why": "links: five badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have",
-   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
+   "why": "claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this machine has no runner for"
   },
   {
    "name": "neon-velocity",
@@ -1767,15 +1766,14 @@
    "name": "planner-pro",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "e1a3fac",
-   "why": "links: 15 references across 2 pages: the docs/play copy's relative links point at the repository root; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here",
-   "question": "is `docs/play/` built from a source or hand-copied? It decides where the 15-reference link fix belongs"
+   "why": "claims: test/smoke.mjs fails `the month grid renders every day of the month -> today should be marked` (121/122) on the pristine tree"
   },
   {
    "name": "profile-kit",
@@ -1824,15 +1822,13 @@
    "name": "remedy-relationship-explorer",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "aae9958",
-   "why": "links: the shields.io badges stay; recorded in docs/OFF-ORIGIN-BADGES.md",
-   "question": "which two files does `docs/index.html` mean, and should the five badges be drawn locally?"
+   "why": "five counters drawn locally by badge-kit; alts corrected"
   },
   {
    "name": "repertory-kit",
@@ -1902,15 +1898,14 @@
    "name": "skin-case-tracker",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
-    "claims": "ok",
+    "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "57f29b6",
-   "why": "links: six badges load from img.shields.io on an offline-first page; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted",
-   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
+   "why": "claims: tests/self-tests.js reads index.html at the repository root and this repository has no index.html there"
   },
   {
    "name": "smartbill-app",
@@ -2163,6 +2158,6 @@
    "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   }
  ],
- "owner_questions": 10,
+ "owner_questions": 6,
  "ci_adopted": 83
 }

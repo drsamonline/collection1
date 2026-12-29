@@ -901,6 +901,20 @@ blind spot, not the repository's state. Counted from the run's job list instead:
 holistic, musicgen, neon-engine) have **no gate-kit job yet** — that is the next piece of work, and the
 CI count is still 83 of 112.
 
+**Batch 3: four answered, one left where it was.**
+
+| # | Repository | The question | The answer taken, and applied |
+|---|---|---|---|
+| 11 | neon-runner | shields.io counters: drop, move, or declare? | **moved to the README** — which already carried every one of them. The five `<img>` tags and their empty `.badges` div are gone. Commit `d496025`; links ok. `claims` stays red (WebKit) |
+| 12 | open-materia-medica | is the root `remedies/` a leftover or the build source? | **left open, and here is why the first reading does not work either**: re-basing the root copy's nav (344 files, 15,140 references) makes `links` pass — and `tools/check_content.py` then fails, because it requires the root copy and `docs/play/remedies/` to be **byte-identical**. The two copies cannot both be identical and differently-linked. Deleting the root copy would work, and the rule is that nothing is deleted to make a check go green. **Your call: delete the root copy and point `check_content.py` at `docs/play/remedies/`, or keep both and leave links red** |
+| 13 | planner-pro | is `docs/play/` built or hand-copied? | **hand-copied** — 15 references re-based (`app/` → `../../app/`, `docs/screenshots/` → `../screenshots/`). Commit `55f9223`; links ok. `claims` is red for another reason: `test/smoke.mjs` fails `the month grid renders every day of the month → today should be marked` (121/122) **on the pristine tree too** |
+| 14 | remedy-relationship-explorer | which two files, and should the five badges be drawn locally? | **drawn locally** with badge-kit into `docs/assets/` (686 remedies, 7,786 relationships, 4 public domain, 100% offline, none) and declared. The stale alt text was corrected by the same change — it said 685, 7,366 and 3. Commit `b76b522`; **5 of 5 ok** |
+| 15 | skin-case-tracker | shields.io counters: drop, move, or declare? | **split by what each badge claims** — four drawn locally (licence, version 7.0, PWA, data stays on device), and the two live GitHub counters (stars, last commit) dropped: they are GitHub's figures, not a claim this repository can make. Commit `d519d0a`; links ok |
+
+**Green 88 → 89, open questions 10 → 6.** Six questions remain: `open-materia-medica`,
+`smartnote-scheduler`, `smlz`, `the-symphony-companion`, `unstoppable-mind-companion`,
+`whispering-body-first-aid`.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
