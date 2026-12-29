@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 83,
+ "checked_all_green": 84,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -1143,13 +1143,14 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
-   "why": "claims: the self-test drives the built page, the build output is not committed, and `npm run build` rewrites a tracked file; the count cannot be verified from a clean clone",
-   "question": "build the page in CI before the self-test, or commit the built page? The build also rewrites a tracked file"
+   "commit": "8eb998f",
+   "why": "all five gates ok after the fix",
+   "question": "the build strips an a11y comment that the committed docs/play/index.html carries (the rule survives). Keep the comment in the source and let the build drop it, or teach the build to keep it?",
+   "ci_gate": true
   },
   {
    "name": "boericke-repertory",
@@ -2177,5 +2178,5 @@
   }
  ],
  "owner_questions": 19,
- "ci_adopted": 83
+ "ci_adopted": 84
 }

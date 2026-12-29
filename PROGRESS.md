@@ -738,6 +738,17 @@ counts nothing is indistinguishable from a suite that fails, until someone runs 
 Both keep `links` red on their shields.io badges — a decision about what a page may load, recorded in
 `docs/OFF-ORIGIN-BADGES.md`, not made here. `claims` is green in both.
 
+**`bmi-bmr-tdee-macros-fluid-calculator`: the repository had already answered the question.**
+
+| Step | What happened |
+|---|---|
+| The gate | `claims` red — the self-test drives the **built** page, the build output is not committed, and the README stated no count |
+| The question the sweep had left open | "build in CI or commit the page?" |
+| The answer, already in the repository | `.github/workflows/test.yml` runs `npm install`, `npm run build`, `npm test` — **in that order**. `GATE.json` now names `npm run build --silent && node test-node.js` as the runner, so a checker runs what CI runs, in the order CI runs it |
+| The count | `test-node.js` counts the suite's `PASS` lines: **74 passed, 0 failed**; the README states it |
+| CI | a `gate-kit` job in `test.yml`, its own job with its own install |
+| Not done, deliberately | the build rewrites the tracked `docs/play/index.html` and drops an a11y comment the committed file carries (the rule survives). The comment is in the source and the build strips comments, so the committed page was hand-edited after a build — the same defect as `kitbox` today. The working tree was restored and the build output not committed. **The open question was replaced with this one** |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
