@@ -724,6 +724,20 @@ nothing but Node.
 **28 passed, 0 failed** (15 page + 13 worker). The README states it. The repository has no test workflow —
 only `build-apps.yml` — so the five checks got their own `test.yml`.
 
+**Two more claims cleared: `remedy-relationship-explorer` and `the-symphony-companion`.**
+
+| Repository | Commit | What was wrong |
+|---|---|---|
+| remedy-relationship-explorer | `aae9958` | two images the page asks for were missing (restored from `app-clip-loom`, declared); the runner called `retrofit-web-kit.test.js` with **no argument** where CI passes `docs/play/index.html` — the suite defaults to `app.html`, which this repository does not have; and its regex read `N/M assertions passed` while the suites print `9/9 passed` and `10/10 passed`, the worker suite printing `PASS` lines and no total at all. **24 passed, 0 failed** |
+| the-symphony-companion | `f347d3d` | the root `index.html` did not exist — the README says "Download `index.html` and open it", and the suite drives both copies; two images missing (same two, restored and declared); the runner's regex read `N/M assertions passed` while the suite prints `18 passed, 0 failed`. **18 passed, 0 failed** |
+
+**Both READMEs had been edited to say `0 passed, 1 failed`** — the number was wrong in the direction of
+looking like a failure, which is the same shape as `read-live-transform-app` earlier today. A runner that
+counts nothing is indistinguishable from a suite that fails, until someone runs the suite by hand.
+
+Both keep `links` red on their shields.io badges — a decision about what a page may load, recorded in
+`docs/OFF-ORIGIN-BADGES.md`, not made here. `claims` is green in both.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

@@ -1840,12 +1840,12 @@
    "gates": {
     "links": "red",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "61ff6d6",
-   "why": "links: five badges off-origin and two files the page asks for are missing; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `node test-node.js` exits non-zero here",
+   "commit": "aae9958",
+   "why": "links: the shields.io badges stay; recorded in docs/OFF-ORIGIN-BADGES.md",
    "question": "which two files does `docs/index.html` mean, and should the five badges be drawn locally?"
   },
   {
@@ -2042,12 +2042,12 @@
    "gates": {
     "links": "red",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "d8ea87c",
-   "why": "links: seven badges load from img.shields.io and two files the page asks for are missing; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero here",
+   "commit": "f347d3d",
+   "why": "links: the shields.io badges stay; recorded in docs/OFF-ORIGIN-BADGES.md",
    "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json \u2014 and say what the two files the page asks for should be"
   },
   {

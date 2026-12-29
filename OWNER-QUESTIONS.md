@@ -19,10 +19,10 @@ The `question` field on a repository is the only place a question lives; `tools/
 | 11 | **neon-runner** | drop the shields.io counters, move them to the README, or declare the exception in GATE.json | checked | links, claims |
 | 12 | **open-materia-medica** | is the root `remedies/` a leftover or the source of a build? `docs/STALE-COPY-remedies.md` sets out both readings, and 15,140 references depend on the answer | exempt | — |
 | 13 | **planner-pro** | is `docs/play/` built from a source or hand-copied? It decides where the 15-reference link fix belongs | checked | links, claims |
-| 14 | **remedy-relationship-explorer** | which two files does `docs/index.html` mean, and should the five badges be drawn locally? | checked | links, claims |
+| 14 | **remedy-relationship-explorer** | which two files does `docs/index.html` mean, and should the five badges be drawn locally? | checked | links |
 | 15 | **skin-case-tracker** | drop the shields.io counters, move them to the README, or declare the exception in GATE.json | checked | links |
 | 16 | **smartnote-scheduler** | pin vite to 5, add `legacy-peer-deps`, or commit a lockfile? The suite cannot install without one of the three | checked | claims |
-| 17 | **the-symphony-companion** | drop the shields.io counters, move them to the README, or declare the exception in GATE.json — and say what the two files the page asks for should be | checked | links, claims |
+| 17 | **the-symphony-companion** | drop the shields.io counters, move them to the README, or declare the exception in GATE.json — and say what the two files the page asks for should be | checked | links |
 | 18 | **unstoppable-mind-companion** | drop the shields.io counters, move them to the README, or declare the exception in GATE.json | checked | links, claims |
 | 19 | **whispering-body-first-aid** | drop the shields.io counters, move them to the README, or declare the exception in GATE.json | checked | links |
 
