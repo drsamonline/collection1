@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 92,
+ "checked_all_green": 91,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -28,12 +28,12 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "ok",
+    "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "the changelog heading is 4.3.0, and the note says 4.2.0 has no entry of its own",
-   "ci_gate": true
+   "commit": "ddaac59",
+   "why": "claims: the suite prints 218 on the runner where the README states 263; the gate-kit job was added on 2026-12-29 and removed the same day, because a gate that cannot pass is a red light nobody can switch off"
   },
   {
    "name": "BLINKTRANSFER",
@@ -2159,5 +2159,5 @@
   }
  ],
  "owner_questions": 0,
- "ci_adopted": 92
+ "ci_adopted": 91
 }

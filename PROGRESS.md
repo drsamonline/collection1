@@ -949,6 +949,18 @@ whispering-body-first-aid. CI count is 84 of 112.
 one tool (`cleanup-report`), 36 failures where the same suite read 263 passed when the coverage was
 recorded; the gate-kit job is in `ci.yml` and the first run on GitHub will say whether it holds.
 
+**The runner answered about All4ONE — and the answer was no.**
+
+| Step | What happened |
+|---|---|
+| The job added on trust | first run on GitHub: `claims` failed — `python3 tests/run_all.py exited 1`, **`README.md states 263 passed, the suite printed 218`** |
+| Its own `audit-and-sweep` job failed too | `prose tool counts match the registry (411) — README.md says [407]`. The card alt text and `assets/readme/card.svg` still said 407 working tools; both now say 411 and `scripts/audit.py` passes (47 checks) here. Commit `6ec646e` |
+| The gate job | **removed again** (commit `80a1380`) — a gate added where it cannot pass is a red light nobody can switch off |
+| Recorded | `All4ONE` back to red on `claims`; green 92 → 91, CI 92 → **91 of 112** |
+
+**Every green-gate repository runs the checks on every push: 91 of 91.** The one repository that left the
+green set did so because its suite does not pass on the runner, which is the check doing its job.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
