@@ -887,6 +887,20 @@ blind spot, not the repository's state. Counted from the run's job list instead:
 
 **Green went from 83 to 85** (ai-bridge and All4ONE), and the open questions from 20 to 15.
 
+**Five more answered — batch 2.**
+
+| # | Repository | The question | The answer taken, and applied |
+|---|---|---|---|
+| 6 | holistic | are `docs/play/` and `landing/` built or hand-copied? | **hand-copied** — no script writes them (`build-single-file.mjs` builds `dist/holistic.html` only). 27 references re-based in the copies: `assets/…` → `../../assets/…` from `docs/play/`, `../assets/…` and `../screenshots/…` from `landing/`, `app/` → `../docs/play/`, and `play/icon.svg` → `../assets/icon.svg`. Commit `ac807f0`; **5 of 5 ok** |
+| 7 | keygen | an admin token for branch protection | **left off, and it is already recorded** — the README's control table says NOT SET and gives the command (`gh api -X PUT repos/drsamonline/keygen/branches/main/protection` from an admin account). No repo change: the state and the reason were written down on 2026-12-13 |
+| 8 | kinemorph | is `docs/play/` built or hand-copied? | **hand-copied** — the studio builds with vite into `apps/studio`, and `docs/play` is a copy beside the docs. 14 references re-based, including three `apps/studio/*.html` pages whose `../favicon.svg` became `./public/favicon.svg`. Commit `1d29cce`; links ok. `claims` stays red: the suite is playwright and needs browsers |
+| 9 | musicgen | is `docs/play/` built or hand-copied? | **hand-copied** — the app is built at the repository root, not into `docs/`. `docs/index.html` `app/` → `../app/` (7), `docs/play/index.html` `../app/` → `../../app/` (1). Commit `60562a5`; **5 of 5 ok** |
+| 10 | neon-engine | drop the shields.io counters, move them to the README, or declare the exception? | **moved to the README** — the landing page is the offline-first artifact and was fetching its own badges; the five `<img>` tags are off the page, the counters are stated in the README and the decision in `docs/OFF-ORIGIN-BADGES.md`. Commit `f7de33f`; **5 of 5 ok** |
+
+**Green 85 → 88, open questions 15 → 10.** The five repositories that became green (All4ONE, ai-bridge,
+holistic, musicgen, neon-engine) have **no gate-kit job yet** — that is the next piece of work, and the
+CI count is still 83 of 112.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

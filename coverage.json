@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 85,
+ "checked_all_green": 88,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -1432,15 +1432,13 @@
    "name": "holistic",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "073dc63",
-   "why": "links: docs/play and landing are copies whose relative links point at the repository root: 27 references across 3 pages, recorded in docs/STALE-COPY-links.md rather than rewritten, because whether they are built or hand-copied decides where the fix belongs",
-   "question": "is `docs/play/` and `landing/` built from a source or hand-copied? It decides where the 27-reference link fix belongs"
+   "why": "27 links re-based in the copies (hand-copied, no build writes them)"
   },
   {
    "name": "homoeopathic-materia-medica-repertory-json",
@@ -1481,22 +1479,20 @@
   {
    "name": "keygen",
    "status": "exempt",
-   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against",
-   "question": "an admin token for branch protection \u2014 this token gets 403 on the protection API"
+   "why": "no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against"
   },
   {
    "name": "kinemorph",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "d56250f",
-   "why": "links: 14 references across 5 pages: the docs/play copy's relative links point at the repository root; recorded in docs/STALE-COPY-links.md; claims: the page the suite drives is one of those copies",
-   "question": "is `docs/play/` built from a source or hand-copied? It decides where the 14-reference link fix belongs"
+   "why": "claims: the suite is playwright and needs browsers this machine has no runner for"
   },
   {
    "name": "kinemotif",
@@ -1664,29 +1660,25 @@
    "name": "musicgen",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "e4c8844",
-   "why": "links: 7 references across 2 pages: the docs/play copy's relative links point at the repository root; recorded in docs/OFF-ORIGIN-BADGES.md",
-   "question": "is `docs/play/` built from a source or hand-copied? It decides where the 7-reference link fix belongs"
+   "why": "8 links re-based to ../app/ and ../../app/"
   },
   {
    "name": "neon-engine",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "354e747",
-   "why": "links: five badges load from img.shields.io; the decision is recorded in docs/OFF-ORIGIN-BADGES.md and nothing was deleted",
-   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
+   "why": "the five shields.io badges are off the page and stated in the README"
   },
   {
    "name": "neon-games",
@@ -2171,6 +2163,6 @@
    "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   }
  ],
- "owner_questions": 15,
+ "owner_questions": 10,
  "ci_adopted": 83
 }
