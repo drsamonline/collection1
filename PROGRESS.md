@@ -984,6 +984,18 @@ green set did so because its suite does not pass on the runner, which is the che
 **The job stays in `ci.yml`**, red on the runner, with the diagnostic that names the file. Recorded here
 rather than flipped again.
 
+**All4ONE green on the runner — 90 of 92 readable jobs are success, 0 failure.**
+
+| Step | What happened |
+|---|---|
+| The diagnostic did its work | `test_hostile_input.py failed and printed no count` now printed the tail under it: `core.tool.ToolError: This tool needs docx — pip install python-docx` |
+| Why | the hostile-input matrix runs every text tool, and `text_to_docx` is one of them; the audit job above installs `pillow pypdf openpyxl python-docx cryptography psutil`, the gate-kit job installed only pytest. Commit `1776a75` |
+| And before that | `cleanup-report` timed out in the sweep (40.7 s here) → added to `SKIP_TOOLS` (`25030d1`); `run_all` now prints the tail of a file that dies without a summary (`763e276`) |
+| The runner's answer | `gate-kit success`, and `audit-and-sweep success` in the same run |
+
+**Fleet CI: 90 success, 0 failure, 2 unreadable (`forge`, `knowledge`).** Green on the gate: 92; running
+the checks in CI: 92 of 112.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
