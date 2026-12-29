@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 83,
+ "checked_all_green": 85,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -27,14 +27,12 @@
    "status": "checked",
    "gates": {
     "links": "ok",
-    "meta": "red",
+    "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "ddaac59",
-   "why": "meta: VERSION is 4.3.0 and the changelog's newest heading is 4.1.0; two releases are described nowhere, and only the owner can say what shipped",
-   "question": "what shipped in 4.2.0 and 4.3.0? VERSION is 4.3.0 and the changelog's newest heading is 4.1.0"
+   "why": "the changelog heading is 4.3.0, and the note says 4.2.0 has no entry of its own"
   },
   {
    "name": "BLINKTRANSFER",
@@ -412,15 +410,13 @@
    "name": "ai-bridge",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "c9b347f",
-   "why": "links: docs/debate/index.html asks for badges/build.svg and the tree does not have it; the options are recorded in docs/MISSING-BADGE.md rather than a build status invented; claims: TypeScript: the suite has no runner on this machine",
-   "question": "what should step 1 of the debate diagram say, given that no build status was measured?"
+   "why": "the build badge became plain text and the handshake suite prints 18 passed"
   },
   {
    "name": "ambient-sound-studio",
@@ -1149,7 +1145,6 @@
    },
    "commit": "8eb998f",
    "why": "all five gates ok after the fix",
-   "question": "the build strips an a11y comment that the committed docs/play/index.html carries (the rule survives). Keep the comment in the source and let the build drop it, or teach the build to keep it?",
    "ci_gate": true
   },
   {
@@ -1160,8 +1155,7 @@
   {
    "name": "book-kit",
    "status": "exempt",
-   "why": "no test suite, so `claims` has nothing to compare a count against",
-   "question": "what are `concept.svg`, `support-portrait.jpg` and `upi-qr.svg`, and under what licence? They are declared `unverified`, which the assets gate refuses"
+   "why": "no test suite, so `claims` has nothing to compare a count against"
   },
   {
    "name": "canteen-lan",
@@ -1293,8 +1287,7 @@
   {
    "name": "drsohil-site",
    "status": "exempt",
-   "why": "no `.html` in the tree, so `links` has nothing to check",
-   "question": "which LICENSE, and which TypeScript runner? The repository carries no licence file and its `.test.ts` files have no runner"
+   "why": "no `.html` in the tree, so `links` has nothing to check"
   },
   {
    "name": "dumps",
@@ -2178,6 +2171,6 @@
    "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   }
  ],
- "owner_questions": 20,
+ "owner_questions": 15,
  "ci_adopted": 83
 }

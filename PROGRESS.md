@@ -875,6 +875,18 @@ of what CI runs: `FORCE_COLOR` is the difference between a passing suite and `0 
 probe looks at the latest run of each workflow and `pico`'s `ci` workflow has several; that is the probe's
 blind spot, not the repository's state. Counted from the run's job list instead: success.
 
+**Five questions answered, the first batch of twenty.**
+
+| # | Repository | The question | The answer taken, and applied |
+|---|---|---|---|
+| 1 | ai-bridge | what should step 1 of the debate diagram say, no build status having been measured? | `badges/build.svg` was never drawn because there is no build status to draw. "step 1 of 7" is a plan, not a measurement, so it is a plain text chip in the same row. The other six badges are measurements and stay. Its handshake suite prints `18/18 checks passed` — a fraction the claims check cannot read — so `test-node.js` prints **18 passed, 0 failed** and `GATE.json` runs build, test, clean. Commit `72c7858`; **5 of 5 gates now ok** |
+| 2 | All4ONE | what shipped in 4.2.0 and 4.3.0? | no release was tagged for either; `v4.1.0` is the last. The `Unreleased — since 4.1.0` heading becomes `4.3.0 — everything since 4.1.0`, and the note under it says 4.2.0 has no entry of its own and the work is one block. Nothing was split or guessed. Commit `98881d0`; **meta now ok** |
+| 3 | bmi-bmr-…-calculator | keep the a11y comment in the source or teach the build to keep it? | the built file is the build's output. The comment lives in `src/clinical-health-calculator.html`; the build strips every comment it emits and the rule survives. Commit `ea2ba98` |
+| 4 | book-kit | what are the three unverified assets, and under what licence? | `support-portrait.jpg` and `upi-qr.svg` are **byte-identical** to the fleet copies (`app-clip-loom` declares them own: md5 `fa8e551b…`, `750ce92f…`); `concept.svg` is a hand-authored diagram for this repository's own docs. All three declared own / own. Commit `476bd50`; assets gate ok |
+| 5 | drsohil-site | which LICENSE, which TypeScript runner? | **PolyForm Noncommercial 1.0.0** — the fleet licence — added as `LICENSE`; and the runner is **`bun test`**: both `.test.ts` files import from `bun:test`. No count is stated, because bun is not on this machine. Commit `fe558d9` |
+
+**Green went from 83 to 85** (ai-bridge and All4ONE), and the open questions from 20 to 15.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
