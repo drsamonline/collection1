@@ -915,6 +915,23 @@ CI count is still 83 of 112.
 `smartnote-scheduler`, `smlz`, `the-symphony-companion`, `unstoppable-mind-companion`,
 `whispering-body-first-aid`.
 
+**Batch 4 — the last six questions, and the list is empty.**
+
+| # | Repository | The answer taken, and applied |
+|---|---|---|
+| 16 | open-materia-medica | **the root `remedies/` is a leftover — deleted**, with the stray root `dedication.html` (identical to `docs/play/dedication.html`). `tools/check_content.py` now reads `docs/play/remedies` as the portraits directory and its "served copy mirrors the source" section is gone with the second copy; `test_check_content.py` updated and still catches 7 of 7 mutations. Commit `d000d0e`: **links 25,408 checked, none missing** (was 15,140 missing) |
+| 17 | smartnote-scheduler | **vite pinned to ^5.4.20** — what `@builder.io/vite-plugin-jsx-loc@0.1.1` requires and what the other plugins accept. `npm install` completes (651 packages), a lockfile is committed, vitest runs **40 passed**, `test-node.js` prints it, README states it. **But the repository is archived and read-only — the push is refused (403)**, so the commit is local only and the manifest still records it red |
+| 18 | smlz | **one stated count allowed, narrowly**: `tools/check_docs.py` strips fenced code blocks before looking for a count in prose — a fence is a transcript of a command, the prose around it is still checked. README now ends with a Tests block showing `node test-node.js` → `50 passed, 0 failed`; check_docs agrees (90 claims) and the gate-kit job is back in `test.yml`. Commit `7215dae`; **5 of 5 ok** |
+| 19 | the-symphony-companion | **seven badges drawn locally** by badge-kit and declared; the two files the page asked for were the portrait and the UPI QR, restored earlier. Commit `edc904d`; **5 of 5 ok** |
+| 20 | unstoppable-mind-companion | **four drawn locally, the GitHub star counter dropped** — it is GitHub's figure, not this repository's claim. Commit `058e814`; links ok, `claims` stays red (WebKit) |
+| 21 | whispering-body-first-aid | **five drawn locally, the star counter dropped.** Commit `cd38aa9`; **5 of 5 ok** |
+
+**Green 89 → 92, open questions 6 → 0.** Every question this sweep could raise has an answer recorded.
+
+**What is left is mechanical**: eight green repositories have no gate-kit job yet — All4ONE, ai-bridge,
+holistic, musicgen, neon-engine, remedy-relationship-explorer, the-symphony-companion,
+whispering-body-first-aid. CI count is 84 of 112.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 112,
- "checked_all_green": 89,
+ "checked_all_green": 92,
  "exempt": 111,
  "pending": 12,
  "pending_blocked": 12,
@@ -1741,8 +1741,7 @@
   {
    "name": "open-materia-medica",
    "status": "exempt",
-   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check",
-   "question": "is the root `remedies/` a leftover or the source of a build? `docs/STALE-COPY-remedies.md` sets out both readings, and 15,140 references depend on the answer"
+   "why": "no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check"
   },
   {
    "name": "optical-kit",
@@ -1932,8 +1931,7 @@
     "assets": "ok"
    },
    "commit": null,
-   "why": "claims: the dependency tree cannot be installed from a clean checkout: `npm install` fails ERESOLVE, vite ^7.1.7 against @builder.io/vite-plugin-jsx-loc requiring vite ^4 or ^5, and there is no lockfile; the suite needs vitest",
-   "question": "pin vite to 5, add `legacy-peer-deps`, or commit a lockfile? The suite cannot install without one of the three"
+   "why": "claims: the repository is archived and read-only: the vite pin that fixes the ERESOLVE is committed locally but the push is refused (403). Verified locally: npm install succeeds, vitest 40 passed, 5 of 5 gates ok"
   },
   {
    "name": "smlz",
@@ -1941,13 +1939,12 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "red",
+    "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": null,
-   "why": "claims: `tools/check_docs.py` forbids a test count in the documentation (\"counts live in the badge and docs/STATUS.md\"), and the badge reads \"tests: in CI\" with no number. gate-kit's claims needs a stated \"N passed\"; the two rules cannot both hold. The job was removed on 2026-12-29 rather than left red",
-   "question": "counts stay out of the documentation (check_docs.py forbids one) or one stated count is allowed in the README so gate-kit's claims check can read it?"
+   "why": "the README states its count in a fenced transcript and check_docs skips fences",
+   "ci_gate": true
   },
   {
    "name": "sorex",
@@ -2022,15 +2019,13 @@
    "name": "the-symphony-companion",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "f347d3d",
-   "why": "links: the shields.io badges stay; recorded in docs/OFF-ORIGIN-BADGES.md",
-   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json \u2014 and say what the two files the page asks for should be"
+   "why": "seven badges drawn locally; the portrait and UPI QR restored"
   },
   {
    "name": "today-card",
@@ -2056,15 +2051,14 @@
    "name": "unstoppable-mind-companion",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "2b72897",
-   "why": "links: five badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md; claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have",
-   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
+   "why": "claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have"
   },
   {
    "name": "volumen",
@@ -2136,15 +2130,13 @@
    "name": "whispering-body-first-aid",
    "status": "checked",
    "gates": {
-    "links": "red",
+    "links": "ok",
     "meta": "ok",
     "claims": "ok",
     "docs": "ok",
     "assets": "ok"
    },
-   "commit": "098c357",
-   "why": "links: six badges load from img.shields.io; recorded in docs/OFF-ORIGIN-BADGES.md",
-   "question": "drop the shields.io counters, move them to the README, or declare the exception in GATE.json"
+   "why": "five badges drawn locally, the star counter dropped"
   },
   {
    "name": "widgets-kit",
@@ -2158,6 +2150,6 @@
    "why": "blocked: a .NET suite, and this machine has no `dotnet`"
   }
  ],
- "owner_questions": 6,
- "ci_adopted": 83
+ "owner_questions": 0,
+ "ci_adopted": 84
 }
