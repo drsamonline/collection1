@@ -804,6 +804,19 @@ before the runner saw it. Rewritten with a full stop. That guard is exactly what
 **Still failing on GitHub:** `GENTOOL` and `neonboom` — both `exited 1` with no count, neither yet
 reproduced in a clean environment.
 
+**The last two GitHub failures, and one that had been red for four days.**
+
+| Repository | Commit | What it was |
+|---|---|---|
+| GENTOOL | `a63d3fe` | its test job installs `-e ".[dev]"`, the gate-kit job installed `-e .`. Reproduced in a clean venv with the extras: **208 passed, 17 skipped**; without `capstone` (a dev extra, absent here) **207 passed, 18 skipped** — the number the README had. Both stated now |
+| neonboom | `5faeaad` | its `headless` job installs a Chrome (`browser-actions/setup-chrome@v1`), sets `CHROME_PATH`, and builds the standalone bundle first; the gate-kit job did none of the three, and both suites drive a real Chrome. Also its runner looked for `N/M assertions passed` while the suites print `75 passed · 0 failed · 75 assertions` — a green run counted 0. **197 passed, 0 failed** now |
+| tessera | `549d588` | `scripts/check_docs.py` counts every `def test_` (750) and requires a `# N tests` claim equal to it; the claim it found was `# 746 tests, 4 skipped` — 746 is what **passes**, not what exists. `DOCS STALE — README says 746 tests, the suite has 750`. **Red since 25 December** |
+| lexora | `99353c6` | installing `-e ".[dev,pdf,gui,ocr]"` alone failed with exit 2: PySide6 cannot be imported on a bare runner without `libegl1 libgl1 libxkbcommon0`, and the GUI suite needs `QT_QPA_PLATFORM=offscreen`. Its own test job does all three; the gate-kit job now does too |
+
+**What the four have in common.** Each gate-kit job was written by copying the install line out of the
+repository's own test job and leaving behind the lines around it — the apt step, the env var, the build,
+the extra. The runner is the only thing that reads all of them.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
