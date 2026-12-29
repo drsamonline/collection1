@@ -782,6 +782,28 @@ repository failed on the first real run. So the isolation test was not isolation
 not evidence that a job will pass, and the ten failures are the price of having believed it was. **The
 check that counts is the one on the runner.**
 
+**The GitHub failures, worked through: four of six fixed, and all four were the count, not the code.**
+
+| Repository | Commit | What GitHub said | What it was |
+|---|---|---|---|
+| test-kit | `b53aa99` | 46 stated, 42 printed | job did not install `jsdom`, which four assertions need |
+| kosh | `3af417c` | 132 stated, 131 printed | one test does `pytest.importorskip("weasyprint")`; **131 passed, 1 skipped** without it, 132 with. README now states both |
+| KILN | `a949d5c` | 600 stated, 595 printed | five tests in `test_workflow.py` skip without `pyyaml`; **595 passed, 5 skipped**. README now states both |
+| tessera | `76d471b` | 746 or 749 stated, 747 printed | three states, not two: 746 (stdlib), **747 with `requirements-dev.txt`**, 749 with PyYAML and openapi-spec-validator too. All three now stated |
+| lexora | `6cf2d86` | pytest exited 1 | the gate-kit job installed `-e .` where the repository's own test job installs `-e ".[dev,pdf,gui,ocr]"`. Without `pdf`: **8 failed** on `PDF ingestion needs pypdf`; the test job passed in the same run |
+
+**Every one was reproduced in a clean virtualenv with only the job's own install.** That is the check the
+earlier "move node_modules aside" was trying to be and was not: a fresh interpreter with nothing else on
+it is the runner, and my sandbox — with `weasyprint`, `pyyaml`, `jsdom`, `openapi-spec-validator` in it from
+other work — is not.
+
+**And one of the edits broke the suite it was fixing.** `KILN` has a prose guard that refuses an em dash in
+its own documentation; the sentence I wrote to state the two counts used one, and five tests went red
+before the runner saw it. Rewritten with a full stop. That guard is exactly what this sweep is about.
+
+**Still failing on GitHub:** `GENTOOL` and `neonboom` — both `exited 1` with no count, neither yet
+reproduced in a clean environment.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
