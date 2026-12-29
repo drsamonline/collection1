@@ -749,6 +749,39 @@ Both keep `links` red on their shields.io badges — a decision about what a pag
 | CI | a `gate-kit` job in `test.yml`, its own job with its own install |
 | Not done, deliberately | the build rewrites the tracked `docs/play/index.html` and drops an a11y comment the committed file carries (the rule survives). The comment is in the source and the build strips comments, so the committed page was hand-edited after a build — the same defect as `kitbox` today. The working tree was restored and the build output not committed. **The open question was replaced with this one** |
 
+**The first time the CI jobs were checked on GitHub rather than locally — 68 green, 10 failing.**
+
+Every job so far was verified by running the same commands in the sandbox. That is not the same thing, and
+this is the first look at the real runs: `gh api .../actions/runs` then each run's jobs.
+
+| Result | Count |
+|---|---|
+| `gate-kit` job **success** on GitHub | **68** |
+| `gate-kit` job **failure** | **10** |
+| No `gate-kit` job in any recent run yet (added today, or the workflow has not fired) | 4 — `APEX`, `Nived`, `backup`, `smlz` |
+| API error while asking | 2 — `forge`, `knowledge` |
+
+**The failures, and what they say.**
+
+| Repository | What GitHub reported |
+|---|---|
+| test-kit | `README.md — states 46 or 46 passed, the suite printed 42` — **fixed**: the job did not install `jsdom`, which four assertions need and the repository's own test job installs. My local run passed because that clone had jsdom in its `node_modules` |
+| kosh | `states 132 passed, the suite printed 131` |
+| KILN | `states 600 passed, the suite printed 595` |
+| GENTOOL | `pytest — exited 1`, no count |
+| lexora | `pytest — exited 1`, no count |
+| tessera | `pytest — exited 1`, no count |
+| neonboom | `node test-node.js — exited 1` |
+| app-builder | the failing job was `test (sandbox-kit)`, **not** `gate-kit` — a pre-existing systemd-scope error on the runner |
+| eldervale | the failing job was `build` — `play/ is stale — run npm run build and commit`, pre-existing |
+| Repertorium-Publicum | the failing job was the Pages deploy — `Get Pages site failed`, pre-existing |
+
+**What this says about my own verification.** "Move `node_modules` aside and run" was the test I used to
+decide whether a repository's suite needs an install. It passed for `test-kit` — and the job I gave that
+repository failed on the first real run. So the isolation test was not isolation: a passing local run is
+not evidence that a job will pass, and the ten failures are the price of having believed it was. **The
+check that counts is the one on the runner.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
