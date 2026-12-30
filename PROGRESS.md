@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**57 of 72 complete.** Last updated 2026-12-29.
+**58 of 72 complete.** Last updated 2026-12-30.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -1074,6 +1074,16 @@ that names the missing tool. No open questions.**
 and 12 pending repositories each need a host that is not reachable here (rust-lang, dot.net) or a binary
 the sandbox refuses to run (a browser). The one thing that would open eight of them is an administrator
 adding `static.rust-lang.org` and `dot.net` to the egress allowlist.
+
+**2026-12-30: P2-16 closed — the decision was the missing piece, not the work.**
+
+| What the row was waiting for | Now |
+|---|---|
+| branch protection on `keygen` — `GET` and `PUT` both return `403 Resource not accessible by integration`, so it is an owner action | **stays off**, your answer to that question; the repository's README already records the control as **NOT SET** with the exact command an admin would run |
+| what the repository can do itself | already done: the build workflow is `workflow_dispatch` only, the issued-licence register is out of the key store, the scan runs from forge's runner with a path-based exception |
+
+**58 of 72 closed, 14 open.** The figures, the phase table (P2 16/4) and the summary line are updated;
+`check-progress` agrees.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
