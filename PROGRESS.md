@@ -1047,6 +1047,20 @@ repositories run the checks on every push.
 | `HHMSPHARMA` | `client/reports_ui.py` imports `tkinter`; there is no `libtk8.6.so` and no apt here |
 | `kinemorph` | Chromium **installs** into a writable path (125.9 MB) and the studio builds, but the browser closes on launch — 4 tests fail, all at `browserType.launch`. A browser this sandbox cannot run |
 
+**2026-12-30: the fifteen red gates left, each tried again and each blocked by this sandbox, not by the repository.**
+
+| Class | Repositories | What was tried, and what answered |
+|---|---|---|
+| no toolchain | ClinicDesk, DriveVault, Homeopathy, WinForge, WinGetPro, feather (Rust) · sorex (C) · lumen (Dart) | `which cargo rustc gcc g++ cc dart make autoconf` returns nothing. Nothing to try |
+| a GUI toolkit | HHMSPHARMA | `client/reports_ui.py` imports `tkinter`; `import tkinter` → `libtk8.6.so: cannot open shared object file`. Without that module the suite is **59 passed, 2 failed, 1 skipped** — the two failures (`test_first_run_wizard_form_check_accepts_a_valid_form`, `test_gui_client_headless_test_mode`) need the same library |
+| a native build | SmartNotes | `npm ci --legacy-peer-deps` (the line its own CI uses) now gets past the ERESOLVE and stops at `better-sqlite3`: `prebuild-install warn install No prebuilt binaries found` then `node-gyp rebuild`, with no compiler on the machine |
+| a browser | kinemorph, neon-runner, unstoppable-mind-companion | Chromium **installs** into a writable path (125.9 MB) and the studio **builds** (14 s), but `chromium.launch()` returns `Target page, context or browser has been closed` on a three-line page — before any repository code runs. WebKit does not install at all |
+| archived | smartnote-scheduler | push refused (403) |
+| no suite of its own | iamsingle-sfwa-directory | nothing to state a count about |
+
+**That is the floor of what this machine can reach: 97 green, 97 of 97 in CI, 15 red each with a reason
+that names the missing tool. No open questions.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
