@@ -1019,6 +1019,34 @@ the checks in CI: 92 of 112.
 **Each got its gate-kit job the same day.** Green 92 → 96, CI 92 → **96 of 112** — 96 of 96 green-gate
 repositories run the checks on every push.
 
+**2026-12-30: the four jobs added yesterday were re-probed — three failed on the runner, all three fixed.**
+
+| Repository | The runner said | The fix | Now |
+|---|---|---|---|
+| lockhtml | `pytest … printed no "N passed" line` — the gate job installed **npm** packages in a **Python** repository | the job installs `-e ".[dev]"`, the same line its test job uses; `bd17b71` | **success** |
+| skin-case-tracker | `npm error ENOENT … package.json` — this repository has no `package.json` | `npm install --no-save happy-dom`, by name; `cf23c56` | **success** |
+| mnemosyne-companion | same ENOENT | same; `d2da072` | **success** |
+| idle-city-ages-of-growth | — | — | **success** |
+
+**planner-pro: green, and its job needed Chrome.**
+
+| Step | What happened |
+|---|---|
+| the red gate | `smoke.mjs` asserted a marked *today* inside a grid fixed on **November 2026** — it passed in November and failed on 1 December. The assertion now asks the current month and returns to November for the checks after it |
+| the runner it calls | looked in `tests/` where the directory is **`test/`**, and matched `N/M assertions passed` where the suite prints `122/122 checks passed` |
+| result | **122 passed, 0 failed**, 5 of 5 gates ok; commits `fe1bfe7` and `2d64553` |
+| the job | added, then failed with `the suite printed 0` — the page suite launches a browser. It now uses `browser-actions/setup-chrome` and `CHROME_PATH`, like the e2e job; `fbd925d` → **gate-kit success** |
+
+**Green 96 → 97, CI 96 → 97 of 112. Runner: 95 success, 0 failure, 2 unreadable (`forge`, `knowledge`).**
+
+**Three that could not be done from here, with what stopped them.**
+
+| Repository | What stopped it |
+|---|---|
+| `SmartNotes` | the sandbox **segfaults** on `npm install` for its tree (1.6 GB limit). Its own CI already runs `npm ci --legacy-peer-deps`, so the ERESOLVE has a working answer there; a vite-5 pin could not be verified here and was reverted, not pushed |
+| `HHMSPHARMA` | `client/reports_ui.py` imports `tkinter`; there is no `libtk8.6.so` and no apt here |
+| `kinemorph` | Chromium **installs** into a writable path (125.9 MB) and the studio builds, but the browser closes on launch — 4 tests fail, all at `browserType.launch`. A browser this sandbox cannot run |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
