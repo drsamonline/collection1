@@ -1061,6 +1061,20 @@ repositories run the checks on every push.
 **That is the floor of what this machine can reach: 97 green, 97 of 97 in CI, 15 red each with a reason
 that names the missing tool. No open questions.**
 
+**2026-12-30, second pass: the toolchains are not missing by accident — the egress allowlist refuses them.**
+
+| Attempt | What answered |
+|---|---|
+| `curl https://sh.rustup.rs` | `SSL_ERROR_SYSCALL` — the sandbox policy says **`static.rust-lang.org` and `dot.net` are not on the egress allowlist**; repeating or changing client gets the same refusal |
+| `curl https://pypi.org/simple/` and `https://registry.npmjs.org/` | **200** — so a toolchain that ships on PyPI or npm would install, and one that ships from its own host cannot |
+| the headless browser, run directly | `chrome-headless-shell --no-sandbox --dump-dom about:blank` → **exit 133, Trace/breakpoint trap** before it prints anything. With `--single-process --disable-gpu` and with `--no-zygote` under Playwright: the same. It is the sandbox, not the page |
+| a C compiler | `sorex` builds with autotools (`configure.ac`, `Makefile.am`); there is no `make`, `autoconf` or `cc`, and neither PyPI nor npm ships those |
+
+**What this leaves.** Nothing on this machine is waiting on a decision of mine or yours: the 15 red gates
+and 12 pending repositories each need a host that is not reachable here (rust-lang, dot.net) or a binary
+the sandbox refuses to run (a browser). The one thing that would open eight of them is an administrator
+adding `static.rust-lang.org` and `dot.net` to the egress allowlist.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
