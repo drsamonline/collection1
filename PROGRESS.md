@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**58 of 72 complete.** Last updated 2026-12-30.
+**59 of 72 complete.** Last updated 2026-12-30.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -1189,6 +1189,18 @@ the worker check.
 
 **The three readings now in every copy**: an inline `addAll([ … ])` list, a worker that precaches nothing
 and caches at run time, a build whose asset names carry a content hash.
+
+**2026-12-31: P2-18 closed — Part 13's four criteria are met.**
+
+| # | Criterion | Measured |
+|---|---|---|
+| 1 | every repository that ships a service worker has a check that reads it | **70 of 70** |
+| 2 | the check bites | a planted `<script src="planted.js">` is named and it exits 1; removed, exits 0 |
+| 3 | the check runs where the code changes | **70 of 70 in CI** — a step in the gate-kit job, and its own workflow where that job cannot exist (`unstoppable-mind-companion`) |
+| 4 | every defect it found is fixed or recorded | **15 workers fixed across 13 repositories**; the page-referenced survey reads **0** |
+
+**59 of 72 closed, 13 open.** The box is ticked, the phase table (P2 17/3) and the summary lines updated,
+and `check-progress` agrees.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
