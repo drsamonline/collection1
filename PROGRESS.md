@@ -1097,6 +1097,22 @@ adding `static.rust-lang.org` and `dot.net` to the egress allowlist.
 | The 4 unreadable | no array to read at all |
 | Nothing changed in those repositories | the count is the survey; the per-repository fix is the next increment |
 
+**2026-12-31: P2-18's sixth increment — the count that matters is the page, not the tree, and the first three are fixed.**
+
+| Correction | Detail |
+|---|---|
+| what I counted yesterday | `SW.check` reports every file in the tree the worker does not cache — 34 workers. A screenshot, a test fixture and the server directory are not the offline shell |
+| what counts | the files the page actually loads: **12 workers** — Repertorium-Publicum 9, Cobble 8, remedy-relationship-explorer 8, pico 7, TaskMeet 6, eon-commando (docs) 5, holistic 5, BLINKTRANSFER 2, skin-case-tracker 2, whispering-body-first-aid 1 in each copy, dashboard 1 |
+
+| Fixed and pushed | Commit | What was uncached |
+|---|---|---|
+| skin-case-tracker | `c309a2f` | `web-kit.js`, `export-kit.js`; CACHE hhms-v3 → v4 |
+| whispering-body-first-aid | `89c212c` | `web-kit.js` in both workers; fab-v1 → v2 |
+| dashboard | `398254b` | `changes.json`; dc-v3 → v4 |
+
+**Nine remain.** Each was verified the same way before pushing: the page-referenced check reports 0
+uncached, and 5 of 5 gates ok.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
