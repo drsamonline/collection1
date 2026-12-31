@@ -1222,6 +1222,24 @@ and `check-progress` agrees.
 **Written in Samhati**: `docs/MXC-EVALUATION.md`, and the decision line in `docs/EXEC-TIER.md` §7 points at
 it — commit `526694d`; 457 passed, 1 skipped; 5 of 5 gates ok. **60 of 72 closed, 12 open.**
 
+**2026-12-31: P3-03's two numbers, measured — lini is 717 KiB and 8.6 ms.**
+
+| What | Number |
+|---|---|
+| lini-wasm 1.1.1 (MIT, monfa-red/lini), the WASM module raw | **1,998,357 bytes** |
+| the same module gzipped | **734,215 bytes (717 KiB)** — Node and browser builds are the same bytes |
+| the package's own three-box example | **8.6 ms**, 2,791 bytes of SVG (after instantiation) |
+| a 50-node chain · 200-node · 500-node | 558 ms · 2,549 ms · **40,908 ms** — the layout is superlinear |
+| the first call in a fresh process | about 80 ms more: the module instantiated once per page |
+
+**The download is the whole argument**: 717 KiB is more than any other asset a single-file app here
+ships, and it lands before the first diagram. The time is not the cost. Written into markdown-kit's
+`docs/DIAGRAM-LINI.md` — commit `d5b3894`; 137 passed, 0 failed; 5 of 5 gates ok.
+
+**The row stays open**: what blocks it now is the owner's five budget decisions — which consumer carries
+the 717 KiB first. There is no committed lini diagram in `docs/`, so the ladder is a constructed chain of
+N boxes and is stated as such.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
