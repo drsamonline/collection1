@@ -1148,6 +1148,23 @@ workers caching fewer files than their page loads.
 TaskMeet `e59ee4d` · remedy `a7bf92c` · eon-commando `f6984e5` · Cobble `3074d04` ·
 Repertorium-Publicum `e62897a`. **5 of 5 gates ok in all eleven.**
 
+**2026-12-31: P2-18's ninth increment — 53 more repositories got the check, 4 could not.**
+
+| What was done | Detail |
+|---|---|
+| copied `tools/check-sw.mjs` into | the 57 repositories that still had a worker and no check |
+| result | **53 exit 0 with a real `ok` line**; all committed and pushed, with the step in their gate-kit job |
+| gates | re-run on a sample of seven: 5 of 5 ok |
+
+| The four that did not pass — left as they were | What the check said |
+|---|---|
+| `Nived`, `the-symphony-companion` | **no cache list to read** — their workers keep the list in a shape the script does not parse yet |
+| `eldervale` | `play/` is a built bundle; the page loads hashed asset names the worker does not list |
+| `helioprism` | `src/sw.js` lists `manifest.json`, `icon-192.svg`, `icon-512.svg` — **none exists beside it** — and misses thirteen files the module graph imports |
+
+**A check that only prints notes is not a check**: the count that matters is the 54 that print an `ok` line
+for a worker, not the 57 that exit 0.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
