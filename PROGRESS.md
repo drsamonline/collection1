@@ -1240,6 +1240,18 @@ ships, and it lands before the first diagram. The time is not the cost. Written 
 the 717 KiB first. There is no committed lini diagram in `docs/`, so the ladder is a constructed chain of
 N boxes and is stated as such.
 
+**2026-12-31: Part 14 — the twelve open tasks, and what each is waiting for.**
+
+| Waiting for | Tasks |
+|---|---|
+| Rust (no cargo here) | P1-03, P1-04, P1-05, P1-06, P1-19, P1-28 — six |
+| a C toolchain | P1-16 (the four ports), P1-20 (heavenzip) — two |
+| volumen's `--format=markdown` (its own P2 phase, Jan–Feb 2027) | P1-15, P2-11 — two |
+| the board half | P2-08 — one |
+| your five budget decisions | P3-03 — one; its numbers now exist (717 KiB, 8.6 ms) |
+
+**Nothing in the twelve is waiting on a sweep, a gate or a question — those are all at zero.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

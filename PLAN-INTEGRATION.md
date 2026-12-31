@@ -1026,3 +1026,27 @@ purpose, and a build whose asset names carry a content hash.
 builds the path of at run time is invisible to it; `eldervale`'s hashed assets are noted as cached at run
 time rather than proved to be. And a worker that is correct today is one `<script>` tag away from not being
 — which is why the check is in CI and not in a report.
+
+## Part 14 — the twelve open tasks, and what each is waiting for
+
+Read 2026-12-31, after P2-18 and P2-10 closed. The box is unticked on all twelve for a reason that is not
+this plan's to decide: a toolchain the sandbox does not have, a phase in another repository, a board, or
+an owner's budget.
+
+| Task | Waiting for | Where that was read |
+|---|---|---|
+| P1-03 `trestle uproot` residue sweep + `vanish` MFT scan | Rust: `src/*.rs`, no cargo here | the row |
+| P1-04 `trestle titan` tweak catalogue with verified backup/undo | Rust | the row |
+| P1-05 `savehorse pulse` trim + policy engine with dry-run | Rust | the row |
+| P1-06 `sift` / `scout` sharpened against fd, ripgrep, dust | Rust | the row |
+| P1-19 pure-Rust codec ports for ziptastic | Rust | the row |
+| P1-28 CLDR palette: frecency, `/grep`, ignore-aware `/find`, `/ps`, calculator functions, a measured budget | Rust — "every one is `src/*.rs`, this sandbox has no Rust toolchain" | the row |
+| P1-16 save-page-as-one-file in nodus, sorex, volumen, The_Browser, a2z | the four C/C++ ports: "an uncompiled save path is worse than an absent one" | the row |
+| P1-20 parallel pipeline scheduler for heavenzip profiles | C, and heavenzip is a pending repository | coverage.json |
+| P1-15 volumen dump vs webclaw on 20 real pages | volumen's `--format=markdown`, its own P2 phase (Jan–Feb 2027) | the row |
+| P2-11 print path volumen markdown → typst → PDF | the same serialiser; the print half is built and tested (23 tests, a real A4 PDF) | the row |
+| P2-08 `weft8-hardware` USB bridging | the board half — the browser half is built and tested | the row |
+| P3-03 lini adopted fleet-wide | the owner's five budget decisions. **The numbers it asked for now exist**: 717 KiB gzipped, 8.6 ms for a three-box diagram (`docs/DIAGRAM-LINI.md`, `d5b3894`) | markdown-kit |
+
+**Six wait on Rust, two on a C toolchain, two on volumen's serialiser, one on a board, one on an owner
+decision.** Nothing in the twelve is waiting on a sweep, a gate or a question — those are all at zero.
