@@ -1130,6 +1130,24 @@ uncached, and 5 of 5 gates ok.
 ok.** With yesterday's three that is 12 workers across 11 repositories, and the survey now reports **0**
 workers caching fewer files than their page loads.
 
+**2026-12-31: P2-18's eighth increment — the check now lives in the eleven repositories, in CI.**
+
+| What was added | Detail |
+|---|---|
+| `tools/check-sw.mjs` in each of the 11 | reads each `sw.js` beside its page — the list as a hand-written worker writes it (`var SHELL = [ … ]`, either quote style), the page's script and link tags, and the module graph those scripts import |
+| it fails on | a loaded file not cached, or a cached entry with no file behind it |
+| proved to bite | a planted script tag is named and it exits 1; removing it exits 0 |
+| in CI | a step in each gate-kit job: `node tools/check-sw.mjs` |
+
+| Two more defects the check found on the way | Commit |
+|---|---|
+| `dashboard` did not cache `feed.xml`, which the page links | `c0063a2` |
+| `BLINKTRANSFER`'s SHELL listed `icon-512.svg` — **the file does not exist**, and `cache.addAll` rejects the whole list, so that worker never installed | `9011313` |
+
+**Commits:** skin-case-tracker `b78e364` · whispering `92b529d` · holistic `52f72fe` · pico `ebcedbd` ·
+TaskMeet `e59ee4d` · remedy `a7bf92c` · eon-commando `f6984e5` · Cobble `3074d04` ·
+Repertorium-Publicum `e62897a`. **5 of 5 gates ok in all eleven.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
