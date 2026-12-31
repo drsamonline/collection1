@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**59 of 72 complete.** Last updated 2026-12-30.
+**60 of 72 complete.** Last updated 2026-12-30.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -1201,6 +1201,26 @@ and caches at run time, a build whose asset names carry a content hash.
 
 **59 of 72 closed, 13 open.** The box is ticked, the phase table (P2 17/3) and the summary lines updated,
 and `check-progress` agrees.
+
+**2026-12-31: P2-10 closed — microsoft/mxc evaluated, not adopted.**
+
+| Against the nine probes of `EXEC-TIER.md` §5 | mxc |
+|---|---|
+| P1 write outside, P2 write in scope, P3 home unreadable | mapped roots only (`filesystem.readwritePaths` / `readonlyPaths` / `deniedPaths`) — would pass |
+| P4 network denied | blocked on both Windows backends — but `windows_sandbox` **rejects an allow-list**, which is the policy the contract wants |
+| P7 timeout | `process.timeout` in the request JSON — would pass |
+| P9 attribution | the backend is named — would pass |
+| P5 fork cap, P6 memory cap, P8 no escape by `exec` | **not stated in either backend's document** — needs a Windows run |
+
+| Why not adopted | Detail |
+|---|---|
+| the containing backend is experimental and postponed | `windows_sandbox` needs `--experimental`; its maintainers answered on 2026-10-24 that work on it is postponed |
+| it is a native binary | `wxc-exec.exe` with a JSON request — Samhati is Python 3.9+ with no runtime dependency |
+| the network policy is coarser than the contract | no allow-list on `windows_sandbox` |
+| it wants Windows 11 | the fleet's machines were not checked for `winver` |
+
+**Written in Samhati**: `docs/MXC-EVALUATION.md`, and the decision line in `docs/EXEC-TIER.md` §7 points at
+it — commit `526694d`; 457 passed, 1 skipped; 5 of 5 gates ok. **60 of 72 closed, 12 open.**
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
