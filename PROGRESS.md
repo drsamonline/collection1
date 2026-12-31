@@ -1252,6 +1252,15 @@ N boxes and is stated as such.
 
 **Nothing in the twelve is waiting on a sweep, a gate or a question — those are all at zero.**
 
+**2026-12-31: the check-sw step on the runner — 68 of 68 success.**
+
+| Probe | Result |
+|---|---|
+| the 68 repositories that carry `tools/check-sw.mjs`, latest completed gate-kit (or check-sw) job | **67 success**, 1 with no job in the last four runs — `Nived`, whose CI run is the fifth back: **gate-kit success** there too |
+| the job in those runs | `gate-kit` everywhere except `unstoppable-mind-companion`, which runs its own `check-sw` workflow |
+
+**The check is in CI and the runner has run it: 68 of 68 success, 0 failure.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
