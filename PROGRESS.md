@@ -1085,6 +1085,18 @@ adding `static.rust-lang.org` and `dot.net` to the egress allowlist.
 **58 of 72 closed, 14 open.** The figures, the phase table (P2 16/4) and the summary line are updated;
 `check-progress` agrees.
 
+**2026-12-31: P2-18's fifth increment — sw-kit's check read 4 of 85 workers, and now reads them all.**
+
+| What happened | Detail |
+|---|---|
+| The survey | 85 service workers sit in repositories that have one and no check. `SW.check` refused **81** of them: `no SHELL array to read` |
+| Why | the reader matched `const NAME = [ … ]`; a hand-written worker says **`var SHELL = [ … ]`**. The list *names* were options already; the declaration keyword was not |
+| Fixed | `sw-kit` `35f43e4` — parseArray and the version constant read `var`, `let` and `const`; four assertions added for a var-declared worker; **64 passed, 0 failed**; badge and README count follow |
+| With that, the fleet reads | **34 workers have files they do not cache** — eon-commando 69 and 47, app-encrypted-case-log 37, Cobble 33, holistic 32, dashboard 31, skin-case-tracker 27, whispering-body-first-aid 26, read-live-transform-app 24, Repertorium-Publicum 22, helioprism 19, lofi-studio-pro 17 |
+| The other 47 | only entries with no file behind them — the hand-written `"./"` — no missing file |
+| The 4 unreadable | no array to read at all |
+| Nothing changed in those repositories | the count is the survey; the per-repository fix is the next increment |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
