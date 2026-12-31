@@ -1113,6 +1113,23 @@ adding `static.rust-lang.org` and `dot.net` to the egress allowlist.
 **Nine remain.** Each was verified the same way before pushing: the page-referenced check reports 0
 uncached, and 5 of 5 gates ok.
 
+**2026-12-31: P2-18's seventh increment — the other nine fixed, the survey reads 0.**
+
+| Repository | Commit | What the page loaded and the worker did not |
+|---|---|---|
+| BLINKTRANSFER | `0b4bd26` | styles.css, main.js and the seven `lib/` modules it imports — a module graph the tag scan alone cannot see |
+| holistic | `c9489a4` | icon-192.png, upi-qr.svg, share.js, export.js, support.js |
+| pico | `c03000d` | index.html, two screenshots, six badges — **both copies**, still byte-identical (its own T51 asserts it) |
+| TaskMeet | `af21660` | six splash screens |
+| remedy-relationship-explorer | `8ccb48e` | manifest, portrait, UPI QR, five badges — the note sits above the array, because its own test reads the list with a regex |
+| eon-commando | `76624f5` | docs copy: three screenshots, portrait, UPI QR |
+| Cobble | `8c059b4` | eight screenshots |
+| Repertorium-Publicum | `99c889a` | app-desktop.png, portrait, UPI QR, six badges |
+
+**Every one verified the same way before push: the page-referenced check reads 0 uncached, and 5 of 5 gates
+ok.** With yesterday's three that is 12 workers across 11 repositories, and the survey now reports **0**
+workers caching fewer files than their page loads.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
