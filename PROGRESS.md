@@ -1178,6 +1178,18 @@ for a worker, not the 57 that exit 0.
 1 (Nived) prints a runtime-caching note.** With the eleven before them that is **68 repositories** running
 the worker check.
 
+**2026-12-31: P2-18's eleventh increment — one script, 68 copies.**
+
+| What was done | Detail |
+|---|---|
+| refreshed from the master copy | 67 repositories that held the first version |
+| each kept its own `SW_SKIP` | 3 name one: `holistic` docs/play, `pico` web, `helioprism` src |
+| result | **67 of 67 exit 0 after the refresh**; 68 of 68 hold the same file |
+| pushed | 64 first time; 3 (`Repertorium-Publicum`, `eon-commando`, `remedy-relationship-explorer`) rebased on a moved remote and pushed |
+
+**The three readings now in every copy**: an inline `addAll([ … ])` list, a worker that precaches nothing
+and caches at run time, a build whose asset names carry a content hash.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
