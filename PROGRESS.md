@@ -1165,6 +1165,19 @@ Repertorium-Publicum `e62897a`. **5 of 5 gates ok in all eleven.**
 **A check that only prints notes is not a check**: the count that matters is the 54 that print an `ok` line
 for a worker, not the 57 that exit 0.
 
+**2026-12-31: P2-18's tenth increment — the four that failed, and all 57 repositories now carry the check.**
+
+| Repository | Commit | What it was |
+|---|---|---|
+| the-symphony-companion | `086b0c3` | its workers pass the list inline to `addAll([ … ])` and name nothing; read, the first thing it named was **web-kit.js**, which the page loads and neither copy cached. Added, C symphony-v1 → v2 |
+| Nived | `dcf4f5a` | `sw.js` is a kill switch and `sw-v2.js` precaches nothing on purpose — **a worker with no list is not a worker with a wrong list**: the check notes it and exits 0 |
+| helioprism | `a9c422b` | the check read `src/sw.js`, the build source its own `GATE.json` already calls not-a-page; the published worker is `docs/play/sw.js` and it passes |
+| eldervale | `94f9389` | `play/` is a build whose asset names carry a content hash, so a committed list cannot name them; a hashed asset is noted as cached at run time when the fetch handler writes into the cache |
+
+**All 57 repositories now have `tools/check-sw.mjs` and the CI step: 56 print an `ok` line for a worker,
+1 (Nived) prints a runtime-caching note.** With the eleven before them that is **68 repositories** running
+the worker check.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
