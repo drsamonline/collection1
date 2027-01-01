@@ -1271,6 +1271,17 @@ N boxes and is stated as such.
 
 **Nothing was unblocked overnight, and nothing was changed today.**
 
+**2027-01-01: a drift check across the fleet's working copies — one finding, and it was mine.**
+
+| Check | Result |
+|---|---|
+| the four fast gates (`links`, `meta`, `docs`, `assets`) across the 115 repositories cloned here | **114 clean, 1 drifted** — `kinemorph`: `studio/assets/favicon-DDL2Erhi.svg` is an asset with no ASSETS.json entry |
+| what it was | **a build artefact from my own work on 2026-12-30** — `npm run build` while trying to run its Playwright suite, which left `studio/index.html`, `harness.html` and `selftest.html` modified and a hashed favicon untracked. Nothing was pushed: HEAD was `1d29cce` before and after |
+| fixed | the three files restored and the favicon removed; the four gates pass again; the clone is clean and matches the remote |
+| `claims` in this pass | not run — it executes each repository's suite and the whole set does not fit in one call |
+
+**The fleet is where yesterday left it: 97 green, 97 of 97 in CI, 0 questions, 12 tasks open and blocked.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
