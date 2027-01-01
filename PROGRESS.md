@@ -1293,6 +1293,26 @@ N boxes and is stated as such.
 **A clone behind its remote is not a defect**: the coverage was measured at the commit it names. But the
 next sweep's numbers will come from the newer commits, and these 21 are where to look first.
 
+**2027-01-01: smartnote-scheduler is retired — the fresh clone said so, and the manifest was wrong about it.**
+
+| What was found | Detail |
+|---|---|
+| the remote's HEAD | `b6d7cca` — *"docs: retire this repository in favour of SmartNotes"* |
+| its README | "**This repository is closed.** The app lives at drsamonline/SmartNotes … the same app was built twice … carried across on 2026-12-03" |
+| what the tree holds now | the earlier React + tRPC build — **no ASSETS.json, no suite** |
+| what the manifest said | *checked, `claims` red, archived* — measured at the older commit `798c280` |
+| fixed | a `RETIRED` class in the generator: an exempt entry with that reason |
+
+| Figures after it | Was → Now |
+|---|---|
+| Checked | 112 → **111** of 235 (47%) |
+| Exempt | 111 → **112** |
+| Green · pending · questions | 97 · 12 · 0 — unchanged |
+| CI adopters | 97 → 98 (one of them is `unstoppable-mind-companion`, red on `claims`; the 97 green ones all run it) |
+
+**The other 20 fresh clones were clean on the four fast gates.** `claims` is still running over the fleet's
+own working copies.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

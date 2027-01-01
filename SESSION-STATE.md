@@ -13,8 +13,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | Coverage | `coverage.json` — one line per repository; `python3 tools/build-coverage.py` renders and verifies it |
 | Waiting on you | [`OWNER-QUESTIONS.md`](OWNER-QUESTIONS.md) — **19 open**, rendered from the `question` field, never typed |
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **112 (48%)** — derived from `coverage.json` |
-| Not run | **123** — 111 exempt with a reason, 12 pending, **all 12 blocked on a toolchain** |
+| Checked by `gate-kit` | **111 (47%)** — derived from `coverage.json` |
+| Not run | **124** — 112 exempt with a reason, 12 pending, **all 12 blocked on a toolchain** |
 
 ## What this session did (2026-12-19 → 21)
 
@@ -31,7 +31,7 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 
 | # | Task | Blocker |
 |---|---|---|
-| R1 | **Coverage sweep — done as far as this machine allows**: 112 checked, 111 exempt with a reason, 12 blocked on a toolchain, **0 runnable** | none — see Part 12 |
+| R1 | **Coverage sweep — done as far as this machine allows**: 111 checked, 112 exempt with a reason, 12 blocked on a toolchain, **0 runnable** | none — see Part 12 |
 | R2 | **P2-16 keygen**: a signing key inside a `workflow_dispatch` build artifact | **owner token** (branch protection is 403) |
 | R3 | **P2-17 close-out — done**: a four-point definition of done, measured; **one point is not met** — the checks run in **97 of the 112** checked repositories plus both kits, against 0 when it was measured (Part 12) | none |
 | R4 | P2-18 tail: four apps with no service worker | partly owner |
@@ -85,8 +85,8 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 | | |
 |---|---|
 | Fleet | **235 repositories** |
-| Checked by `gate-kit` | **112 (48%)** — derived from `coverage.json` |
-| Not run | **123** — 111 exempt with a reason, 12 pending, **all 12 blocked on a toolchain** |
+| Checked by `gate-kit` | **111 (47%)** — derived from `coverage.json` |
+| Not run | **124** — 112 exempt with a reason, 12 pending, **all 12 blocked on a toolchain** |
 | The plan said, twice | 118 (50%) and then 102 (43%) — both written down by hand, neither reproducible |
 | The record | [`coverage.json`](coverage.json) — one line per repository: what was run, or why it was not |
 

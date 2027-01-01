@@ -349,7 +349,7 @@ state; this table is the record of where each came from.
 
 **Progress: 60 of 72 closed · 12 open**
 
-**Coverage: 112 of 235 repositories checked · 111 exempt · 12 pending** — **nothing runnable is left**: all
+**Coverage: 111 of 235 repositories checked · 112 exempt · 12 pending** — **nothing runnable is left**: all
 12 pending wait for a toolchain this machine does not have. Derived from
 [`coverage.json`](coverage.json) by `python3 tools/check-progress.py --coverage`, and the plain run
 fails when this line and the file disagree. Part 10.3 defines what finishing R1 means.
@@ -693,7 +693,7 @@ against the wrong denominator.
 
 ### The repositories not run, and why (generated from `coverage.json`)
 
-Part 10.3 asks for a line per repository saying why it was not run. There are 123 of them, so the
+Part 10.3 asks for a line per repository saying why it was not run. There are 124 of them, so the
 lines are generated from [`coverage.json`](coverage.json) rather than typed here, and
 `tools/check-progress.py` fails when this table and that file disagree. **Do not edit this table by
 hand** — change the repository's entry in the file and regenerate.
@@ -794,6 +794,7 @@ hand** — change the repository's entry in the file and regenerate.
 | **savehorse** | exempt | no test suite, so `claims` has nothing to compare a count against |
 | **Scrap-and-Gun** | exempt | no test suite of its own: the files the sweep's coarse classifier matched belong to a vendored copy or a catalogued entry, so there is no count to check |
 | **seance** | exempt | no test suite, so `claims` has nothing to compare a count against |
+| **smartnote-scheduler** | exempt | retired 2026-12-03 in favour of SmartNotes — its README says the repository is closed and names the newer tree; what is left here is the earlier React + tRPC build (the fresh clone, b6d7cca, has no ASSETS.json and no suite) |
 | **Single-File-Web-Apps** | exempt | no `.html` in the tree, so `links` has nothing to check; no test suite, so `claims` has nothing to compare a count against |
 | **Sorta** | exempt | no `.html` in the tree, so `links` has nothing to check |
 | **srs-kit** | exempt | no test suite, so `claims` has nothing to compare a count against |
@@ -957,14 +958,14 @@ definition, and the measurement against it.
 
 | # | Done means | Measured 2026-12-22 | Verdict |
 |---|---|---|---|
-| 1 | Every repository that can run the five checks has been run, fixed, or recorded with a reason | **112 of 235 checked**, **92 green**, 20 with a named gate red; **111 exempt** each with a reason; **12 pending, every one blocked on a toolchain** | **met** |
-| 2 | The checks run where the code changes — in CI — not when somebody remembers | **111 of the 112 checked repositories have CI workflows; 97 of the 112 now run gate-kit**, plus the two
+| 1 | Every repository that can run the five checks has been run, fixed, or recorded with a reason | **111 of 235 checked**, **97 green**, 15 with a named gate red; **112 exempt** each with a reason; **12 pending, every one blocked on a toolchain** | **met** |
+| 2 | The checks run where the code changes — in CI — not when somebody remembers | **110 of the 111 checked repositories have CI workflows; 97 of the 111 now run gate-kit**, plus the two
 kits themselves, which sit outside the fleet directory (0 when this was measured) | **met — 97 of the 97 green-gate repositories run the checks on every push** |
 | 3 | The check has its own tests, and they bite | `node test-node.js` — 64 assertions, every gate run against a deliberately broken repository | **met** |
 | 4 | No gate is green for a reason nobody checked | `coverage.json` requires a blocker on every pending repository, a reason on every red one, and the checker fails when the prose disagrees | **met** |
 
 **P2-17 is closed, 2026-12-29: all four criteria are met.** Criterion 2 was the whole gap — a check run by
-a sweep is a check that runs once — and it is now 92 of the 112 checked repositories, which is every one
+a sweep is a check that runs once — and it is now 92 of the 111 checked repositories, which is every one
 whose gate is green. The runner itself confirms it: **90 of the 90 readable `gate-kit` jobs are success**
 and none is a failure; `forge` and `knowledge` answer 403 on their Actions endpoints, so their result is
 unknown rather than green.

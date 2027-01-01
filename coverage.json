@@ -1,9 +1,9 @@
 {
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
- "checked": 112,
+ "checked": 111,
  "checked_all_green": 97,
- "exempt": 111,
+ "exempt": 112,
  "pending": 12,
  "pending_blocked": 12,
  "pending_runnable": 0,
@@ -1928,16 +1928,8 @@
   },
   {
    "name": "smartnote-scheduler",
-   "status": "checked",
-   "gates": {
-    "links": "ok",
-    "meta": "ok",
-    "claims": "red",
-    "docs": "ok",
-    "assets": "ok"
-   },
-   "commit": null,
-   "why": "claims: the repository is archived and read-only: the vite pin that fixes the ERESOLVE is committed locally but the push is refused (403). Verified locally: npm install succeeds, vitest 40 passed, 5 of 5 gates ok"
+   "status": "exempt",
+   "why": "retired 2026-12-03 in favour of SmartNotes \u2014 its README says the repository is closed and names the newer tree; what is left here is the earlier React + tRPC build (the fresh clone, b6d7cca, has no ASSETS.json and no suite)"
   },
   {
    "name": "smlz",
@@ -2065,7 +2057,8 @@
     "assets": "ok"
    },
    "commit": "2b72897",
-   "why": "claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have"
+   "why": "claims: `test-node.js` exits non-zero: webkit-smoke.test.js needs a WebKit build this sandbox does not have",
+   "ci_gate": true
   },
   {
    "name": "volumen",
@@ -2159,5 +2152,5 @@
   }
  ],
  "owner_questions": 0,
- "ci_adopted": 97
+ "ci_adopted": 98
 }
