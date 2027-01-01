@@ -1374,6 +1374,17 @@ own working copies.
 
 **planner-pro stays red on `claims`, recorded. Nothing changed in the repository.**
 
+**2027-01-01: planner-pro green again — the reload archived last year's days, it did not lose them.**
+
+| Step | What it was |
+|---|---|
+| a probe that awaits `saveNow()` then reloads | **19 days back, not 11** — the write was never lost |
+| the real cause | `autoArchive()` archives **every year before the current one on load**. On 2027-01-01 the days this suite seeds in 2026 are last year's, so the reload moved them to the archive and the count fell 19 → 11 |
+| the fix | the reload step asks the profile not to auto-archive (`u.settings.autoArchive = false`) and awaits `saveNow()` before reloading — commit `2f09de2` |
+| result | **122 passed, 0 failed**, 5 of 5 gates ok |
+
+**Green 95 → 96.** The stash experiment was the wrong idea and the probe said so.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
