@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 111,
- "checked_all_green": 96,
+ "checked_all_green": 95,
  "exempt": 112,
  "pending": 12,
  "pending_blocked": 12,
@@ -1554,12 +1554,12 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "ok",
+    "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
    "commit": "ceb93fd",
-   "why": "all five gates ok after the fix",
+   "why": "claims: the README quotes three counts for three installs - 933, 716 and 1007 - and the suite printed 966 here with what is installed. The last commit says the CI count is 1006 while the README says 1007, so the figure drifts inside the repository too",
    "ci_gate": true
   },
   {

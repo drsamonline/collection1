@@ -1333,6 +1333,15 @@ own working copies.
 
 **Green 97 → 96** (planner-pro is red again, recorded). Checked 111, exempt 112, pending 12, questions 0.
 
+**2027-01-01: the two undiagnosed ones, read.**
+
+| Repository | What it was |
+|---|---|
+| test-kit | **not a defect** — the suite failed 4 because `jsdom` was not installed in this sandbox. `npm install --no-save jsdom` → **46 passed, 0 failed**, 5 of 5 gates ok. Nothing to change in the repository |
+| lexora | pulled to the remote (`98ff9b7`) → **966 passed, 15 skipped**; the README quotes **three counts for three installs** (933, 716, 1007) and the gate compares one. The last commit says the CI count is 1006 while the README says 1007 — the figure drifts inside the repository too. **Red on `claims`, recorded** |
+
+**Green 96 → 95** (lexora). Checked 111, exempt 112, pending 12, questions 0.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
