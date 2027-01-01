@@ -1282,6 +1282,17 @@ N boxes and is stated as such.
 
 **The fleet is where yesterday left it: 97 green, 97 of 97 in CI, 0 questions, 12 tasks open and blocked.**
 
+**2027-01-01: 21 of the 115 working copies are behind their remote — read, not pulled.**
+
+| Check | Result |
+|---|---|
+| each clone's HEAD against `refs/heads/main` on GitHub | **94 in step, 21 behind** |
+| the 21 | All4ONE, ClinicDesk, DriveVault, Homeopathy, Nived, Repertorium-Publicum, WinForge, WinGetPro, conqueror-os, dashboard, eon-commando, forge, knowledge, lexora, mnemosyne-companion, neon-engine, read-live-transform-app, remedy-relationship-explorer, smartbill-app, smartnote-scheduler, the-symphony-companion |
+| what was done about it | **nothing** — the `claims` drift check is running over these working copies, and pulling under it would corrupt the run. The list is recorded for after it |
+
+**A clone behind its remote is not a defect**: the coverage was measured at the commit it names. But the
+next sweep's numbers will come from the newer commits, and these 21 are where to look first.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
