@@ -1261,6 +1261,16 @@ N boxes and is stated as such.
 
 **The check is in CI and the runner has run it: 68 of 68 success, 0 failure.**
 
+**2027-01-01: the state re-read — unchanged, and one blocker checked by hand.**
+
+| Check | Result |
+|---|---|
+| the fleet's `gate-kit` job on the runner, 97 repositories that carry it | **95 success, 0 failure**, 2 unreadable (`forge`, `knowledge`: 403) — the same as 2026-12-31 |
+| P2-11 / P1-15's blocker: volumen's `--format=markdown` | **still not implemented.** The README advertises `--dump --format=json|markdown|reader` and `docs/DUMP-FORMATS.md` specifies markdown v1, but `src/` has no markdown dump — the only file with the word in its name is `structdump.h` and no source handles the flag. Latest commit `5c2034a` |
+| the other eleven blockers | unchanged: no cargo, no C toolchain, no board, one owner decision |
+
+**Nothing was unblocked overnight, and nothing was changed today.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
