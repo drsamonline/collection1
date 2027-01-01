@@ -1352,6 +1352,17 @@ own working copies.
 
 **Recorded red on `claims` with this reason. Nothing was changed in the repository.**
 
+**2027-01-01: the planner-pro fix was attempted and reverted — the suite still read 11 of 19.**
+
+| Step | What happened |
+|---|---|
+| the attempt | a synchronous `localStorage` stash written in `beforeunload` (`Store.stashForUnload()`), read back in `load()` before the IndexedDB record is trusted and then persisted |
+| the result | **still 121 passed, 2 failed** — the reload still read 11 days of 19. The change did not do what it says |
+| what was done | **reverted** — `git checkout` on both files, nothing pushed. An unverified change in a repository whose suite is red would be one more thing to trust without a reason |
+| what is known | the save is async (`pack` then an IndexedDB `put`), `saveNow()` returns a promise nothing awaits, and the unload handler at `app.js:2609` starts that async write. That much is read; why the stash did not survive a reload was not found |
+
+**planner-pro stays red on `claims`, recorded. The repository is as it was.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
