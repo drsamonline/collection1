@@ -1313,6 +1313,13 @@ next sweep's numbers will come from the newer commits, and these 21 are where to
 **The other 20 fresh clones were clean on the four fast gates.** `claims` is still running over the fleet's
 own working copies.
 
+**2027-01-01: the fresh clones confirm the P2-18 invariant at the newer commits.**
+
+| Check on the 21 fresh clones | Result |
+|---|---|
+| repositories with a `sw.js` | **9** — and all 9 carry `tools/check-sw.mjs` |
+| the other 12 | no service worker at all, so no check to carry |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
