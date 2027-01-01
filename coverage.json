@@ -2,7 +2,7 @@
  "$comment": "Every repository in the fleet, and what was run on it. The coverage figures in SESSION-STATE.md and PLAN-INTEGRATION.md are derived from this file by `python3 tools/check-progress.py --coverage`; edit a repository's line here, not the number in the prose. `blocker` on a pending repository is what it waits for: `runnable: node`/`runnable: pytest` need time, `toolchain: \u2026` need a machine.",
  "fleet": 235,
  "checked": 111,
- "checked_all_green": 97,
+ "checked_all_green": 96,
  "exempt": 112,
  "pending": 12,
  "pending_blocked": 12,
@@ -1772,11 +1772,12 @@
    "gates": {
     "links": "ok",
     "meta": "ok",
-    "claims": "ok",
+    "claims": "red",
     "docs": "ok",
     "assets": "ok"
    },
-   "why": "the is-today assertion now asks the current month; the runner reads test/smoke.mjs and 122/122 checks passed",
+   "commit": "e1a3fac",
+   "why": "claims: the smoke suite prints 121 passed, 2 failed on 2027-01-01: 'a reload reads the document back from IndexedDB - days lost across reload, got 11, want 19' and one that comes and goes between runs. The date-fragile assertions (is-today, the mini-calendar title) are fixed; these two are not diagnosed",
    "ci_gate": true
   },
   {

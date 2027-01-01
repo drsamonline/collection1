@@ -1320,6 +1320,19 @@ own working copies.
 | repositories with a `sw.js` | **9** — and all 9 carry `tools/check-sw.mjs` |
 | the other 12 | no service worker at all, so no check to carry |
 
+**2027-01-01: the claims drift check finished — 94 ok, 21 fail, and three of them were the new year.**
+
+| The 21 failures | What they are |
+|---|---|
+| 15 recorded reds | the Rust ones, `HHMSPHARMA`, `SmartNotes`, `drsohil-site`, `kinemorph`, `lumen`, `neon-runner`, `sorex`, `unstoppable`, `feather`, `iamsingle` — each with its reason already in `coverage.json` |
+| **app-opd-register** | fixed, `55a4692`: `normaliseAge` divided days by 365.2425 — 1997-01-01 to 2027-01-01 is 10957 days, 10957 / 365.2425 = 29.9993, floored to **29**: a patient's age fell by a year on the morning of their birthday. Calendar years now. And the runner counted 0 of 141 because it matched `N/M assertions passed` |
+| **KILN** | fixed, `be9f0ca`: adding `tools/check-sw.mjs` made the tree its own guards compare — `C8 demo.html matches its sources`, `C27 fleet/index.html matches its sources`. Regenerated: **600 passed** |
+| **planner-pro** | partly fixed, `ffa43b5`: the mini-calendar title was matched against `/November 2026|\w+ 2026/`, so on 1 January 2027 'January 2027' read as wrong. Still red: **121 passed, 2 failed** — 'a reload reads the document back from IndexedDB — days lost across reload, got 11, want 19' and one that comes and goes |
+| **lexora** | `README.md states 933 or 716 or 1003 passed, the suite printed 962` — its working copy is one of the 21 behind the remote; not diagnosed |
+| **test-kit** | `states 46 passed, the suite printed 42` — not diagnosed |
+
+**Green 97 → 96** (planner-pro is red again, recorded). Checked 111, exempt 112, pending 12, questions 0.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

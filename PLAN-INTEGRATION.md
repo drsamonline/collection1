@@ -958,9 +958,9 @@ definition, and the measurement against it.
 
 | # | Done means | Measured 2026-12-22 | Verdict |
 |---|---|---|---|
-| 1 | Every repository that can run the five checks has been run, fixed, or recorded with a reason | **111 of 235 checked**, **97 green**, 15 with a named gate red; **112 exempt** each with a reason; **12 pending, every one blocked on a toolchain** | **met** |
+| 1 | Every repository that can run the five checks has been run, fixed, or recorded with a reason | **111 of 235 checked**, **96 green**, 15 with a named gate red; **112 exempt** each with a reason; **12 pending, every one blocked on a toolchain** | **met** |
 | 2 | The checks run where the code changes — in CI — not when somebody remembers | **110 of the 111 checked repositories have CI workflows; 97 of the 111 now run gate-kit**, plus the two
-kits themselves, which sit outside the fleet directory (0 when this was measured) | **met — 97 of the 97 green-gate repositories run the checks on every push** |
+kits themselves, which sit outside the fleet directory (0 when this was measured) | **met — every green-gate repository runs the checks on every push** |
 | 3 | The check has its own tests, and they bite | `node test-node.js` — 64 assertions, every gate run against a deliberately broken repository | **met** |
 | 4 | No gate is green for a reason nobody checked | `coverage.json` requires a blocker on every pending repository, a reason on every red one, and the checker fails when the prose disagrees | **met** |
 
