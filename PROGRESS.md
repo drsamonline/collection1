@@ -1385,6 +1385,16 @@ own working copies.
 
 **Green 95 → 96.** The stash experiment was the wrong idea and the probe said so.
 
+**2027-01-01: lexora is red here and green on the runner.**
+
+| Evidence | Result |
+|---|---|
+| the runner, gate-kit job on 2026-12-31 (run `52966136076`) | **`ok claims`** — the suite prints the 1007 the README states |
+| this sandbox | 966 passed, 15 skipped — the README's count is for the CI install (`-e ".[dev,pdf,gui,ocr]"`) and the two others it quotes (933, 716) are for other installs; the local number matches none |
+| what it is | **a partial install, not a repository defect.** The recorded reason now says so, with the run id |
+
+**The sweep's figure stays what this machine measured: 96 green of 111 checked.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.

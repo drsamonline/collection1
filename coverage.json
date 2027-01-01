@@ -1559,7 +1559,7 @@
     "assets": "ok"
    },
    "commit": "ceb93fd",
-   "why": "claims: the README quotes three counts for three installs - 933, 716 and 1007 - and the suite printed 966 here with what is installed. The last commit says the CI count is 1006 while the README says 1007, so the figure drifts inside the repository too",
+   "why": "claims: red in this sandbox only: the suite prints 966 with what is installed here, while the README states the CI figure (1007) and the runner agrees - the gate-kit job on 2026-12-31 read `ok claims` in CI. The README quotes three counts for three installs (933, 716, 1007), so the local number matches none of them",
    "ci_gate": true
   },
   {
