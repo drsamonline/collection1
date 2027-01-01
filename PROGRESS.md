@@ -1342,6 +1342,16 @@ own working copies.
 
 **Green 96 → 95** (lexora). Checked 111, exempt 112, pending 12, questions 0.
 
+**2027-01-01: planner-pro's lost days — read, not fixed.**
+
+| What the test does | reloads the page and compares `Object.keys(Store.user().days).length`: **19 before, 11 after** |
+| where the save happens | `persistNow()` is asynchronous — `pack(snapshot)` then an IndexedDB `put`; `saveNow()` returns a promise nothing awaits |
+| the unload handler | `app.js:2609` — `window.addEventListener('beforeunload', function () { Store.saveNow(); })`. An async IDB write started in `beforeunload` usually does not finish before the page goes |
+| so | **a reload inside the save window loses the last edits** — 8 of 19 days in this run. The handler is there; the write it starts is not the kind that survives an unload |
+| what a fix looks like | a synchronous `localStorage` copy written in `beforeunload`, recovered on boot when it is newer than the IndexedDB record — the store already has an `ls` backend to borrow. **Not written: not verified, not pushed** |
+
+**Recorded red on `claims` with this reason. Nothing was changed in the repository.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
