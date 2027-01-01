@@ -1363,6 +1363,17 @@ own working copies.
 
 **planner-pro stays red on `claims`, recorded. The repository is as it was.**
 
+**2027-01-01: the planner-pro probe — the app keeps nothing in `localStorage` at all.**
+
+| Probe | Result |
+|---|---|
+| a static server over `app/`, Chromium via `/usr/local/bin/chromium`, page loaded, then reloaded | `localStorage` keys before: **[]**, after: **[]** |
+| `Store.stashForUnload` | undefined — the reverted experiment is gone, as it should be |
+| what it means | the document lives in IndexedDB only; there is no `localStorage` copy to recover from and none was being written. The stash idea was aimed at a store that does not use `localStorage` on this path, which is why it changed nothing |
+| what is left to read | whether the IndexedDB put at the moment of `beforeunload` is what fails, and what the app does on the next load when the record is older than the last edit |
+
+**planner-pro stays red on `claims`, recorded. Nothing changed in the repository.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
