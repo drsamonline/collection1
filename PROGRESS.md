@@ -1706,6 +1706,24 @@ Written into savehorse `docs/SIFT-SCOUT-VS-FD-RG-DUST.md` — commit `8e12297`; 
 | scout's walk single-threaded | open |
 | hard links counted per name | noted |
 
+**2027-01-02: P1-06's sixth gap — `--before`/`--after` context lines in sift search.**
+
+| Change | Detail |
+|---|---|
+| the output | each match prints `path:line: text` with its neighbours as `path-line- text` |
+| the params | `--before` and `--after` on `sift.search`; the runner renders them |
+| tests | **189 passed, 0 failed** (was 188) — a runner test checks the three output lines |
+| gates | 5 of 5 ok |
+| pushed | savehorse `a8ec56d` (rebased) |
+
+| P1-06's remaining | State |
+|---|---|
+| scout's walk single-threaded | open |
+| hard links counted per name | noted |
+
+**The four gaps the comparison named are now closed** (ignore file, smart case, disk usage, parallel
+search) plus the two flags.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
