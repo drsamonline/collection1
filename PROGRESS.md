@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**62 of 72 complete.** Last updated 2026-12-30.
+**63 of 72 complete.** Last updated 2026-12-30.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -1723,6 +1723,21 @@ Written into savehorse `docs/SIFT-SCOUT-VS-FD-RG-DUST.md` — commit `8e12297`; 
 
 **The four gaps the comparison named are now closed** (ignore file, smart case, disk usage, parallel
 search) plus the two flags.
+
+**2027-01-02: P1-06 closed — sift and scout sharpened against fd, ripgrep and dust.**
+
+| What closed it | Where |
+|---|---|
+| the walk reads an ignore file | `WalkOptions::respect_ignore`, default on — `.git`, `node_modules`, `target`, `dist`, … and the plain names in a root `.gitignore` |
+| smart case | a lowercase pattern matches either case; one uppercase letter makes it case-sensitive |
+| disk usage | `CatalogEntry.disk_bytes` = `blocks * 512`, an On Disk column and a total on disk |
+| parallel search | up to 16 threads, results re-joined in path order |
+| `--max-count`, `--files-with-matches` | both on `sift.search` |
+| `--before`/`--after` | context lines around a match, `path-line- text` |
+| proof | **189 tests passed**, the five gates ok, savehorse `a8ec56d` |
+
+**Left as noted follow-ups (not blockers):** scout's walk is single-threaded, and hard links are counted
+per name. **Figures: 63 of 72 closed, 9 open; P1 is 29/6.**
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
