@@ -1545,6 +1545,26 @@ where the two came from. The recipe is in `TOOLCHAIN.md`.
 
 **The toolchain makes all five possible now; they are the next increment.**
 
+**2027-01-02: CLDR — /grep, /ps and an ignore-aware /find (P1-28, three more of the five).**
+
+| Command | What it does |
+|---|---|
+| `/grep <text>` | case-insensitive content search, bounded by `find_depth` and `max_results`, skips binary (NUL) and files over 2 MB, prints `path:line: text` |
+| `/ps` | `/proc` on Linux, `tasklist` on Windows; pid and command, capped |
+| `/find` | now skips `.git`, `node_modules`, `target`, `dist`, `.venv`, `__pycache__`, `.next` and the plain names in a root `.gitignore` (patterns with `/` or a wildcard are left alone rather than guessed at) |
+
+| Proof | Result |
+|---|---|
+| `cargo test --release` | **23 passed, 0 failed** (was 21) — a grep test on a temp tree checks `node_modules` is skipped |
+| `cldr --self-test` | **OK (18/18)** |
+| gates | **5 of 5 ok** |
+| pushed | CLDR `d26589b` |
+
+| P1-28's last two | State |
+|---|---|
+| frecency | missing — history is chronological |
+| a measured summon→paint budget | missing — `docs/SHORTCUTS.md` carries no number |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
