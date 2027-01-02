@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**60 of 72 complete.** Last updated 2026-12-30.
+**61 of 72 complete.** Last updated 2026-12-30.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -1564,6 +1564,19 @@ where the two came from. The recipe is in `TOOLCHAIN.md`.
 |---|---|
 | frecency | missing — history is chronological |
 | a measured summon→paint budget | missing — `docs/SHORTCUTS.md` carries no number |
+
+**2027-01-02: P1-28 closed — frecency and the measured summon→paint budget.**
+
+| The last two pieces | Detail |
+|---|---|
+| frecency | `extras::frecency_rank` — score = uses × (1 + recency), recency = the newest use's position ÷ the history length; ties broken by recency then text so the order never wobbles. `/history [n]` lists the top entries |
+| the budget | `docs/SHORTCUTS.md` now carries numbers: **0.6 ms** process start (median of 15 runs; 0.5 min, 1.4 max) and **1–2 ms** to the first TUI bytes in a pty (5 runs) — and states what it does not cover (a Windows cold start, the IPC roundtrip) |
+| tests | **24 passed, 0 failed** (was 23) |
+| gates | **5 of 5 ok** |
+| pushed | CLDR `682d524` |
+
+**P1-28 is done: all five of its missing pieces exist, are tested and measured.** Figures: **61 of 72
+closed, 11 open**; the P1 phase is 27/8.
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at

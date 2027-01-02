@@ -6,7 +6,7 @@
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
-**Progress: 60 of 72 tasks closed · 12 open** (56 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
+**Progress: 61 of 72 tasks closed · 11 open** (56 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| **Tasks** | **60 done · 12 open · 72 total** |
+| **Tasks** | **61 done · 11 open · 72 total** |
 | **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
 | **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
 | **The finding that reshaped the plan** | **14 of the 47 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done), P1-16 (a2z is not a browser). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
@@ -347,7 +347,7 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 60 of 72 closed · 12 open**
+**Progress: 61 of 72 closed · 11 open**
 
 **Coverage: 111 of 235 repositories checked · 112 exempt · 12 pending** — **nothing runnable is left**: all
 12 pending wait for a toolchain this machine does not have. Derived from
@@ -357,10 +357,10 @@ fails when this line and the file disagree. Part 10.3 defines what finishing R1 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
-| P1 — fill gaps | 26 | 9 | 35 |
+| P1 — fill gaps | 27 | 8 | 35 |
 | P2 — kits & suites | 18 | 2 | 20 |
 | P3 — big bets | 3 | 1 | 4 |
-| **all** | **60** | **12** | **72** |
+| **all** | **61** | **11** | **72** |
 
 ### Phase 0 — easy wins
 
@@ -407,7 +407,7 @@ fails when this line and the file disagree. Part 10.3 defines what finishing R1 
 - [x] **P1-25** profile-kit languages from real LOC — done 2026-12-11, profile-kit `fe46d44`: `tools/loc-card.py` renders the panel from loc.json, no token, deterministic. Replaces the metrics plugin that reported bytes and failed silently
 - [x] **P1-26** NIDHI / corpus-extendum / app-memory: document ingest and search — done 2026-12-12, NIDHI `d702ffe`: **search already existed in all three** (NIDHI prefers search-kit with a fallback, corpus-extendum has `search-index.json` + in-reader search, app-memory searches in memory), so the gap was ingest. `src/ingest.js` reads .md/.txt/.html/.csv/.tsv/.json into a record (preview, then write), refuses pdf/docx/xlsx/odt/rtf/epub **by name with the reason**, 45 new checks `I01`–`I10`, 7 new CLAIMS rows, `make check` 35/35. A port of markdown-kit's HTML scanner shipped with its wrapper renamed to the name of the function it wrapped and recursed until V8 ran out of memory — found by running it
 - [x] **P1-27** Pages for TaskMeet and app-doc-diff — done 2026-12-11: **neither was blocked**; both report `status: built` and both READMEs were stale (TaskMeet `0fbe035`, app-doc-diff `f954b0a`)
-- [ ] **P1-28** CLDR palette: frecency, ignore-aware `/find`, `/grep`, `/ls` rendering, calculator functions, a measured summon→paint budget, `/web` capture, `/ps` — **read 2026-12-16, and three of the eight already exist**: `/ls`, `/find`, `/web` and the calculator are in `src/extras.rs` and the README's command table, with `/sys` covering hardware. **Missing five**: calculator *functions* (the parser has `+ - * / % ^ ( )` and `powf`, no `sqrt`/`sin`/`log`), **frecency** (no occurrence in `src/`; history is chronological), **`/grep`** (`/find` matches names, nothing reads contents), an **ignore-aware** `/find` (depth-capped, but `.git`, `node_modules` and `.gitignore` are not consulted), **`/ps`**, and **a measured summon→paint budget** (`docs/SHORTCUTS.md` documents the mechanism, carries no number). Recorded in CLDR's own README (`138e41a`). **Blocked on Rust** — every one is `src/*.rs`, this sandbox has no Rust toolchain, and a budget that is not measured is a sentence, not a budget
+- [x] **P1-28** CLDR palette: frecency, ignore-aware `/find`, `/grep`, `/ls` rendering, calculator functions, a measured summon→paint budget, `/web` capture, `/ps` — **read 2026-12-16, and three of the eight already exist**: `/ls`, `/find`, `/web` and the calculator are in `src/extras.rs` and the README's command table, with `/sys` covering hardware. **Missing five**: calculator *functions* (the parser has `+ - * / % ^ ( )` and `powf`, no `sqrt`/`sin`/`log`), **frecency** (no occurrence in `src/`; history is chronological), **`/grep`** (`/find` matches names, nothing reads contents), an **ignore-aware** `/find` (depth-capped, but `.git`, `node_modules` and `.gitignore` are not consulted), **`/ps`**, and **a measured summon→paint budget** (`docs/SHORTCUTS.md` documents the mechanism, carries no number). Recorded in CLDR's own README (`138e41a`). **Blocked on Rust** — every one is `src/*.rs`, this sandbox has no Rust toolchain, and a budget that is not measured is a sentence, not a budget **Done 2027-01-02 — all five built and tested, CLDR `682d524`.** Calculator functions (18 functions, 3 constants, 24 tests); `/grep`; `/ps`; ignore-aware `/find`; `frecency_rank` with `/history`; and the measured budget in `docs/SHORTCUTS.md` — **0.6 ms process start (median of 15 runs) and 1–2 ms to the first TUI bytes in a pty**. Possible because rustc 1.99.1 came from conda-forge and Zig from PyPI (`TOOLCHAIN.md`); `test-node.js` runs `cargo test` for the gate. 5 of 5 gates ok.
 - [x] **P1-29** classical-text readers: search and lift text out of the source books — done 2026-12-14, MATERIA-MEDICA-BUILDER `089077e`: **three of the four already had it**, verified by running their suites — `open-materia-medica` `tools/test-search.js` **65 assertions over a 344-remedy index**, `app-thermals` **580 passed**, `app-organon-reader` **89/89**. The fourth did not: MMB's Materia Medica tab filtered **remedy names** with `String.includes`, and nothing searched a symptom or a rubric — so a repertory app could not search the rubrics it exists to hold. `js/search.mjs` is one ranked index over remedies, symptoms and rubrics: **every word required** (the UniRep defect was `LIKE '%burning pain%'`, which needs adjacency and returned 0 rows for every two-word query), prefixes match, a stopword is dropped **and reported** so a rubric that wrote "Fear, death" does not defeat "fear of death", and a one-character query is refused with a reason instead of "no matches", which would be a false statement about the content. 27 assertions in CI, **mutation-tested three ways** (OR → 2 failures, exact-only → crash, guard removed → 1 failure). Added to the service-worker cache (`mmb-v7`) and to the provenance manifest, `check --all` 0 drifted
 - [x] **P1-30** faztest timing — done 2026-12-11, faztest `3671d2c`: `scripts/bench-timing.py` measures time through hyperfine (warmup, N runs, mean, sd, sd/mean) because the existing table was one run per cell. Measured: faztest -q5 0.27 s / 29.4 MB/s / 19.49%, gzip -9 0.66 s, faztest -q9 0.83 s, zstd -19 3.43 s; **10.2% spread on -q5**, which is the argument for the script. crabz listed as SKIPPED (needs cargo), never omitted
 - [x] **P1-31** lan-kit: send a file to the room — done 2026-12-12, lan-kit `9cb003d`: `POST /file` once, the room gets `{type:"file", id, name, mime, size, url}`, `GET /file/<id>` serves it, `c.sendFile()`/`c.fileUrl()` on the client. **miniserve was the wrong tool and is not used** — it is a Rust binary that serves a directory, which breaks the kit's no-dependency rule and cannot put a file in front of one room's clients with that room's PIN. Bounded (8 MB/file, 32 MB store, oldest evicted, 413/400, PIN required). 12 new assertions (54 total); they found a real defect — a 413 destroyed the request mid-response, so the next upload on a kept-alive connection failed with no status

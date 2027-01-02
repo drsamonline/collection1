@@ -7,7 +7,7 @@ is open), then Part 10 (the re-plan), then `PROGRESS.md` (what was done and the 
 
 | | |
 |---|---|
-| Tasks | **60 of 72 closed** (59 shipped + 1 cancelled), 12 open |
+| Tasks | **61 of 72 closed** (60 shipped + 1 cancelled), 11 open |
 | Phase split | P0 13/13 · P1 26/35 · P2 14/20 · P3 3/4 |
 | The count gate | `python3 tools/check-progress.py` — derives every count from Part 4's checkboxes and refuses to let the three documents disagree |
 | Coverage | `coverage.json` — one line per repository; `python3 tools/build-coverage.py` renders and verifies it |
