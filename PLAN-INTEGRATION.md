@@ -6,7 +6,7 @@
 
 **Resume here:** [SESSION-STATE.md](SESSION-STATE.md) — state, environment, rules, next ten.
 
-**Progress: 61 of 72 tasks closed · 11 open** (56 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
+**Progress: 62 of 72 tasks closed · 10 open** (56 shipped + 1 cancelled). The full per-repo sweep is [REPO-SWEEP.md](REPO-SWEEP.md), which now also covers the four repositories created after it. The living checklist is [Part 4](#part-4--progress-checklist-living); the dated log is [PROGRESS.md](PROGRESS.md).
 
 ---
 
@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| **Tasks** | **61 done · 11 open · 72 total** |
+| **Tasks** | **62 done · 10 open · 72 total** |
 | **Shipped in** | TTB, UniRep, markdown-kit, knowledge, NIDHI, All4ONE, forge, lan-kit, code-kit, Samhati, Print-kit, **abhilekh, HMS, book-kit** (print-kit adoption), **HHMSPHARMA** (its first PDF), **dailyforge**, **keygen**, **MATERIA-MEDICA-BUILDER**, **app-endpoints**, **sui**, plus the earlier forge gates, kosh, app-builder, web-kit, GENTOOL, TaskMeet, app-doc-diff, feather, ai-bridge, NEO, dashboard, profile-kit, pico, lexora |
 | **Docs corrected in place** | 11 repos — see [REPO-SWEEP.md → P1-35](REPO-SWEEP.md#p1-35--verifying-the-claims-against-the-code-2026-12-11), plus keygen, dailyforge and HHMSPHARMA since |
 | **The finding that reshaped the plan** | **14 of the 47 closed so far had a stale premise** — P0-08 (three of four ports already existed), P1-11 (HMS had no CSV import at all), P1-12 (feather already had document search), P1-17, P1-21 (feather's text layer already existed), P1-24 (base-bench is a base converter — cancelled), P1-26 (search already existed in all three), P1-27 (neither Pages repo was blocked), P1-29 (three of four already had search), P1-32 (one half already done), P1-07 (neither polars nor flowgger fits: measured), P2-01 (the adoption premise was wrong for all three consumers), P2-15 (five of six already done), P1-16 (a2z is not a browser). Every remaining item starts with a check against ROADMAP, CHANGELOG and code before any building |
@@ -347,7 +347,7 @@ state; this table is the record of where each came from.
 
 **How to update:** tick `[x]`, put the date and the commit or PR after the task, and change the progress line at the top of this file. Do not delete a row — strike it if dropped, so the record of what was considered survives.
 
-**Progress: 61 of 72 closed · 11 open**
+**Progress: 62 of 72 closed · 10 open**
 
 **Coverage: 111 of 235 repositories checked · 112 exempt · 12 pending** — **nothing runnable is left**: all
 12 pending wait for a toolchain this machine does not have. Derived from
@@ -357,10 +357,10 @@ fails when this line and the file disagree. Part 10.3 defines what finishing R1 
 | Phase | Done | Open | Total |
 |---|---|---|---|
 | P0 — easy wins | 13 | 0 | 13 |
-| P1 — fill gaps | 27 | 8 | 35 |
+| P1 — fill gaps | 28 | 7 | 35 |
 | P2 — kits & suites | 18 | 2 | 20 |
 | P3 — big bets | 3 | 1 | 4 |
-| **all** | **61** | **11** | **72** |
+| **all** | **62** | **10** | **72** |
 
 ### Phase 0 — easy wins
 
@@ -384,7 +384,7 @@ fails when this line and the file disagree. Part 10.3 defines what finishing R1 
 - [x] **P1-02** ACP editor bridge — done 2026-12-12, Samhati `3714f6d`: `docs/ACP-BRIDGE.md`. Samhati is already reachable four ways and none gives an editor a **session**; MCP calls tools, and a tool that writes a file behind a dirty buffer is how a user loses an afternoon. Four obligations (the buffer is the truth, every change is a patch, the gate still applies, the transcript stays local), the six methods, the four refusals (no patch without a buffer, no terminal until `exec` is contained, no secrets in the transcript, no silent multi-file patch), the module shape, and six tests a **fake editor** can run in CI. Three decisions for the owner: ship before the exec backend exists (yes, terminal absent), pin the ACP revision, and who owns undo (the editor)
 - [ ] **P1-03** `trestle uproot` residue sweep + `vanish` MFT scan
 - [ ] **P1-04** `trestle titan` tweak catalogue with verified backup/undo
-- [ ] **P1-05** `savehorse pulse` trim + policy engine with dry-run
+- [x] **P1-05** `savehorse pulse` trim + policy engine with dry-run **Done 2027-01-02 — savehorse `0057013`.** `pulse trim`: a policy engine (`max_age_days`, `min_size_bytes`, keep names or prefixes, `max_delete`) that reads a JSON policy file with flags overriding it; **dry run is the default** — `pulse trim` previews and deletes nothing, `--commit` removes; the largest candidates go first when the cap bites. Registry `pulse.trim` (Destructive), 89 operations; 4 new tests; `cargo test --workspace` **185 passed**; 5 of 5 gates ok.
 - [ ] **P1-06** `sift` / `scout` sharpened against fd, ripgrep, dust
 - [x] **P1-07** HMS polars reporting + flowgger audit sink — done 2026-12-14, HMS `86026c8`: **both halves were the wrong shape, and one of them hid a real hole.** *polars:* measured on identical data — `tools/polars-report-bench.py` asks the same `GROUP BY` over 200,000 rows three ways: **SQL 54 ms, polars 2.2.0 127 ms (2.3×), pandas 3.1.2 129 ms (2.4×)**. The aggregation is not the cost; every dataframe engine pays the fetch, and a report endpoint returns an aggregate precisely so it never pays it. The 42 indicators already aggregate in SQL. *flowgger:* a Rust collector shipping syslog/Kafka/GELF to a collector, and a LAN clinic has none — but the requirement behind it was real and written down in `audit_chain`'s own docstring: *"an attacker who recomputes every subsequent hash … why the head hash is worth recording somewhere the attacker cannot reach."* **`head_hash()` had no caller outside a test**, so the one attack the module names was undefended. `services/audit_anchor.py` + `scripts/anchor_audit.py` append the head to `data/audit-anchor.log` and verify the trail against it; 11 tests, three dropping the trigger first, including a fully recomputed trail that only the anchor catches. Measured end to end: 3 rows → `--record` → `--verify` intact; then `row_hash='recomputed'` on the anchored row → **BROKEN, exit 1**. Also fixed a contradictory `pytest-asyncio` pin (`>=0.25,<1.0` vs `>=1.0,<2.0`) that made the whole async suite error on a bare install
 - [x] **P1-08** side-by-side diff view for code-kit consumers — done 2026-12-12, code-kit `ae68fca`: `Code.diff` — `lines()` (aligned rows, a changed line puts both halves on one row, plus `{same, added, removed}`), `text()`, `unified()` with `@@` hunks and configurable context, `html()` with every line escaped so diffing an HTML file does not render it. LCS over lines, capped at 2,000 because the table is O(n·m); past the cap the sides are trimmed to their common head and tail and the middle is reported as replaced. 22 new assertions (119 total)

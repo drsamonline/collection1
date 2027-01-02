@@ -5,7 +5,7 @@ evidence that it works, and the commit. The checklist lives in
 [PLAN-INTEGRATION.md → Part 4](PLAN-INTEGRATION.md#part-4--progress-checklist-living); this
 file is the history behind it.
 
-**61 of 72 complete.** Last updated 2026-12-30.
+**62 of 72 complete.** Last updated 2026-12-30.
 
 | Task | Phase | Status | Commit |
 |---|---|---|---|
@@ -1591,6 +1591,20 @@ closed, 11 open**; the P1 phase is 27/8.
 | P1-05 (`savehorse pulse` trim + policy engine with dry-run) | **workable here** — the crate builds and its suite runs |
 | P1-03, P1-04 (`trestle uproot`, `trestle titan`) | still need a Windows build — Linux cannot compile the crate |
 | P1-19 (ziptastic codec ports) | the Rust half can be written; the C repo needs a CMake build |
+
+**2027-01-02: P1-05 closed — `savehorse pulse trim`, a policy engine with a dry run.**
+
+| What shipped | Detail |
+|---|---|
+| the policy | `TrimPolicy { max_age_days, min_size_bytes, keep (names or `prefix*`), max_delete }`, also read from a JSON file; explicit flags win over it |
+| the run | `trim(directory, policy, dry_run)` — **dry run is the default**: `pulse trim` previews, `--commit` deletes; largest candidates first when the cap bites; the keep list is checked before the age and size rules |
+| the CLI | `savehorse pulse trim [path] --days 7 --min-bytes 0 --keep a,b* --max-delete 200 [--policy f.json] [--commit]` — tried both ways: the preview left the file, `--commit` removed it |
+| registry | `pulse.trim`, Destructive, Implemented — 89 operations now |
+| tests | **185 passed, 0 failed** (`cargo test --workspace`), 4 of them new |
+| gates | **5 of 5 ok** — `test-node.js` runs the workspace suite for the gate |
+| pushed | savehorse `0057013` |
+
+**Figures: 62 of 72 closed, 10 open; P1 is 28/7.**
 
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
