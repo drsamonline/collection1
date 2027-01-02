@@ -1408,6 +1408,15 @@ own working copies.
 **Nothing changed in any repository today. The fleet stands where 2027-01-01 left it: 96 green of 111
 checked, 97 of 97 green-gate repositories running the checks in CI, 0 questions, 12 tasks open and blocked.**
 
+**2027-01-02: the 21 behind working copies pulled, and the fast gates still clean.**
+
+| Step | Result |
+|---|---|
+| `git pull --ff-only origin main` in the 21 repositories that were behind | **all 21 pulled cleanly**, none refused |
+| the four fast gates over the 115 working copies after the pull | **0 failures** |
+| `coverage.json` regenerated | unchanged — the manifest records a commit only where it has one, and the counts are the same (111 checked, 96 green, 112 exempt, 12 pending, 0 questions, 98 in CI) |
+| `claims` on the 21 pulled commits | **running in the background**; the result arrives when it ends |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
