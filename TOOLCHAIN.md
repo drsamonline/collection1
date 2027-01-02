@@ -42,3 +42,17 @@ cargo test --manifest-path cli/Cargo.toml
 - The six Rust tasks and the two C tasks are no longer blocked by the machine. `claims` in the Rust
   repositories now fails for a different reason: their READMEs state no "N passed" count, so there is
   nothing for the gate to compare.
+
+## cmake and ninja, 2027-01-02
+
+`pip install cmake ninja` — cmake 4.5.2 and ninja come from PyPI, which is on the allowlist. With the
+Zig `cc` wrapper as the C and C++ compiler:
+
+```sh
+export PATH=/scratch/work/toolchain/rx/bin:/scratch/work/toolchain/bin:/scratch/.local/bin:$PATH
+cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=$(which cc)
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+`ziptastic` (C/C++) configured, built (331 targets) and **38 of 38 tests passed** that way.

@@ -1739,6 +1739,17 @@ search) plus the two flags.
 **Left as noted follow-ups (not blockers):** scout's walk is single-threaded, and hard links are counted
 per name. **Figures: 63 of 72 closed, 9 open; P1 is 29/6.**
 
+**2027-01-02: cmake and ninja installed — ziptastic builds and passes 38 of 38 tests.**
+
+| What | Result |
+|---|---|
+| cmake 4.5.2 · ninja | `pip install cmake ninja` (PyPI is allowed) |
+| the compiler | the Zig `cc` wrapper, as before |
+| ziptastic (C/C++) | `cmake -G Ninja` configured, **331 targets built**, **38 of 38 tests passed** in 82 s |
+
+**The C toolchain block is gone too** — P1-19, P1-16 and P1-20 can be worked on here now (P1-16 still
+needs the four Windows/C ports written; P1-20 needs heavenzip, a pending repository).
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
