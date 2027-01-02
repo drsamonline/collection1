@@ -1417,6 +1417,23 @@ checked, 97 of 97 green-gate repositories running the checks in CI, 0 questions,
 | `coverage.json` regenerated | unchanged — the manifest records a commit only where it has one, and the counts are the same (111 checked, 96 green, 112 exempt, 12 pending, 0 questions, 98 in CI) |
 | `claims` on the 21 pulled commits | **running in the background**; the result arrives when it ends |
 
+**2027-01-02: the five repositories this session pushed — all green on the runner now.**
+
+| Repository | Latest run |
+|---|---|
+| app-opd-register | Build + deploy success · Tests success |
+| KILN | kiln success |
+| planner-pro | Tests success |
+| markdown-kit | Test success |
+| Samhati | **success on `c5782a2`** — but my commit `526694d` (the mxc evaluation) had failed `ci` |
+
+| Samhati's failure, and what fixed it | Detail |
+|---|---|
+| the failing step | `scripts/stdlib_only.py` on the **py3.9** job: `samhati/approval.py:40: dataclasses — required third-party imports found: 1` |
+| why | the gate reads `sys.stdlib_module_names` on 3.10+ and falls back to a hand-kept list on 3.9; **`dataclasses` (stdlib since 3.7) was not in the list** |
+| who fixed it | a later commit, `c5782a2` — *"fix(ci): the stdlib-only gate's 3.9 fallback list was missing dataclasses"*, changing `scripts/stdlib_only.py` and `.github/workflows/ci.yml` |
+| my commit | touched only `docs/MXC-EVALUATION.md` and `docs/EXEC-TIER.md` — nothing to do with the failure |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
