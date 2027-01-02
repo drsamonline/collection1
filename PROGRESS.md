@@ -1477,6 +1477,18 @@ them.**
 **Nothing was swept for them.** The manifest is built from the fleet scan, and these 42 have not been
 scanned, cloned or measured — the coverage figure 111 of 235 is now 111 of **277** if they are counted.
 
+**2027-01-02: the 42 new repositories read — 39 Rust, 2 JavaScript, 1 C++.**
+
+| Language | Count | Notes |
+|---|---|---|
+| **Rust** | **39** | the batch of small Windows tools (`apvm`, `audix`, `clintrix`, `containr`, `croniq`, `datacmp`, `dayflow`, `deckr`, `docx2md`, `droidctl`, `drvscan`, `envx`, `ghostterm`, `homeo-suite`, `imgkit`, `invoix`, `iotrap`, `jetcopy`, `mediaforge`, `meetnote`, `netguard`, `nexdir`, `noor`, `omnishell`, `pdfx`, `pkgwatch`, `portlock`, `pubz`, `regexr`, `renamx`, `restx`, `shet`, `signdoc`, `skycast`, `snipr`, `traymini`, `vclip`, `wvm`, `xtr`) — **every one blocked on `cargo`, which this sandbox does not have** |
+| **JavaScript** | 2 | `equastic` (17 MB, equation-to-music) and `the-elder-crypts` (1.2 MB, browser dungeon crawler) — these two could be swept here |
+| **C++** | 1 | `tp-radio` — no compiler here |
+| total size | 31,267 KB | |
+
+**A scan and a sweep of the 42 has not been run** — only the metadata was read. The 39 Rust ones would
+land in the manifest as pending, blocked on a toolchain, like the other twelve.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
