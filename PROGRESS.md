@@ -1456,6 +1456,14 @@ checked, 97 of 97 green-gate repositories running the checks in CI, 0 questions,
 **A missing dev dependency in this sandbox, not a defect in either repository. Nothing was changed in
 them.**
 
+**2027-01-02: `collection1` has CI now, and its first run is green.**
+
+| Check | Result |
+|---|---|
+| `.github/workflows/checks.yml` on push `ee0f2dc4` | **checks: completed success** |
+| what it runs | `tools/build-coverage.py --check`, `tools/check-progress.py`, `tools/check-progress.py --self-test` |
+| why it was missing | the plan repository had no workflow at all — the three checks only ran when someone remembered to run them |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
