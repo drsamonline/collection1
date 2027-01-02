@@ -1395,6 +1395,19 @@ own working copies.
 
 **The sweep's figure stays what this machine measured: 96 green of 111 checked.**
 
+**2027-01-02: the fleet re-read — the fast gates are clean, and one runner job failed on a registry 404.**
+
+| Check | Result |
+|---|---|
+| the four fast gates (`links`, `meta`, `docs`, `assets`) over the 115 working copies | **0 failures** |
+| the runner, `gate-kit` on the 98 repositories that carry it | **93 success**, 1 queued (`eldervale`), 2 unreadable (`forge`, `knowledge`), 1 with no `gate-kit` job (`unstoppable-mind-companion`, its own check-sw workflow), **1 failure: `neon-engine`** |
+| neon-engine's failure | run `53182696250` (2027-01-01 18:46 UTC), both jobs: `npm error 404 Not Found — GET https://registry.npmjs.org/netmask/-/netmask-2.1.4.tgz`. The install step is `npm install --no-save puppeteer-core`, which pulls netmask in |
+| was it the registry or the repository | **the registry**: `netmask@2.1.4` is listed and its tarball answers **HTTP 200** now; the run before (`53019053376`) was success |
+| re-run | **refused** — `gh run rerun` answers "Resource not accessible by integration". Not worked around: a pushed empty commit would re-run it and change the history for a transient 404 |
+
+**Nothing changed in any repository today. The fleet stands where 2027-01-01 left it: 96 green of 111
+checked, 97 of 97 green-gate repositories running the checks in CI, 0 questions, 12 tasks open and blocked.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
