@@ -1464,6 +1464,19 @@ them.**
 | what it runs | `tools/build-coverage.py --check`, `tools/check-progress.py`, `tools/check-progress.py --self-test` |
 | why it was missing | the plan repository had no workflow at all — the three checks only ran when someone remembered to run them |
 
+**2027-01-02: the account has 265 repositories and the manifest has 235 — 42 are new and not in it.**
+
+| Check | Result |
+|---|---|
+| `GET /users/drsamonline/repos` (all pages) | **265** repositories |
+| `coverage.json` | **235** repositories |
+| on GitHub, not in the manifest | **42** — 41 created **2027-01-01** and `equastic` (2026-12-29) |
+| in the manifest, not returned by the API | **10** — `dumps`, `dumps-2` … `dumps-6`, `forge`, `keygen`, `knowledge`, `ntet-course-source` (private, or renamed) |
+| the 42 | apvm · audix · clintrix · containr · croniq · datacmp · dayflow · deckr · docx2md · droidctl · drvscan · envx · equastic · ghostterm · homeo-suite · imgkit · invoix · iotrap · jetcopy · mediaforge · meetnote · netguard · nexdir · noor · omnishell · pdfx · pkgwatch · portlock · pubz · regexr · renamx · restx · shet · signdoc · skycast · snipr · the-elder-crypts · tp-radio · traymini · vclip · wvm · xtr |
+
+**Nothing was swept for them.** The manifest is built from the fleet scan, and these 42 have not been
+scanned, cloned or measured — the coverage figure 111 of 235 is now 111 of **277** if they are counted.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
