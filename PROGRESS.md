@@ -1658,6 +1658,21 @@ Written into savehorse `docs/SIFT-SCOUT-VS-FD-RG-DUST.md` — commit `8e12297`; 
 | parallel walking | open |
 | `-A`/`-B`/`-C`, `--max-count`, `--files-with-matches` | open |
 
+**2027-01-02: P1-06's third gap — scout reports space on disk.**
+
+| Change | Detail |
+|---|---|
+| `CatalogEntry.disk_bytes` / `disk_human` | `blocks * 512` on Unix (the apparent length elsewhere) — a 5-byte file takes at least a block, and the test says so |
+| the table | an **On Disk** column and a total line that reports both figures |
+| tests | **186 passed, 0 failed** · 5 of 5 gates ok |
+| pushed | savehorse `6371b71` (rebased on the remote) |
+
+| P1-06's remaining gaps | State |
+|---|---|
+| parallel walking | open |
+| `-A`/`-B`/`-C`, `--max-count`, `--files-with-matches` | open |
+| hard links counted per name | noted, not changed |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
