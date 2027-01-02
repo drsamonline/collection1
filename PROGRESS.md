@@ -1689,6 +1689,23 @@ Written into savehorse `docs/SIFT-SCOUT-VS-FD-RG-DUST.md` — commit `8e12297`; 
 | scout's walk is still single-threaded | open |
 | hard links counted per name | noted |
 
+**2027-01-02: P1-06's fifth gap — `--max-count` and `--files-with-matches` in sift search.**
+
+| Change | Detail |
+|---|---|
+| `search_paths_limited(..., max_count)` | stops after that many matches **in each file**; `search_paths` delegates with `None` |
+| `--files-with-matches` | one line per matching file, in path order, each file once |
+| registry + runner | the two flags on `sift.search` |
+| tried on a small tree | `--max-count 1` showed one match per file; `--files-with-matches` listed two files |
+| tests | **188 passed, 0 failed** (was 187) |
+| pushed | savehorse `27e488d` (rebased) |
+
+| P1-06's remaining | State |
+|---|---|
+| context lines (`-A`/`-B`/`-C`) | open |
+| scout's walk single-threaded | open |
+| hard links counted per name | noted |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
