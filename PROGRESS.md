@@ -1434,6 +1434,15 @@ checked, 97 of 97 green-gate repositories running the checks in CI, 0 questions,
 | who fixed it | a later commit, `c5782a2` — *"fix(ci): the stdlib-only gate's 3.9 fallback list was missing dataclasses"*, changing `scripts/stdlib_only.py` and `.github/workflows/ci.yml` |
 | my commit | touched only `docs/MXC-EVALUATION.md` and `docs/EXEC-TIER.md` — nothing to do with the failure |
 
+**2027-01-02: the toolchain hosts re-checked — still blocked.**
+
+| Host | `curl -o /dev/null -w %{http_code}` |
+|---|---|
+| `static.rust-lang.org/dist/channel-rust-stable.toml` | **000** — the CONNECT is answered, then the tunnel closes |
+| `dot.net/v1/dotnet-install.sh` | **000** — the same |
+
+**The six Rust tasks and the two C tasks stay blocked**: the egress allowlist is the gate, not the work.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
