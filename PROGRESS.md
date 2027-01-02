@@ -1504,6 +1504,27 @@ land in the manifest as pending, blocked on a toolchain, like the other twelve.
 
 **Nothing was changed in either repository. `the-elder-crypts` is not in the manifest yet.**
 
+**2027-01-02: Rust and a C compiler installed — the toolchain block is gone.**
+
+| Tool | Source | Version |
+|---|---|---|
+| rustc, cargo | conda-forge `rust-1.99.1-h6344a40_1.conda` (203 MB) | **1.99.1** |
+| the std library | conda-forge `rust-std-x86_64-unknown-linux-gnu-1.99.1` (41 MB, a separate package) | 1.99.1 |
+| C compiler and linker | `pip install ziglang` → `zig cc` wrappers for `cc`, `gcc`, `c++`, `ar` | Zig 0.17.1 |
+
+`static.rust-lang.org` is still refused; **`conda.anaconda.org` and `pypi.org` are allowed**, which is
+where the two came from. The recipe is in `TOOLCHAIN.md`.
+
+| Proof | Result |
+|---|---|
+| `cargo test --manifest-path cli/Cargo.toml` in `ClinicDesk` | built and **3 passed, 0 failed** |
+| a C program compiled with the `cc` wrapper | compiled and ran |
+
+| What changed for the six Rust tasks | Detail |
+|---|---|
+| the machine blocker | **gone** — they can be built and tested here now |
+| `claims` on `ClinicDesk` | still red, for a different reason: *README.md — states no "N passed" count* |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
