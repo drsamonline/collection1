@@ -1762,6 +1762,16 @@ needs the four Windows/C ports written; P1-20 needs heavenzip, a pending reposit
 **Not started**: a pure-Rust port of seven compressors is a multi-session piece of work, and a half-port
 that decodes some of the streams is worse than none. The row stays open with this reading.
 
+**2027-01-02: heavenzip cloned — P1-20 is next and it can be built here.**
+
+| What | Detail |
+|---|---|
+| `drsamonline/heavenzip` | C++, 25 MB — `src/orchestrator/` holds `detector.cpp`, `dispatcher.cpp`, `ini.cpp`, `pipeline.cpp`, `runner.cpp` |
+| the task (P1-20) | **a parallel pipeline scheduler for heavenzip profiles** — today a plan is built per profile (`build_plan` in `dispatcher.cpp`) and run by the runner, one at a time |
+| the toolchain | cmake + ninja + the Zig `cc` wrapper are installed, so it can be configured and built |
+
+**Nothing is written yet for P1-20.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
