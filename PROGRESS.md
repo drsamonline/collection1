@@ -1750,6 +1750,18 @@ per name. **Figures: 63 of 72 closed, 9 open; P1 is 29/6.**
 **The C toolchain block is gone too** — P1-19, P1-16 and P1-20 can be worked on here now (P1-16 still
 needs the four Windows/C ports written; P1-20 needs heavenzip, a pending repository).
 
+**2027-01-02: P1-19 read — ziptastic's C engine builds here now; the Rust port is the work.**
+
+| What ziptastic is | Detail |
+|---|---|
+| the CHCE engine | a single C/C++ binary with the codecs embedded; detection by the `CHCE` magic |
+| what it links | vendored compressors — **liblzma, brotli, brunsli, libbsc, zpaq, ppmd, preflate** (`vendor/hcs/SOURCES` is the authority) |
+| the build | cmake + ninja + the Zig `cc` wrapper: 331 targets, **38 of 38 tests passed** |
+| what P1-19 asks | **pure-Rust codec ports** for those, with crabz as the benchmark reference |
+
+**Not started**: a pure-Rust port of seven compressors is a multi-session piece of work, and a half-port
+that decodes some of the streams is worse than none. The row stays open with this reading.
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
