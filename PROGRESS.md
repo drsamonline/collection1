@@ -1673,6 +1673,22 @@ Written into savehorse `docs/SIFT-SCOUT-VS-FD-RG-DUST.md` — commit `8e12297`; 
 | `-A`/`-B`/`-C`, `--max-count`, `--files-with-matches` | open |
 | hard links counted per name | noted, not changed |
 
+**2027-01-02: P1-06's fourth gap — sift searches on many threads.**
+
+| Change | Detail |
+|---|---|
+| `search_paths` | files are split across `available_parallelism` threads (1..16, `std::thread::scope`, no new dependency) and the results re-joined **in path order**, so the answer does not depend on the thread count |
+| the threshold | under 32 files it stays on one thread |
+| tests | **187 passed, 0 failed** (was 186) — 40 files check the order |
+| gates | 5 of 5 ok |
+| pushed | savehorse `602636c` (rebased on the remote) |
+
+| P1-06's remaining gaps | State |
+|---|---|
+| `-A`/`-B`/`-C`, `--max-count`, `--files-with-matches` | open |
+| scout's walk is still single-threaded | open |
+| hard links counted per name | noted |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
