@@ -1578,6 +1578,20 @@ where the two came from. The recipe is in `TOOLCHAIN.md`.
 **P1-28 is done: all five of its missing pieces exist, are tested and measured.** Figures: **61 of 72
 closed, 11 open**; the P1 phase is 27/8.
 
+**2027-01-02: with Rust installed — savehorse builds (181 tests), trestle does not (Windows-only code).**
+
+| Repository | Result with rustc 1.99.1 |
+|---|---|
+| **savehorse** | builds; **181 tests pass, 0 failed** on Linux (33 test binaries) |
+| **trestle** | **does not compile on Linux** — `common_ui` calls `OsStr::encode_wide`, a `std::os::windows` method; the crate is Windows-only and its `rust-toolchain.toml` pins its own toolchain |
+| `ziptastic` | CMake/C — not built yet; the C toolchain (Zig) is present, CMake is not checked |
+
+| What that means for the tasks | State |
+|---|---|
+| P1-05 (`savehorse pulse` trim + policy engine with dry-run) | **workable here** — the crate builds and its suite runs |
+| P1-03, P1-04 (`trestle uproot`, `trestle titan`) | still need a Windows build — Linux cannot compile the crate |
+| P1-19 (ziptastic codec ports) | the Rust half can be written; the C repo needs a CMake build |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
