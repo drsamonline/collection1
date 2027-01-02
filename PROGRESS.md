@@ -1525,6 +1525,26 @@ where the two came from. The recipe is in `TOOLCHAIN.md`.
 | the machine blocker | **gone** — they can be built and tested here now |
 | `claims` on `ClinicDesk` | still red, for a different reason: *README.md — states no "N passed" count* |
 
+**2027-01-02: with Rust installed, CLDR's calculator functions are done — P1-28's first of five.**
+
+| What shipped | Detail |
+|---|---|
+| the calculator | `sqrt` `cbrt` `sin` `cos` `tan` `asin` `acos` `atan` `ln`/`log` `log2` `log10` `abs` `round` `floor` `ceil` `exp` `sign`, plus the constants `pi` `e` `tau`; names are case-insensitive; an unknown name and a NaN answer (`sqrt(-1)`) are errors |
+| the runner | `test-node.js` is new — the repository is Rust, so it calls `cargo test` and prints the count the gate reads |
+| tests | **21 passed, 0 failed** (was 20) |
+| gates | **5 of 5 ok** — CLDR is green for the first time |
+| pushed | CLDR `aff4303` |
+
+| P1-28's other four | State |
+|---|---|
+| frecency | missing — history is chronological |
+| `/grep` | missing — `/find` matches names only |
+| ignore-aware `/find` | missing — `.git`, `node_modules`, `.gitignore` not consulted |
+| `/ps` | missing — `/sys` reports cores, OS, hostname only |
+| a measured summon→paint budget | missing — `docs/SHORTCUTS.md` carries no number |
+
+**The toolchain makes all five possible now; they are the next increment.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
