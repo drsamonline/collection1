@@ -1443,6 +1443,19 @@ checked, 97 of 97 green-gate repositories running the checks in CI, 0 questions,
 
 **The six Rust tasks and the two C tasks stay blocked**: the egress allowlist is the gate, not the work.
 
+**2027-01-02: `claims` over the 21 pulled repositories — 13 ok, 8 fail, none a repository defect.**
+
+| Repository | What it was |
+|---|---|
+| ClinicDesk, DriveVault, Homeopathy, WinForge, WinGetPro | the five Rust ones — `README.md` states no count, nothing can be checked, recorded |
+| lexora | `README.md states 933 or 716 or 1009 passed, the suite printed 968` — the partial install again; green on the runner |
+| **mnemosyne-companion** | `happy-dom` was not installed here: `Cannot find module 'happy-dom'`. `npm install --no-save happy-dom` → **8 passed, 0 failed**, 5 of 5 gates ok |
+| **remedy-relationship-explorer** | read 14 of 24 in the background run; re-run by hand → **24 passed, 0 failed**, 5 of 5 gates ok |
+| the other 13 | ok |
+
+**A missing dev dependency in this sandbox, not a defect in either repository. Nothing was changed in
+them.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
