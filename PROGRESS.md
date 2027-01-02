@@ -1606,6 +1606,24 @@ closed, 11 open**; the P1 phase is 27/8.
 
 **Figures: 62 of 72 closed, 10 open; P1 is 28/7.**
 
+**2027-01-02: P1-06 read — sift and scout against fd, ripgrep and dust.**
+
+| Gap | Where |
+|---|---|
+| **no ignore file is read** — `walk_files` skips dot-names but never a `.gitignore`, so `node_modules`, `target`, `dist` are walked | both crates, `savehorse_core::walk_into` |
+| **no smart case** — `ignore_case` is a caller's flag; a lowercase pattern is not treated as case-insensitive | sift `search_paths` |
+| **apparent size only** — `metadata().len()`; blocks and hard links are not counted | scout catalog/treemap |
+| **no exclude list** (`dust -X`, `-i`) | scout |
+| **no parallel walk** — one thread | both |
+| no `-A`/`-B`/`-C` context, `--max-count`, `--files-with-matches` | sift |
+
+**What they already do that those tools do not**: replace with dry-run and backup, printable-string
+extraction, XOR search (sift); duplicate finding by content and an SVG treemap (scout).
+
+Written into savehorse `docs/SIFT-SCOUT-VS-FD-RG-DUST.md` — commit `8e12297`; 5 of 5 gates ok.
+**Nothing is implemented yet; the row stays open** with the order (ignore file → smart case → disk usage
+→ parallel).
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
