@@ -1489,6 +1489,21 @@ scanned, cloned or measured — the coverage figure 111 of 235 is now 111 of **2
 **A scan and a sweep of the 42 has not been run** — only the metadata was read. The 39 Rust ones would
 land in the manifest as pending, blocked on a toolchain, like the other twelve.
 
+**2027-01-02: the two JavaScript newcomers measured — `equastic` is green, `the-elder-crypts` is not.**
+
+| Repository | Gates |
+|---|---|
+| **equastic** | **5 of 5 ok** — links 17, meta 2, claims 1, assets 5 |
+| **the-elder-crypts** | `links` FAIL — `index.html` asks for `./favicon.ico`, `./icon-192.png`, `./manifest.json` and `/src/main.js`, none of which is at the repository root; `claims` FAIL — the README states no "N passed" count; `assets` FAIL — no `ASSETS.json` |
+
+| What the-elder-crypts is | Detail |
+|---|---|
+| a Vite project (`vite`, `vitest`, `three`), so the three files live in `public/` and are copied to the root at build — the gate reads `index.html` from the source tree | `public/favicon.ico`, `public/icon-192.png`, `public/manifest.json` exist; `/src/main.js` is a Vite entry |
+| `claims` | the suite is `vitest run`; the README states no count for the gate to compare |
+| what a fix needs | an `ASSETS.json`, a stated test count, and either a `GATE.json` that declares the build source or the links made to resolve in the tree |
+
+**Nothing was changed in either repository. `the-elder-crypts` is not in the manifest yet.**
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
