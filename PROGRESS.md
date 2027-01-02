@@ -1624,6 +1624,24 @@ Written into savehorse `docs/SIFT-SCOUT-VS-FD-RG-DUST.md` — commit `8e12297`; 
 **Nothing is implemented yet; the row stays open** with the order (ignore file → smart case → disk usage
 → parallel).
 
+**2027-01-02: P1-06's first gap done — the walk reads an ignore file.**
+
+| Change | Detail |
+|---|---|
+| `WalkOptions::respect_ignore` | **on by default**: `walk_files` skips `.git`, `node_modules`, `target`, `dist`, `.venv`, `__pycache__`, `.next`, `.hg`, `.svn` and the plain names in a root `.gitignore` (a pattern with `/` or a wildcard is left alone rather than guessed at) |
+| the switch | `respect_ignore: false` restores the old walk |
+| reach | sift, scout, pulse and the runner all call `walk_files`, so the change lands in all of them at once |
+| tests | **186 passed, 0 failed** (was 185) — one covers the ignored directory, the `.gitignore` name and the switch |
+| gates | 5 of 5 ok |
+| pushed | savehorse `39b80a1` (rebased on the remote's new commit) |
+
+| P1-06's remaining gaps | State |
+|---|---|
+| smart case in sift | open |
+| disk usage (blocks, hard links) in scout | open |
+| parallel walking | open |
+| `-A`/`-B`/`-C`, `--max-count`, `--files-with-matches` | open |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
