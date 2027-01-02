@@ -1642,6 +1642,22 @@ Written into savehorse `docs/SIFT-SCOUT-VS-FD-RG-DUST.md` — commit `8e12297`; 
 | parallel walking | open |
 | `-A`/`-B`/`-C`, `--max-count`, `--files-with-matches` | open |
 
+**2027-01-02: P1-06's second gap — smart case in sift.**
+
+| Change | Detail |
+|---|---|
+| `build_matcher` | a pattern with **no uppercase letter** is matched case-insensitively; **one uppercase letter** makes it case-sensitive — ripgrep's rule |
+| escapes | in a regex a backslash escape is not a letter, so `\S+` is still a lowercase pattern |
+| the test | the old case test asserted the opposite (a lowercase pattern was case-sensitive); it now says what smart case means and adds the escape case |
+| tests | **186 passed, 0 failed**; 5 of 5 gates ok |
+| pushed | savehorse `b9ed4e5` |
+
+| P1-06's remaining gaps | State |
+|---|---|
+| disk usage (blocks, hard links) in scout | open |
+| parallel walking | open |
+| `-A`/`-B`/`-C`, `--max-count`, `--files-with-matches` | open |
+
 **What this does not say.** It does not say the fleet is clean — 92 qualifying repositories have not
 been run. It says the count is now a list, the list is checked, and the next session can pick up at
 repository 44 without re-deriving anything.
