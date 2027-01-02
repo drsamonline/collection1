@@ -371,7 +371,13 @@ def self_test() -> int:
         ("a stated total that is two too high", "plan",
          lambda t: re.sub(r"\*\*Progress: (\d+) of (\d+)", lambda m: "**Progress: %d of %s" % (int(m.group(1)) + 2, m.group(2)), t, count=1)),
         ("an unticked row that says done", "plan", lambda t: t.replace("- [ ] **P1-03**", "- [ ] **P1-03** done 2026-01-01, x `abc1234`", 1)),
-        ("a ticked row with no commit", "plan", lambda t: t.replace("- [x] **P1-05**", "- [x] **P1-05** finished, honest", 1).replace("- [ ] **P1-05**", "- [x] **P1-05** finished, honest", 1)),
+        ("a ticked row with no commit", "plan",
+         # The row now carries its commit INSIDE the text (`savehorse \`0057013\``), so
+         # replacing the prefix left the citation in place and the case went blind —
+         # it reported "the checker did not notice" about a check it never broke. Strip
+         # every backticked hash from that one row, and fail loudly if the row is gone.
+         lambda t: _must_sub(r"(?m)^- \[[ x]\] \*\*P1-05\*\*.*$",
+                             lambda m: re.sub(r"`[0-9a-f]{7,40}`", "", m.group(0)), t)),
         ("a phase table that disagrees", "plan", lambda t: re.sub(r"\| P1 — fill gaps \| \d+ \| \d+ \|", "| P1 — fill gaps | 28 | 7 |", t, count=1)),
         ("SESSION-STATE claiming another total", "state",
          # The row this mutates was reworded to `| Tasks | **N of M closed**` and the case kept
